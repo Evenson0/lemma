@@ -1,0 +1,12 @@
+{
+  "episode": "003-monty-hall",
+  "language": "fr",
+  "voice": "none",
+  "music": "J. S. Bach \u2014 Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "renderer": "manim",
+  "format": "horizontal",
+  "quality": "final",
+  "duration_seconds": 51.267,
+  "width": 1920,
+  "height": 1080
+}

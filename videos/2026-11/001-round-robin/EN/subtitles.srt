@@ -1,0 +1,123 @@
+1
+00:00:00,400 --> 00:00:11,000
+Imagine four players. The first wins every game. The other three
+win just once each. Yet the sums of the squares of their wins and
+
+2
+00:00:11,000 --> 00:00:14,000
+losses are exactly equal. Why?
+
+3
+00:00:14,800 --> 00:00:26,600
+Draw the players. An arrow points from the winner to the loser. A
+beats the other three. B beats C, C beats D, and D beats B. Every
+
+4
+00:00:26,600 --> 00:00:29,600
+pair plays exactly once. No draws.
+
+5
+00:00:30,400 --> 00:00:39,800
+Outgoing arrows count wins. Incoming arrows count losses. A wins
+three times and never loses. The others win once and lose twice.
+
+6
+00:00:39,800 --> 00:00:42,800
+The distributions are very different.
+
+7
+00:00:43,633 --> 00:00:53,433
+Represent each score as a square. The wins give nine tiles and
+three little tiles. The losses give three squares of four tiles.
+
+8
+00:00:53,433 --> 00:00:57,233
+Twelve in both cases. This is no coincidence.
+
+9
+00:00:58,033 --> 00:01:07,433
+In any tournament with n players, each plays exactly n minus one
+games. Wins and losses therefore share a constant total length.
+
+10
+00:01:07,433 --> 00:01:12,033
+If one increases, the other decreases by the same amount.
+
+11
+00:01:12,833 --> 00:01:23,033
+Take two squares of side lengths three and two. Remove the small
+one from the large one. The five remaining tiles rearrange into a
+
+12
+00:01:23,033 --> 00:01:32,033
+rectangle. In general, its sides are the difference and the sum
+of the two lengths. If losses dominate, count the area
+
+13
+00:01:32,033 --> 00:01:35,033
+negatively.
+
+14
+00:01:35,833 --> 00:01:46,033
+The sum of the lengths is always n minus one. Add the signed area
+differences for all players. The common factor comes outside the
+
+15
+00:01:46,033 --> 00:01:50,233
+sum. Our problem about squares becomes a counting problem.
+
+16
+00:01:51,033 --> 00:02:01,233
+Every arrow creates exactly one win at its tail and one loss at
+its head. The totals are equal. Their difference is zero. That
+
+17
+00:02:01,233 --> 00:02:05,433
+already proves the identity, even for a single player.
+
+18
+00:02:06,233 --> 00:02:14,433
+Choose three players. Up to relabeling, there are only two
+configurations. A cycle, where everyone wins once. Or a
+
+19
+00:02:14,433 --> 00:02:23,433
+hierarchy, where one player beats both others and another loses
+to both. The cycle contributes zero to both pair counts. The
+
+20
+00:02:23,433 --> 00:02:26,433
+hierarchy contributes once to each.
+
+21
+00:02:27,233 --> 00:02:36,633
+A square counts ordered pairs of games. On the diagonal, we
+choose the same game twice. Off the diagonal, each pair of
+
+22
+00:02:36,633 --> 00:02:45,233
+distinct games appears twice. Distinct pairs correspond to the
+triples we just saw. Since both single counts and pair counts
+
+23
+00:02:45,233 --> 00:02:48,633
+agree, the sums of squares agree too.
+
+24
+00:02:49,433 --> 00:02:58,433
+Careful. Cubes do not satisfy this identity. In our example, wins
+give thirty and losses give twenty-four. The square has precisely
+
+25
+00:02:58,433 --> 00:03:01,433
+the structure we needed.
+
+26
+00:03:02,233 --> 00:03:11,233
+A local constraint. A global count. And a surprising identity
+becomes inevitable. Next time you encounter a sum of squares, ask
+
+27
+00:03:11,233 --> 00:03:19,033
+what those squares are counting. That is the beauty of this
+problem from the nineteen sixty-five Putnam competition.

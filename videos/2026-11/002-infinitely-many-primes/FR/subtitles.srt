@@ -1,0 +1,32 @@
+1
+00:00:00,400 --> 00:00:08,200
+Les nombres premiers ne s’arrêtent jamais. Comment prouver que
+toute liste finie de nombres premiers est incomplète ?
+
+2
+00:00:09,000 --> 00:00:16,800
+Supposons que cette liste contienne tous les nombres premiers.
+Nous allons construire un nombre qui rend cette hypothèse
+
+3
+00:00:16,800 --> 00:00:19,800
+impossible.
+
+4
+00:00:20,633 --> 00:00:28,433
+Multiplions tous les premiers de la liste, puis ajoutons un. Le
+nombre obtenu est strictement supérieur à un.
+
+5
+00:00:29,233 --> 00:00:38,233
+Chaque premier de la liste divise le produit, mais aucun ne
+divise le produit plus un. Le reste est toujours un.
+
+6
+00:00:39,033 --> 00:00:48,833
+Tout entier supérieur à un a un diviseur premier. Ce diviseur ne
+peut figurer dans la liste. La liste était donc incomplète. Il
+
+7
+00:00:48,833 --> 00:00:51,833
+existe une infinité de nombres premiers.

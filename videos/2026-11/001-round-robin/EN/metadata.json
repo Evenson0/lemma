@@ -1,0 +1,12 @@
+{
+  "episode": "001-round-robin",
+  "language": "en",
+  "voice": "none",
+  "music": "J. S. Bach \u2014 Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "renderer": "manim",
+  "format": "horizontal",
+  "quality": "final",
+  "duration_seconds": 199.433333,
+  "width": 1920,
+  "height": 1080
+}
