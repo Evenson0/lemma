@@ -1,18 +1,14 @@
-# Lemma Studio — cloud production / Production sur GitHub
+# Production cloud / Cloud production
 
-No local installation / Aucune installation locale.
+No local installation is required. The public library is at https://evenson0.github.io/lemma/ .
 
-1. Open https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml
-2. Select **Run workflow**, branch **main**.
-3. Choose the episode ID, language (both/fr/en), format, quality, voice, renderer.
-4. Click **Run workflow**. GitHub installs dependencies on its hosted Ubuntu runner.
-5. Open the run after both requested jobs succeed. Download ZIPs under **Artifacts**. Each contains MP4, SRT, transcript, metadata and credits.
+## Request a new production
+Add a bilingual episode JSON in studio/episodes/ and register it in catalogue.json. Set studio/request.json with an array of 1–10 episode IDs, language (both/fr/en), format, quality, voice, renderer and a request ID. A push to main changing studio files starts the workflow. Manual production is also possible via GitHub Actions. All dependencies are installed on hosted Ubuntu.
 
-Pushes changing studio files on main automatically render the episode selected in studio/request.json in both languages. To launch a new episode without a manual button, commit its manifest and update request.json together; change request_id to rerun the same episode. The manual workflow remains optional. No API key or paid voice subscription is required. Public repository standard hosted runners are normally free; usage and retention remain subject to GitHub limits. Artifacts expire after 90 days; download them for permanent use. No automatic YouTube publication and no videos committed to Git by the workflow.
+## Outputs
+- Every successful render: temporary ZIP artifact (MP4, SRT, transcript, metadata, credits), retained 90 days.
+- Final Manim/Piper renders on main: persistent GitHub Release assets, one release per episode. The website detects these assets via the public GitHub API. Drafts and alternate voice previews are not published.
+- No automatic upload to social media. Review results before sharing.
 
-## French / Français
-
-Tout est exécuté sur GitHub, y compris Python, LaTeX, Manim, FFmpeg et Piper. Le mode Piper est une voix neuronale locale au serveur; eSpeak est une solution de secours robotique. Le rendu horizontal final est 1920 × 1080; le vertical est 1080 × 1920. Le mode preview est plus simple. Vérifier le résultat avant publication, notamment la prononciation des expressions mathématiques. Le code original et les anciens MP4 sont conservés. Les fichiers créés par le workflow ne sont pas publiés sur YouTube.
-
-## Credits
-See [VOICE_CREDITS.md](VOICE_CREDITS.md). Review the model cards and attribution before publication.
+## Français
+Aucun logiciel à installer. Modifier la demande de production sur GitHub suffit. Les films finaux sont hébergés dans les publications GitHub; le site les affiche avec les démonstrations et transcriptions. Les anciennes vidéos et anciens codes sont dans archived/. Les sous-titres SRT sont téléchargeables séparément. L'accès aux serveurs et les limites restent soumis à GitHub. Si une voix ou un rendu échoue, consulter les logs Actions; aucune publication n'est effectuée par le job de publication tant que les rendus demandés n'ont pas réussi.

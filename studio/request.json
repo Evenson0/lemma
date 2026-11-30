@@ -1,8 +1,13 @@
 {
-  "episode": "001-round-robin",
+  "episodes": [
+    "001-round-robin",
+    "002-infinitely-many-primes",
+    "003-monty-hall"
+  ],
+  "language": "both",
   "format": "horizontal",
   "quality": "final",
   "voice": "piper",
   "renderer": "manim",
-  "request_id": "pilot-001"
+  "request_id": "collection-01"
 }

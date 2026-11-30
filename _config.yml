@@ -1,0 +1,14 @@
+title: Lemma
+url: "https://evenson0.github.io"
+baseurl: "/lemma"
+exclude:
+  - archived
+  - README.md
+  - studio/INSTALL.md
+  - studio/CLOUD.md
+  - studio/tests
+  - studio/pipeline.py
+  - studio/preview.py
+  - studio/scene.py
+  - studio/requirements.txt
+  - studio/request.json

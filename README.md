@@ -1,54 +1,31 @@
-# LEMMA · Mathematical Video Studio
+# LEMMA · Mathematical cinema / Cinéma mathématique
 
-**FR / EN** · Studio indépendant de production mathématique, du problème à la vidéo narrée. An independent mathematical production studio, from problem to narrated video.
+**[Visit Lemma / Visiter Lemma](https://evenson0.github.io/lemma/)** · FR / EN
 
-## Studio / Production
+An independent mathematical film studio and proof library. Each episode has an original bilingual script, a mathematical demonstration, and a downloadable narrated film once published.
 
-**[Launch cloud production / Lancer la production sur GitHub](https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml)**. No local installation required. To queue a new render, update [studio/request.json](studio/request.json); both languages render automatically on main. See [cloud workflow guide](studio/CLOUD.md).
+Un studio indépendant de films et démonstrations mathématiques. Chaque épisode possède un scénario bilingue, une démonstration et, après publication, une vidéo narrée téléchargeable.
 
-- [Installation Windows et premières vidéos](studio/INSTALL.md)
-- [Catalogue des problèmes d'origine](CATALOGUE.md)
-- [Premier épisode bilingue : tournoi toutes rondes](studio/episodes/001-round-robin.json)
-- [Moteur de production](studio/pipeline.py) : narration par séquence, animation Manim ou aperçu Pillow, assemblage FFmpeg, MP4, SRT et transcription.
-- [Scènes Manim originales](manim/README.md), [livre LaTeX](book/main.tex) et [exports historiques](videos/README.md) conservés.
+## Studio
 
-## Workflow / Chaîne de production
+- [Website catalogue](catalogue.json)
+- [Episode manifests](studio/episodes/)
+- [Cloud workflow](https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml)
+- [Production request](studio/request.json)
+- [Cloud guide](studio/CLOUD.md)
+- [Persistent videos / Films](https://github.com/Evenson0/lemma/releases)
+- [Archived original work](archived/) — original LaTeX book, scenes, covers and MP4 files.
 
-1. Choisir un problème et vérifier sa solution.
-2. Écrire les séquences FR/EN dans un manifeste JSON.
-3. Générer les voix locales, en ligne ou importer des fichiers WAV.
-4. Produire les animations, synchronisées sur la durée de chaque séquence.
-5. Vérifier la vidéo et les sous-titres, exporter et publier manuellement.
+No installation. Add an episode manifest with a bilingual proof and register it in catalogue.json, then set studio/request.json to the episodes to render. On main, GitHub Actions generates FR/EN videos and automatically publishes successful final Manim/Piper renders to GitHub Releases. Drafts remain temporary artifacts. The website reads release assets dynamically. Publication to the public repository is intentional; no upload to YouTube is performed.
 
-Choose a problem; verify the proof; write bilingual beats; generate or import speech; render synchronized animation; review and publish manually. The cloud workflow produces narrated masters as downloadable artifacts; check run status before publication. No API key is stored.
+Aucune installation. Le site est statique et responsive; GitHub Pages sert le catalogue et les preuves. Les vidéos finales sont publiées automatiquement sur GitHub Releases, les brouillons restent dans les artefacts temporaires. La navigation est bilingue et indépendante des autres projets.
 
-## Original project / Projet original
+## Source tree
 
-Lemma rassemble les problèmes d’olympiade de l’atelier mathématique d’Evenson Auguste et les ressources utilisées pour les adapter en vidéos Lemmatica.
+- index.html, site/: public interface
+- catalogue.json: editorial index
+- studio/: new production engine and original episodes
+- archived/: previous works (not in the public library)
+- .github/workflows/: cloud build and release
 
-- [Livre LaTeX](book/main.tex) avec les énoncés en première partie et les solutions en seconde partie.
-- [Catalogue des problèmes](CATALOGUE.md) avec les liens vers le livre, les scènes et les vidéos.
-- [Production Manim](manim/README.md) avec les commandes de rendu.
-- [Exports Lemmatica](videos/README.md) classés par semaine.
-
-## Compiler le livre
-
-Avec une distribution TeX comprenant XeLaTeX, depuis la racine du dépôt :
-
-```sh
-mkdir -p build/book
-cd book
-xelatex -halt-on-error -output-directory=../build/book main.tex
-xelatex -halt-on-error -output-directory=../build/book main.tex
-```
-
-Le PDF est généré dans `build/book/main.pdf`.
-
-## Ajouter un problème et sa vidéo
-
-1. Créer un fichier dans `book/problems/` sur le modèle du [problème 4](book/problems/004-token_game_100_strategy.tex). Utiliser un numéro libre et un nom descriptif.
-2. Ajouter le fichier à `book/problem-list.tex` et au [catalogue](CATALOGUE.md).
-3. Créer la scène dans `manim/scenes/` et, au besoin, sa couverture dans `manim/covers/`, avec le même nom de base.
-4. Vérifier le rendu en basse qualité avant de lancer l’export final. Déposer le MP4 dans le dossier de la semaine et ajouter le lien au catalogue.
-
-Le texte initial provient de la [banque d’olympiade du blog](https://github.com/Evenson0/evenson0.github.io/blob/master/assets/data/olympiad-problems.json). Les énoncés et les solutions conservent l’anglais de cette source.
+Voice credits: [studio/VOICE_CREDITS.md](studio/VOICE_CREDITS.md). Review math, audio and accessibility before sharing outside the site.
