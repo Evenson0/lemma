@@ -12,3 +12,5 @@ exclude:
   - studio/scene.py
   - studio/requirements.txt
   - studio/request.json
+
+  - studio/round_robin.py

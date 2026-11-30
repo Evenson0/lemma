@@ -126,7 +126,11 @@ jobs:
         if: env.VOICE == 'piper'
         run: |
           mkdir -p build/voices
-          if [ "$LANG_CODE" = fr ]; then MODEL=fr_FR-siwis-medium; else MODEL=en_US-ljspeech-medium; fi
+          if [ "$EPISODE" = 001-round-robin ]; then
+            if [ "$LANG_CODE" = fr ]; then MODEL=fr_FR-tom-medium; else MODEL=en_US-joe-medium; fi
+          else
+            if [ "$LANG_CODE" = fr ]; then MODEL=fr_FR-siwis-medium; else MODEL=en_US-ljspeech-medium; fi
+          fi
           python -m piper.download_voices --data-dir build/voices "$MODEL"
       - name: Render narrated video
         run: |
@@ -178,7 +182,10 @@ jobs:
             [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]]
             [[ "$LANG_CODE" =~ ^(fr|en)$ ]]
             [[ "$FORMAT" =~ ^(horizontal|vertical)$ ]]
+            revision=$(jq -er '.revision // 1' "$folder/metadata.json")
+            [[ "$revision" =~ ^[1-9][0-9]*$ ]]
             tag="episode-$EPISODE"
+            if [ "$revision" != 1 ]; then tag="$tag-v$revision"; fi
             prefix="$EPISODE-$LANG_CODE-$FORMAT"
             test -s "$folder/$prefix.mp4"
             test -s "$folder/$prefix.srt"

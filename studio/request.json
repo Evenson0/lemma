@@ -1,13 +1,11 @@
 {
   "episodes": [
-    "001-round-robin",
-    "002-infinitely-many-primes",
-    "003-monty-hall"
+    "001-round-robin"
   ],
   "language": "both",
   "format": "horizontal",
   "quality": "final",
   "voice": "piper",
   "renderer": "manim",
-  "request_id": "collection-01"
+  "request_id": "round-robin-revision-2"
 }

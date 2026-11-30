@@ -10,11 +10,11 @@
         "en": "The round-robin identity"
       },
       "description": {
-        "fr": "Une contrainte individuelle et une conservation globale suffisent à établir une identité surprenante entre victoires et défaites.",
-        "en": "An individual constraint and a global conservation law establish a surprising identity between wins and losses."
+        "fr": "Putnam 1965 B2 : une preuve géométrique et algébrique, puis une preuve combinatoire par triples.",
+        "en": "1965 Putnam B2: a geometric and algebraic proof, followed by a combinatorial proof using triples."
       },
       "formula": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
-      "release": "episode-001-round-robin"
+      "release": "episode-001-round-robin-v2"
     },
     {
       "id": "002-infinitely-many-primes",

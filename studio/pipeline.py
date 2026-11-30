@@ -40,18 +40,19 @@ def duration(path):
         raise ValueError("Invalid audio duration")
     return seconds
 
-def voice(text, lang, backend, target, external):
+def voice(text, lang, backend, target, external, cinematic=False):
     if backend == "recorded":
         if not external or not external.is_file():
             raise SystemExit(f"Missing voice recording: {external}")
         source = external
     elif backend == "piper":
         source = target.with_name(target.stem + "-raw.wav")
-        model = {"fr": "fr_FR-siwis-medium", "en": "en_US-ljspeech-medium"}[lang]
+        model = ({"fr": "fr_FR-tom-medium", "en": "en_US-joe-medium"} if cinematic else {"fr": "fr_FR-siwis-medium", "en": "en_US-ljspeech-medium"})[lang]
         model_dir = ROOT / "build" / "voices"
         if not (model_dir / (model + ".onnx")).is_file():
             raise SystemExit("Piper voice model missing; use the GitHub Actions workflow.")
-        run(sys.executable, "-m", "piper", "--data-dir", model_dir, "-m", model, "-f", source, "--", text)
+        opts = ["--length-scale", "1.10", "--sentence-silence", "0.35"] if cinematic else []
+        run(sys.executable, "-m", "piper", "--data-dir", model_dir, "-m", model, *opts, "-f", source, "--", text)
     elif backend == "gtts":
         from gtts import gTTS
         source = target.with_suffix(".mp3")
@@ -91,13 +92,14 @@ def build(args):
     if args.format == "vertical":
         width, height = height, width
     fps=30
+    cinematic = ep.get("renderer") == "round_robin"
     plan=[]; captions=[]; offset=0.0
     for b in ep["beats"]:
         audio=out/f'{b["id"]}.wav'
         external=Path(args.recordings)/f'{b["id"]}.wav' if args.recordings else None
-        voice(b["narration"][args.lang],args.lang,args.voice,audio,external)
+        voice(b["narration"][args.lang],args.lang,args.voice,audio,external,cinematic)
         spoken=duration(audio)
-        seconds=math.ceil((spoken+0.65)*fps)/fps
+        seconds=math.ceil((spoken+(1.0 if cinematic else 0.65))*fps)/fps
         plan.append(dict(b, audio=str(audio.resolve()), seconds=seconds))
         captions.append(f'{len(captions)+1}\n{stamp(offset)} --> {stamp(offset+spoken)}\n{b["narration"][args.lang]}\n')
         offset+=seconds
@@ -107,7 +109,7 @@ def build(args):
     if args.renderer=="manim":
         run(sys.executable,"-m","manim","--renderer","cairo","--format","mp4",
             "-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
-            "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/"scene.py"),"LemmaEpisode",env=env,cwd=ROOT)
+            "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/("round_robin.py" if cinematic else "scene.py")),"RoundRobinFilm" if cinematic else "LemmaEpisode",env=env,cwd=ROOT)
         matches=list((out/"media").rglob("lemma-visuals.mp4"))
         if len(matches)!=1:
             raise SystemExit("Expected exactly one Manim video")
@@ -128,14 +130,14 @@ def build(args):
             with wave.open(str(w),"rb") as src:
                 dest.writeframes(src.readframes(src.getnframes()))
     final=out/"episode.mp4"
-    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final)
+    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-af","highpass=f=75,acompressor=threshold=0.125:ratio=2:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=7","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final)
     (out/"episode.srt").write_text("\n".join(captions),encoding="utf-8")
     (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
     probe = json.loads(subprocess.check_output([require("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)], text=True))
     kinds = {s["codec_type"] for s in probe["streams"]}
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":args.voice,"renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"revision":ep.get("revision",1),"language":args.lang,"voice":args.voice,"renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
     print(final)
 
 def main():

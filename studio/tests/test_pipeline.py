@@ -28,4 +28,11 @@ class StudioTests(unittest.TestCase):
                     if flip:a,b=b,a
                     wins[a]+=1;losses[b]+=1
                 self.assertEqual(sum(x*x for x in wins),sum(x*x for x in losses))
+                self.assertEqual(sum(x*(x-1)//2 for x in wins),sum(x*(x-1)//2 for x in losses))
+    def test_four_player_example(self):
+        wins=[3,1,1,1];losses=[0,2,2,2]
+        self.assertEqual(sum(x*x for x in wins),12)
+        self.assertEqual(sum(x*x for x in losses),12)
+        self.assertEqual(sum(x**3 for x in wins),30)
+        self.assertEqual(sum(x**3 for x in losses),24)
 if __name__=="__main__":unittest.main()
