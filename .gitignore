@@ -5,3 +5,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 /manim/assets/music/*.mp3
+
+/.env
+/.venv-legacy/
+/studio/recordings/

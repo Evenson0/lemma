@@ -1,0 +1,153 @@
+"""Lemma Studio: render one bilingual episode to MP4 + SRT + transcript."""
+from __future__ import annotations
+import argparse, json, math, os, shutil, subprocess, sys, wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EPISODES = ROOT / "studio" / "episodes"
+
+def run(*args, **kwargs):
+    subprocess.run([str(x) for x in args], check=True, **kwargs)
+
+def require(name):
+    result = shutil.which(name)
+    if not result:
+        raise SystemExit(f"Missing executable: {name}. See studio/INSTALL.md")
+    return result
+
+def load_episode(slug):
+    if not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
+        raise ValueError("Invalid episode ID")
+    ep = json.loads((EPISODES / f"{slug}.json").read_text(encoding="utf-8"))
+    if ep["id"] != slug or not ep["beats"]:
+        raise ValueError("Invalid episode")
+    seen = set()
+    for b in ep["beats"]:
+        if not b["id"].isdigit() or b["id"] in seen:
+            raise ValueError("Duplicate or invalid beat ID")
+        seen.add(b["id"])
+        for k in ("heading", "formula", "narration"):
+            for lang in ("fr", "en"):
+                if not isinstance(b[k][lang], str) or not b[k][lang].strip():
+                    raise ValueError(f"Missing {k} ({lang})")
+    return ep
+
+def duration(path):
+    result = subprocess.check_output([require("ffprobe"), "-v", "error", "-show_entries",
+        "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)], text=True)
+    seconds = float(result.strip())
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("Invalid audio duration")
+    return seconds
+
+def voice(text, lang, backend, target, external):
+    if backend == "recorded":
+        if not external or not external.is_file():
+            raise SystemExit(f"Missing voice recording: {external}")
+        source = external
+    elif backend == "gtts":
+        from gtts import gTTS
+        source = target.with_suffix(".mp3")
+        gTTS(text=text, lang=lang).save(str(source))
+    elif backend == "espeak":
+        source = target.with_name(target.stem + "-raw.wav")
+        run(require("espeak"), "-v", lang, "-s", "145", "-w", source, text)
+    elif backend == "sapi":
+        source = target.with_name(target.stem + "-raw.wav")
+        env = dict(os.environ, LEMMA_TEXT=text, LEMMA_LANG=lang, LEMMA_WAV=str(source.resolve()))
+        run(require("powershell"), "-NoProfile", "-Command",
+            "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Speech; "
+            "$s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            "$v=$s.GetInstalledVoices() | Where-Object {$_.Enabled -and $_.VoiceInfo.Culture.Name.StartsWith($env:LEMMA_LANG)} | Select-Object -First 1; "
+            "if (!$v) {throw 'Install a matching Windows speech voice'}; "
+            "$s.SelectVoice($v.VoiceInfo.Name); $s.Rate=-1; "
+            "$s.SetOutputToWaveFile($env:LEMMA_WAV); $s.Speak($env:LEMMA_TEXT); $s.Dispose()", env=env)
+    else:
+        raise ValueError(backend)
+    run(require("ffmpeg"), "-y", "-v", "error", "-i", source,
+        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", target)
+
+def stamp(seconds):
+    ms = round(seconds * 1000)
+    h, rem = divmod(ms, 3600000)
+    m, rem = divmod(rem, 60000)
+    s, ms = divmod(rem, 1000)
+    return f"{h:02}:{m:02}:{s:02},{ms:03}"
+
+def build(args):
+    ep = load_episode(args.episode)
+    ff = require("ffmpeg")
+    require("ffprobe")
+    out = ROOT / "build" / "studio" / ep["id"] / args.lang / args.format / args.quality
+    out.mkdir(parents=True, exist_ok=True)
+    width, height = (1920,1080) if args.quality=="final" else (960,540)
+    if args.format == "vertical":
+        width, height = height, width
+    fps=30
+    plan=[]; captions=[]; offset=0.0
+    for b in ep["beats"]:
+        audio=out/f'{b["id"]}.wav'
+        external=Path(args.recordings)/f'{b["id"]}.wav' if args.recordings else None
+        voice(b["narration"][args.lang],args.lang,args.voice,audio,external)
+        spoken=duration(audio)
+        seconds=math.ceil((spoken+0.65)*fps)/fps
+        plan.append(dict(b, audio=str(audio.resolve()), seconds=seconds))
+        captions.append(f'{len(captions)+1}\n{stamp(offset)} --> {stamp(offset+spoken)}\n{b["narration"][args.lang]}\n')
+        offset+=seconds
+    planpath=out/"render-plan.json"
+    planpath.write_text(json.dumps({"beats":plan,"lang":args.lang,"title":ep["title"][args.lang],"format":args.format},ensure_ascii=False),encoding="utf-8")
+    env=dict(os.environ,LEMMA_PLAN=str(planpath.resolve()))
+    if args.renderer=="manim":
+        run(sys.executable,"-m","manim","--renderer","cairo","--format","mp4",
+            "-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
+            "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/"scene.py"),"LemmaEpisode",env=env,cwd=ROOT)
+        matches=list((out/"media").rglob("lemma-visuals.mp4"))
+        if len(matches)!=1:
+            raise SystemExit("Expected exactly one Manim video")
+        visuals=matches[0]
+    else:
+        from preview import render
+        visuals=render(plan,args.lang,out,width,height,fps)
+    # Normalize each beat to its allotted duration, including a short tail.
+    wavs=[]
+    for b in plan:
+        padded=out/f'{b["id"]}-padded.wav'
+        run(ff,"-y","-v","error","-i",b["audio"],"-af","apad","-t",f'{b["seconds"]:.6f}',"-ar","48000","-ac","1",padded)
+        wavs.append(padded)
+    merged=out/"narration.wav"
+    with wave.open(str(merged),"wb") as dest:
+        dest.setnchannels(1);dest.setsampwidth(2);dest.setframerate(48000)
+        for w in wavs:
+            with wave.open(str(w),"rb") as src:
+                dest.writeframes(src.readframes(src.getnframes()))
+    final=out/"episode.mp4"
+    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final)
+    (out/"episode.srt").write_text("\n".join(captions),encoding="utf-8")
+    (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
+    print(final)
+
+def main():
+    parser=argparse.ArgumentParser()
+    sub=parser.add_subparsers(dest="command",required=True)
+    sub.add_parser("list")
+    sub.add_parser("check")
+    p=sub.add_parser("render")
+    p.add_argument("episode")
+    p.add_argument("--lang",choices=["fr","en"],default="fr")
+    p.add_argument("--voice",choices=["gtts","sapi","espeak","recorded"],default="sapi" if os.name=="nt" else "espeak")
+    p.add_argument("--recordings",help="Directory with 01.wav, 02.wav, etc.")
+    p.add_argument("--renderer",choices=["manim","preview"],default="manim")
+    p.add_argument("--format",choices=["horizontal","vertical"],default="horizontal")
+    p.add_argument("--quality",choices=["draft","final"],default="draft")
+    args=parser.parse_args()
+    if args.command=="list":
+        for f in sorted(EPISODES.glob("*.json")):
+            ep=load_episode(f.stem);print(ep["id"],"-",ep["title"]["fr"])
+    elif args.command=="check":
+        for f in sorted(EPISODES.glob("*.json")):load_episode(f.stem)
+        print("Episode manifests OK")
+        for name in ("ffmpeg","ffprobe","latex","dvisvgm","espeak","powershell"):
+            print(name,shutil.which(name) or "not found (some are optional)")
+    else:
+        build(args)
+if __name__=="__main__":main()

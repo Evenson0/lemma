@@ -1,4 +1,26 @@
-# Lemma
+# LEMMA · Mathematical Video Studio
+
+**FR / EN** · Studio indépendant de production mathématique, du problème à la vidéo narrée. An independent mathematical production studio, from problem to narrated video.
+
+## Studio / Production
+
+- [Installation Windows et premières vidéos](studio/INSTALL.md)
+- [Catalogue des problèmes d'origine](CATALOGUE.md)
+- [Premier épisode bilingue : tournoi toutes rondes](studio/episodes/001-round-robin.json)
+- [Moteur de production](studio/pipeline.py) : narration par séquence, animation Manim ou aperçu Pillow, assemblage FFmpeg, MP4, SRT et transcription.
+- [Scènes Manim originales](manim/README.md), [livre LaTeX](book/main.tex) et [exports historiques](videos/README.md) conservés.
+
+## Workflow / Chaîne de production
+
+1. Choisir un problème et vérifier sa solution.
+2. Écrire les séquences FR/EN dans un manifeste JSON.
+3. Générer les voix locales, en ligne ou importer des fichiers WAV.
+4. Produire les animations, synchronisées sur la durée de chaque séquence.
+5. Vérifier la vidéo et les sous-titres, exporter et publier manuellement.
+
+Choose a problem; verify the proof; write bilingual beats; generate or import speech; render synchronized animation; review and publish manually. The pilot is source-ready, not yet a published Manim master. No API key is stored.
+
+## Original project / Projet original
 
 Lemma rassemble les problèmes d’olympiade de l’atelier mathématique d’Evenson Auguste et les ressources utilisées pour les adapter en vidéos Lemmatica.
 

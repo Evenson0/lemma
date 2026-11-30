@@ -1,0 +1,113 @@
+{
+  "id": "001-round-robin",
+  "series": "Olympiad",
+  "source": "book/problems/001-round_robin_identity.tex",
+  "title": {
+    "fr": "L’identité du tournoi toutes rondes",
+    "en": "The round-robin identity"
+  },
+  "beats": [
+    {
+      "id": "01",
+      "heading": {
+        "fr": "Un tournoi, une identité surprenante",
+        "en": "A tournament, a surprising identity"
+      },
+      "formula": {
+        "fr": "Tournoi toutes rondes",
+        "en": "Round-robin tournament"
+      },
+      "latex": "",
+      "visual": "tournament",
+      "narration": {
+        "fr": "Pour n joueurs, chaque paire dispute exactement un match, sans match nul. Une victoire pour l’un est une défaite pour l’autre.",
+        "en": "With n players, every pair plays exactly one match, with no draws. A win for one is a loss for another."
+      }
+    },
+    {
+      "id": "02",
+      "heading": {
+        "fr": "Le défi",
+        "en": "The challenge"
+      },
+      "formula": {
+        "fr": "Σ Wₖ² = Σ Lₖ²",
+        "en": "Σ Wₖ² = Σ Lₖ²"
+      },
+      "latex": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
+      "visual": "equation",
+      "narration": {
+        "fr": "On note W indice k le nombre de victoires du joueur k et L indice k son nombre de défaites. Pourquoi les sommes des carrés sont-elles égales ?",
+        "en": "Let W sub k be the number of wins of player k, and L sub k the number of losses. Why are the sums of their squares equal?"
+      }
+    },
+    {
+      "id": "03",
+      "heading": {
+        "fr": "Une contrainte individuelle",
+        "en": "An individual constraint"
+      },
+      "formula": {
+        "fr": "Wₖ + Lₖ = n − 1",
+        "en": "Wₖ + Lₖ = n − 1"
+      },
+      "latex": "W_k+L_k=n-1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Chaque joueur affronte exactement n moins un adversaires. Son nombre de victoires plus son nombre de défaites vaut donc n moins un.",
+        "en": "Each player faces exactly n minus one opponents. Their number of wins plus losses is therefore n minus one."
+      }
+    },
+    {
+      "id": "04",
+      "heading": {
+        "fr": "Factoriser",
+        "en": "Factor the difference"
+      },
+      "formula": {
+        "fr": "Σ(Wₖ² − Lₖ²)\n= (n − 1) Σ(Wₖ − Lₖ)",
+        "en": "Σ(Wₖ² − Lₖ²)\n= (n − 1) Σ(Wₖ − Lₖ)"
+      },
+      "latex": "\\sum_{k=1}^n(W_k^2-L_k^2)=(n-1)\\sum_{k=1}^n(W_k-L_k)",
+      "visual": "equation",
+      "narration": {
+        "fr": "La différence des carrés se factorise. Puisque la somme des victoires et des défaites de chaque joueur est constante, on sort n moins un de la somme.",
+        "en": "Factor the difference of squares. Since the sum of wins and losses of each player is constant, take n minus one outside the sum."
+      }
+    },
+    {
+      "id": "05",
+      "heading": {
+        "fr": "Une conservation globale",
+        "en": "A global conservation law"
+      },
+      "formula": {
+        "fr": "Σ Wₖ = Σ Lₖ",
+        "en": "Σ Wₖ = Σ Lₖ"
+      },
+      "latex": "\\sum_{k=1}^n W_k=\\sum_{k=1}^n L_k",
+      "visual": "balance",
+      "narration": {
+        "fr": "Chaque match ajoute exactement une victoire et une défaite au tournoi. Le total des victoires est donc égal au total des défaites.",
+        "en": "Each match adds exactly one win and one loss to the tournament. The total number of wins equals the total number of losses."
+      }
+    },
+    {
+      "id": "06",
+      "heading": {
+        "fr": "L’identité est démontrée",
+        "en": "The identity is proved"
+      },
+      "formula": {
+        "fr": "Σ Wₖ² = Σ Lₖ²",
+        "en": "Σ Wₖ² = Σ Lₖ²"
+      },
+      "latex": "\\boxed{\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2}",
+      "visual": "equation",
+      "narration": {
+        "fr": "La différence est nulle. Nous avons démontré l’identité, même lorsqu’il n’y a qu’un seul joueur. Une contrainte locale et une conservation globale : c’est toute la preuve.",
+        "en": "The difference is zero. We have proved the identity even for a single player. A local constraint and a global conservation law: that is the entire proof."
+      }
+    }
+  ]
+}
