@@ -1,3 +1,7 @@
+# Cloud-first / Production sans installation
+
+Use [GitHub Actions](CLOUD.md). Local installation is optional and not needed.
+
 # Installation / Setup (Windows)
 
 ## 1. PowerShell

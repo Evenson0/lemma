@@ -1,0 +1,112 @@
+name: Lemma Studio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'studio/**'
+      - '.github/workflows/lemma-studio.yml'
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode ID / Identifiant'
+        default: '001-round-robin'
+        required: true
+        type: string
+      language:
+        description: 'Languages / Langues'
+        type: choice
+        options: [both, fr, en]
+        default: both
+      format:
+        description: 'Video format / Format vidéo'
+        type: choice
+        options: [horizontal, vertical]
+        default: horizontal
+      quality:
+        description: 'Quality / Qualité'
+        type: choice
+        options: [draft, final]
+        default: final
+      voice:
+        description: 'Narrator / Narrateur'
+        type: choice
+        options: [piper, espeak]
+        default: piper
+      renderer:
+        description: 'Animation engine / Moteur'
+        type: choice
+        options: [manim, preview]
+        default: manim
+permissions:
+  contents: read
+concurrency:
+  group: lemma-studio-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'auto' }}
+  cancel-in-progress: true
+jobs:
+  render:
+    name: Render ${{ matrix.lang }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [fr, en]
+    env:
+      EPISODE: ${{ inputs.episode || '001-round-robin' }}
+      FORMAT: ${{ inputs.format || 'horizontal' }}
+      QUALITY: ${{ inputs.quality || 'final' }}
+      VOICE: ${{ inputs.voice || 'piper' }}
+      RENDERER: ${{ inputs.renderer || 'manim' }}
+      LANG_CODE: ${{ matrix.lang }}
+      REQUESTED_LANG: ${{ inputs.language || 'both' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: studio/requirements.txt
+      - name: Install system tools
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak libcairo2-dev libpango1.0-dev pkg-config build-essential texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm fonts-dejavu-core
+      - name: Install studio
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        run: |
+          python -m pip install -r studio/requirements.txt
+          python studio/pipeline.py check
+          python -m unittest discover -s studio/tests -v
+      - name: Download neural voice
+        if: (env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang) && env.VOICE == 'piper'
+        run: |
+          mkdir -p build/voices
+          if [ "$LANG_CODE" = fr ]; then MODEL=fr_FR-siwis-medium; else MODEL=en_US-ljspeech-medium; fi
+          python -m piper.download_voices --data-dir build/voices "$MODEL"
+      - name: Render narrated video
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        run: |
+          python studio/pipeline.py render "$EPISODE" --lang "$LANG_CODE" --format "$FORMAT" --quality "$QUALITY" --voice "$VOICE" --renderer "$RENDERER"
+      - name: Package deliverables
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        run: |
+          mkdir -p delivery
+          DIR="build/studio/$EPISODE/$LANG_CODE/$FORMAT/$QUALITY"
+          cp "$DIR/episode.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
+          cp "$DIR/episode.srt" "delivery/$EPISODE-$LANG_CODE-$FORMAT.srt"
+          cp "$DIR/transcript.md" "$DIR/metadata.json" delivery/
+          cp studio/VOICE_CREDITS.md delivery/
+          ffprobe -v error -show_entries stream=codec_type,width,height -of json "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
+          echo "### ▶ $EPISODE / $LANG_CODE / $FORMAT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download the ZIP from **Artifacts** below. Includes MP4, SRT, transcript and voice credits." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
+        with:
+          name: lemma-${{ env.EPISODE }}-${{ matrix.lang }}-${{ env.FORMAT }}-${{ env.QUALITY }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 90

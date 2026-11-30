@@ -4,6 +4,8 @@
 
 ## Studio / Production
 
+**[Launch cloud production / Lancer la production sur GitHub](https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml)**. No local installation required. See [cloud workflow guide](studio/CLOUD.md).
+
 - [Installation Windows et premières vidéos](studio/INSTALL.md)
 - [Catalogue des problèmes d'origine](CATALOGUE.md)
 - [Premier épisode bilingue : tournoi toutes rondes](studio/episodes/001-round-robin.json)
@@ -18,7 +20,7 @@
 4. Produire les animations, synchronisées sur la durée de chaque séquence.
 5. Vérifier la vidéo et les sous-titres, exporter et publier manuellement.
 
-Choose a problem; verify the proof; write bilingual beats; generate or import speech; render synchronized animation; review and publish manually. The pilot is source-ready, not yet a published Manim master. No API key is stored.
+Choose a problem; verify the proof; write bilingual beats; generate or import speech; render synchronized animation; review and publish manually. The cloud workflow produces narrated masters as downloadable artifacts; check run status before publication. No API key is stored.
 
 ## Original project / Projet original
 
