@@ -4,7 +4,7 @@
 
 ## Studio / Production
 
-**[Launch cloud production / Lancer la production sur GitHub](https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml)**. No local installation required. See [cloud workflow guide](studio/CLOUD.md).
+**[Launch cloud production / Lancer la production sur GitHub](https://github.com/Evenson0/lemma/actions/workflows/lemma-studio.yml)**. No local installation required. To queue a new render, update [studio/request.json](studio/request.json); both languages render automatically on main. See [cloud workflow guide](studio/CLOUD.md).
 
 - [Installation Windows et premières vidéos](studio/INSTALL.md)
 - [Catalogue des problèmes d'origine](CATALOGUE.md)

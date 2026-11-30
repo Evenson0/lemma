@@ -64,6 +64,31 @@ jobs:
         if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
         with:
           persist-credentials: false
+      - name: Read cloud production request
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          request=json.loads(Path("studio/request.json").read_text(encoding="utf-8"))
+          episode=request["episode"]
+          if not re.fullmatch(r"[a-z0-9-]+", episode):
+              raise ValueError("Invalid episode ID")
+          if not Path(f"studio/episodes/{episode}.json").is_file():
+              raise FileNotFoundError(episode)
+          values={"EPISODE":episode}
+          for key, options in {
+              "format": {"horizontal","vertical"},
+              "quality": {"draft","final"},
+              "voice": {"piper","espeak"},
+              "renderer": {"manim","preview"},
+          }.items():
+              value=request[key]
+              if value not in options: raise ValueError(key)
+              values[key.upper()]=value
+          with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
+              for key,value in values.items(): f.write(f"{key}={value}\n")
+          PY
       - uses: actions/setup-python@v5
         if: env.REQUESTED_LANG == 'both' || env.REQUESTED_LANG == matrix.lang
         with:

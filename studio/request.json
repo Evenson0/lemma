@@ -1,0 +1,8 @@
+{
+  "episode": "001-round-robin",
+  "format": "horizontal",
+  "quality": "final",
+  "voice": "piper",
+  "renderer": "manim",
+  "request_id": "pilot-001"
+}
