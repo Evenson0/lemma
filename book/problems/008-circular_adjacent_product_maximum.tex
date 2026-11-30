@@ -1,0 +1,17 @@
+\begin{problem}{8}{Maximum cyclic adjacent product}
+Let \(\{x_1,\dots,x_n\}=\{1,2,\dots,n\}\). Find the maximum of \[ x_1x_2 + x_2x_3 + \cdots + x_nx_1. \]
+\end{problem}
+
+\begin{solution}
+View the numbers arranged on a circle.
+
+Suppose two adjacent pairs \(a,b\) and \(c,d\) appear in that order, with \(a<d\) and \(b>c\).
+
+Reversing the segment between \(b\) and \(c\) increases the sum by \[ ac + bd - ab - cd = (d-a)(b-c) > 0. \]
+
+Thus no such configuration can occur in an optimal arrangement.
+
+This forces the largest elements to be adjacent in a rigid pattern. Starting from \(n\) and repeating the argument outward, one obtains the arrangement \[ (1,2,4,6,\dots,n,\; n-1,n-3,\dots,3). \]
+
+Evaluating the corresponding cyclic sum gives the maximum value \[ \boxed{\frac{2n^3 + 3n^2 - 11n + 18}{6}}. \]
+\end{solution}

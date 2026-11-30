@@ -1,0 +1,45 @@
+\begin{problem}{21}{A polynomial recurrence}
+Define a sequence of functions by \[ Q_0(x)=1, \qquad Q_1(x)=x, \] and, for \(n\ge 2\), \[ Q_n(x)=\frac{Q_{n-1}(x)^2-1}{Q_{n-2}(x)}. \] Prove that every \(Q_n(x)\) is in fact a polynomial.
+\end{problem}
+
+\begin{solution}
+At first sight, the recurrence is surprising because it involves division by \(Q_{n-2}(x)\). It is not obvious that the result should be a polynomial.
+
+We introduce a new sequence \(P_n(x)\) defined by \[ P_0(x)=1, \qquad P_1(x)=x, \] and \[ P_n(x)=xP_{n-1}(x)-P_{n-2}(x) \qquad \text{for } n\ge 2. \]
+
+Every \(P_n(x)\) is clearly a polynomial, since each term is obtained from previous polynomials by multiplication by \(x\) and subtraction.
+
+For example, \[ P_0(x)=1, \qquad P_1(x)=x, \qquad P_2(x)=x^2-1, \qquad P_3(x)=x^3-2x. \]
+
+We will prove that \(P_n\) satisfies the same recurrence as \(Q_n\).
+
+It is enough to prove the identity \[ P_{n-1}(x)^2-P_n(x)P_{n-2}(x)=1 \] for all \(n\ge 2\).
+
+For \(n=2\), we have \[ P_1(x)^2-P_2(x)P_0(x)=x^2-(x^2-1)\cdot 1=1. \]
+
+Assume now that \[ P_{n-1}(x)^2-P_n(x)P_{n-2}(x)=1. \]
+
+We want to prove \[ P_n(x)^2-P_{n+1}(x)P_{n-1}(x)=1. \]
+
+Using \[ P_{n+1}(x)=xP_n(x)-P_{n-1}(x), \] we compute \[ P_n(x)^2-P_{n+1}(x)P_{n-1}(x)=P_n(x)^2-\bigl(xP_n(x)-P_{n-1}(x)\bigr)P_{n-1}(x). \]
+
+Expanding gives \[ P_n(x)^2-xP_n(x)P_{n-1}(x)+P_{n-1}(x)^2. \]
+
+From the recurrence \[ P_n(x)=xP_{n-1}(x)-P_{n-2}(x), \] we get \[ xP_{n-1}(x)=P_n(x)+P_{n-2}(x). \]
+
+Substituting this gives \[ P_n(x)^2-\bigl(P_n(x)+P_{n-2}(x)\bigr)P_n(x)+P_{n-1}(x)^2. \]
+
+Therefore \[ P_n(x)^2-P_{n+1}(x)P_{n-1}(x)=P_{n-1}(x)^2-P_n(x)P_{n-2}(x). \]
+
+By the induction hypothesis, this equals \(1\).
+
+Thus the identity holds for all \(n\ge 2\).
+
+Rearranging \[ P_{n-1}(x)^2-P_n(x)P_{n-2}(x)=1 \] gives \[ P_n(x)=\frac{P_{n-1}(x)^2-1}{P_{n-2}(x)}. \]
+
+So the polynomial sequence \(P_n\) satisfies exactly the same recurrence as \(Q_n\), with the same initial conditions \[ P_0=Q_0=1, \qquad P_1=Q_1=x. \]
+
+Therefore \(Q_n(x)=P_n(x)\) for every \(n\).
+
+Since every \(P_n(x)\) is a polynomial, every \(Q_n(x)\) is also a polynomial.
+\end{solution}

@@ -1,0 +1,29 @@
+\begin{problem}{16}{Primes of the form \(x^4+4y^4\)}
+Find all prime numbers \(p\) that can be written as \[ p=x^4+4y^4, \] where \(x\) and \(y\) are positive integers.
+\end{problem}
+
+\begin{solution}
+We claim that the only such prime is \(p=5\).
+
+By Sophie Germain's identity, \[ x^4+4y^4=(x^2+2y^2+2xy)(x^2+2y^2-2xy). \]
+
+Equivalently, \[ x^4+4y^4=\left((x+y)^2+y^2\right)\left((x-y)^2+y^2\right). \]
+
+Thus \[ p=\left((x+y)^2+y^2\right)\left((x-y)^2+y^2\right). \]
+
+Since \(p\) is prime, one of the two factors must be equal to \(1\).
+
+But \[ (x+y)^2+y^2>1 \] because \(x\) and \(y\) are positive integers.
+
+Therefore the other factor must equal \(1\): \[ (x-y)^2+y^2=1. \]
+
+Since \(y\) is a positive integer, this forces \(y=1\).
+
+Then \[ (x-y)^2+1=1, \] so \[ (x-y)^2=0. \]
+
+Hence \[ x=y=1. \]
+
+Therefore \[ p=1^4+4\cdot 1^4=5. \]
+
+Since \(5\) is prime, it is indeed a valid solution.
+\end{solution}

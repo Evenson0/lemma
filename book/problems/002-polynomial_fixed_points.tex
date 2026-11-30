@@ -1,0 +1,19 @@
+\begin{problem}{2}{Polynomial fixed points}
+Let \( P(x) \) be a polynomial of degree \( n \) satisfying \[ P(k) = k \quad \text{for } k = 1,2,\ldots,n \] and \[ P(0) = 1. \] Find the value of \[ P(-1). \]
+\end{problem}
+
+\begin{solution}
+Let \[ Q(x) = P(x) - x. \]
+
+Then \( Q(x) \) is a polynomial of degree \( n \) whose roots are \( 1,2,\ldots,n \).
+
+Thus \( Q(x) \) must be of the form \[ Q(x) = c \prod_{k=1}^{n} (x-k) \] for some constant \( c \). Hence \[ P(x) = x + c \prod_{k=1}^{n} (x-k). \]
+
+Using the condition \( P(0)=1 \), we obtain \[ 1 = P(0) = c(-1)^n n! \] so \[ c = \frac{(-1)^n}{n!}. \]
+
+Therefore, \[ P(-1) = -1 + \frac{(-1)^n}{n!} \prod_{k=1}^{n} (-1-k). \]
+
+But \[ \prod_{k=1}^{n} (-1-k) = (-1)^n (n+1)!, \] so \[ P(-1) = -1 + (n+1) = n. \]
+
+Thus \[ \boxed{P(-1)=n}. \]
+\end{solution}

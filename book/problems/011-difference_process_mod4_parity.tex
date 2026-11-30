@@ -1,0 +1,27 @@
+\begin{problem}{11}{Parity under differences (variant)}
+We begin with the set of integers \(\{1,2,\dots,n\}\). At each step, choose two integers \(a\le b\) from the current set and replace them with the single integer \(b-a\). Repeating this operation reduces the number of elements by one each time, although repeated values may occur. Continue until only one integer remains. Determine whether this final integer is odd or even, depending on \(n \pmod 4\).
+\end{problem}
+
+\begin{solution}
+Let \(S_j\) be the set at step \(j\), and let \(s_j\) be the sum of its elements.
+
+If \(S_{j+1}\) is obtained from \(S_j\) by replacing \(a\le b\) with \(b-a\), then \[ s_{j+1}=s_j-a-b+(b-a)=s_j-2a. \]
+
+Therefore \[ s_{j+1}\equiv s_j \pmod 2. \]
+
+So the parity of the total sum is invariant.
+
+At the end only one integer remains, so its parity must be the same as that of the initial sum \[ 1+2+\cdots+n=\frac{n(n+1)}{2}. \]
+
+It remains to examine the parity of \(\frac{n(n+1)}{2}\) according to \(n\pmod 4\).
+
+If \(n=4k\), then \[ \frac{n(n+1)}{2}=2k(4k+1), \] which is even.
+
+If \(n=4k+1\), then \[ \frac{n(n+1)}{2}=(4k+1)(2k+1), \] which is odd.
+
+If \(n=4k+2\), then \[ \frac{n(n+1)}{2}=(2k+1)(4k+3), \] which is odd.
+
+If \(n=4k+3\), then \[ \frac{n(n+1)}{2}=(4k+3)(2k+2), \] which is even.
+
+Hence the final integer is even if \(n\equiv 0\) or \(3\pmod 4\), and odd if \(n\equiv 1\) or \(2\pmod 4\).
+\end{solution}

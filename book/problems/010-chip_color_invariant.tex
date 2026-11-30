@@ -1,0 +1,31 @@
+\begin{problem}{10}{Colored chips}
+Given \(11\) red chips, \(30\) white chips, and \(19\) blue chips, we may replace any two chips of different colours by two chips of the third colour. For example, a white chip and a blue chip may be replaced by two red chips. Can we ever reach a position where two different colours have the same number of chips?
+\end{problem}
+
+\begin{solution}
+Let \((r,w,b)\) denote the numbers of red, white, and blue chips.
+
+Consider the quantities \[ b-w \pmod 3 \qquad \text{and} \qquad r-b \pmod 3. \]
+
+We claim that both quantities are invariant under every allowed move.
+
+If \((r,w,b)\mapsto (r-1,w+2,b-1)\), then \[ b-w \mapsto (b-1)-(w+2)=b-w-3\equiv b-w \pmod 3, \] and \[ r-b \mapsto (r-1)-(b-1)=r-b. \]
+
+If \((r,w,b)\mapsto (r-1,w-1,b+2)\), then \[ b-w \mapsto (b+2)-(w-1)=b-w+3\equiv b-w \pmod 3, \] and \[ r-b \mapsto (r-1)-(b+2)=r-b-3\equiv r-b \pmod 3. \]
+
+If \((r,w,b)\mapsto (r+2,w-1,b-1)\), then \[ b-w \mapsto (b-1)-(w-1)=b-w, \] and \[ r-b \mapsto (r+2)-(b-1)=r-b+3\equiv r-b \pmod 3. \]
+
+Thus both residues remain unchanged throughout the process.
+
+Initially, \((r,w,b)=(11,30,19)\). Hence \[ b-w=19-30=-11\equiv 1 \pmod 3, \] and \[ r-b=11-19=-8\equiv 1 \pmod 3. \]
+
+Therefore, throughout the process, \[ b-w\equiv 1 \pmod 3 \qquad \text{and} \qquad r-b\equiv 1 \pmod 3. \]
+
+In particular, \(b\not\equiv w\pmod 3\) and \(r\not\equiv b\pmod 3\). It follows also that \(r\not\equiv w\pmod 3\).
+
+Thus \(r,w,b\) are always pairwise distinct modulo \(3\).
+
+If two colours had the same number of chips, then those two numbers would be congruent modulo \(3\), which is impossible.
+
+Hence no position with two equal colour counts can ever be reached.
+\end{solution}

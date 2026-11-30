@@ -1,0 +1,21 @@
+\begin{problem}{3}{Only eights and zeros}
+Find the smallest positive integer \( n \) such that every digit of \( 15n \) is either \( 8 \) or \( 0 \).
+\end{problem}
+
+\begin{solution}
+Let \( N = 15n \). Since \( N \) is divisible by \( 3 \) and \( 5 \), two conditions must hold.
+
+First, the sum of the digits of \( N \) must be divisible by \( 3 \). Second, the last digit of \( N \) must be \( 0 \) or \( 5 \).
+
+However, the digits of \( N \) are restricted to \( 0 \) and \( 8 \). Therefore the last digit cannot be \( 5 \), so it must be \( 0 \).
+
+If \( N \) contains \( k \) digits equal to \( 8 \), then the sum of its digits is \( 8k \). Hence \( 8k \) must be divisible by \( 3 \).
+
+Since \( 8 \equiv 2 \pmod{3} \), this means \( 2k \equiv 0 \pmod{3} \), so \( k \) must be a multiple of \( 3 \).
+
+The smallest such positive number ending in \( 0 \) and using exactly three \( 8 \)'s is \( 8880 \).
+
+Therefore \[ n = \frac{8880}{15} = 592. \]
+
+Thus the smallest positive integer satisfying the condition is \[ \boxed{592}. \]
+\end{solution}

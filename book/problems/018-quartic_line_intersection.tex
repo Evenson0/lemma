@@ -1,0 +1,23 @@
+\begin{problem}{18}{A quartic intersected by a line}
+Consider a line \(L\) that meets the graph \[ y=2x^4+7x^3+3x-5 \] in four distinct points \[ P_i=(x_i,y_i), \qquad i=1,2,3,4. \] Prove that \[ \frac{x_1+x_2+x_3+x_4}{4} \] is independent of \(L\), and compute its value.
+\end{problem}
+
+\begin{solution}
+Let the line \(L\) be written as \[ y=mx+b. \]
+
+The intersection points between the line and the curve are obtained by solving \[ 2x^4+7x^3+3x-5=mx+b. \]
+
+Equivalently, \[ 2x^4+7x^3+(3-m)x-(5+b)=0. \]
+
+Since the line meets the graph in four distinct points, this quartic equation has four distinct roots \(x_1,x_2,x_3,x_4\).
+
+The key observation is that the coefficient of \(x^3\) does not depend on the line. It is always \(7\), regardless of \(m\) and \(b\).
+
+By Vieta's formulas, if \[ Ax^4+Bx^3+Cx^2+Dx+E \] has roots \(x_1,x_2,x_3,x_4\), then \[ x_1+x_2+x_3+x_4=-\frac{B}{A}. \]
+
+Here \(A=2\) and \(B=7\), so \[ x_1+x_2+x_3+x_4=-\frac{7}{2}. \]
+
+Therefore, \[ \frac{x_1+x_2+x_3+x_4}{4}=\frac{-\frac{7}{2}}{4}=-\frac{7}{8}. \]
+
+This value is independent of \(L\), because it depends only on the leading coefficient and the coefficient of \(x^3\) of the original quartic.
+\end{solution}

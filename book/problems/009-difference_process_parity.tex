@@ -1,0 +1,21 @@
+\begin{problem}{9}{Parity under differences}
+Start with the set \(\{1,2,\dots,n\}\). At each step, replace two integers \(a \le b\) by \(b-a\). Continue until only one integer remains. Determine whether the final integer is even or odd, depending on \(n \pmod{4}\).
+\end{problem}
+
+\begin{solution}
+Let \(S_j\) be the set at step \(j\), and let \(s_j\) be the sum of its elements.
+
+If we obtain \(S_{j+1}\) by replacing \(a \le b\) with \(b-a\), then \[ s_{j+1} = s_j - a - b + (b-a) = s_j - 2a. \]
+
+Thus \(s_{j+1} \equiv s_j \pmod{2}\). Therefore the parity of the sum remains invariant throughout the process.
+
+At the end, only one integer remains, so this final integer has the same parity as the initial sum \[ 1+2+\cdots+n = \frac{n(n+1)}{2}. \]
+
+If \(n=4k\), then \[ \frac{n(n+1)}{2}=2k(4k+1), \] which is even.
+
+If \(n=4k+1\), then \[ \frac{n(n+1)}{2}=(4k+1)(2k+1), \] which is odd.
+
+If \(n=4k+2\), then \[ \frac{n(n+1)}{2}=(2k+1)(4k+3), \] which is odd.
+
+If \(n=4k+3\), then \[ \frac{n(n+1)}{2}=(4k+3)(2k+2), \] which is even.
+\end{solution}

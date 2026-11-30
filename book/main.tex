@@ -1,0 +1,29 @@
+\documentclass[11pt,oneside]{book}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{environ}
+
+\title{Lemma\\\large Olympiad Problems and Solutions}
+\author{Evenson Auguste}
+
+\newif\ifsolutions
+\NewEnviron{problem}[2]{%
+  \section*{Problem #1. #2}%
+  \ifsolutions\else\BODY\fi
+}
+\NewEnviron{solution}{\ifsolutions\begin{proof}[Solution]\BODY\end{proof}\fi}
+\newcommand{\problemset}{\input{problem-list}}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+\chapter{Problems}
+\problemset
+\chapter{Solutions}
+\solutionstrue
+\problemset
+\end{document}

@@ -1,0 +1,19 @@
+\begin{problem}{1}{Round-robin tournament}
+In a round-robin tournament with \( n \) players \( P_1, P_2, \ldots, P_n \), each player plays exactly one match against every other player. There are no ties, so every match results in one win and one loss. Let \( W_k \) denote the number of wins of player \( P_k \), and let \( L_k \) denote the number of losses of player \( P_k \). Show that \[ \sum_{k=1}^{n} W_k^2 = \sum_{k=1}^{n} L_k^2. \]
+\end{problem}
+
+\begin{solution}
+The identity to be shown can be written as \[ \sum_{k=1}^{n} (W_k - L_k)(W_k + L_k) = 0. \]
+
+For each player \( P_k \), the quantity \( W_k + L_k \) is the total number of matches played by that player. Since each player faces all other \( n-1 \) opponents, we have \[ W_k + L_k = n-1. \]
+
+Factoring out \( n-1 \), the identity becomes \[ (n-1)\sum_{k=1}^{n}(W_k - L_k) = 0. \]
+
+Since \( n-1 \neq 0 \), this reduces to \[ \sum_{k=1}^{n}(W_k - L_k) = 0. \]
+
+Equivalently, \[ \sum_{k=1}^{n} W_k = \sum_{k=1}^{n} L_k. \]
+
+This is immediate: in every match exactly one player wins and one player loses, so each victory corresponds to exactly one loss.
+
+Hence \[ \boxed{\sum_{k=1}^{n} W_k^2 = \sum_{k=1}^{n} L_k^2}. \]
+\end{solution}

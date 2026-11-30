@@ -1,0 +1,39 @@
+\begin{problem}{19}{Guessing a polynomial}
+Two players \(A\) and \(B\) play the following game. Player \(A\) thinks of a polynomial with nonnegative integer coefficients. Player \(B\) must guess the polynomial. Player \(B\) has two shots: she may choose a number and ask player \(A\) to return the value of the polynomial at that number. Then she may choose one more number and ask again. Can player \(B\) always determine the polynomial?
+\end{problem}
+
+\begin{solution}
+Yes, player \(B\) can always determine the polynomial.
+
+Let the polynomial be \[ f(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n, \] where all coefficients \(a_i\) are nonnegative integers.
+
+The difficulty is that player \(B\) does not know the degree of the polynomial or any of its coefficients.
+
+For the first question, player \(B\) asks for \(f(1)\).
+
+Then player \(A\) returns \[ f(1)=a_0+a_1+a_2+\cdots+a_n. \]
+
+Let \[ M=f(1). \]
+
+Since every coefficient \(a_i\) is nonnegative, each coefficient satisfies \[ 0\le a_i\le M. \]
+
+Indeed, no single coefficient can be larger than the sum of all coefficients.
+
+Now player \(B\) chooses an integer \(N>M\) and asks for \(f(N)\).
+
+Then \[ f(N)=a_0+a_1N+a_2N^2+\cdots+a_nN^n. \]
+
+This expression is exactly a base-\(N\) expansion.
+
+There is no carrying, because each coefficient satisfies \[ 0\le a_i\le M<N. \]
+
+Thus each coefficient \(a_i\) is a valid digit in base \(N\).
+
+When player \(B\) writes \(f(N)\) in base \(N\), its digits are precisely \(a_0,a_1,a_2,\dots,a_n\), read from lowest power to highest power.
+
+More explicitly, \[ f(N)=(a_n a_{n-1}\cdots a_1 a_0)_N. \]
+
+Therefore the second answer reveals all coefficients of the polynomial.
+
+Hence player \(B\) can reconstruct the entire polynomial.
+\end{solution}

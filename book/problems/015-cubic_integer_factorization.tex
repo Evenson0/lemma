@@ -1,0 +1,33 @@
+\begin{problem}{15}{Integer factorization of a cubic}
+Let \(a,b,c\) be distinct integers. Can the polynomial \[ (x-a)(x-b)(x-c)-1 \] be factored into the product of two polynomials with integer coefficients?
+\end{problem}
+
+\begin{solution}
+The answer is no.
+
+Assume, by contradiction, that \[ (x-a)(x-b)(x-c)-1=p(x)q(x), \] where \(p(x)\) and \(q(x)\) have integer coefficients.
+
+Since the polynomial has degree \(3\), one factor must be linear and the other must be quadratic.
+
+We may assume that \(p(x)\) is linear and \(q(x)\) is quadratic.
+
+Evaluating at \(x=a\), we get \[ p(a)q(a)=(a-a)(a-b)(a-c)-1=-1. \]
+
+Similarly, \[ p(b)q(b)=-1 \] and \[ p(c)q(c)=-1. \]
+
+Therefore \[ p(a)q(a)=p(b)q(b)=p(c)q(c)=-1. \]
+
+Since \(p\) and \(q\) have integer coefficients, they take integer values at integer inputs.
+
+Thus, in each product, one factor must be \(1\) and the other must be \(-1\).
+
+Hence \[ p(a),p(b),p(c)\in\{-1,1\}. \]
+
+There are three values \(p(a),p(b),p(c)\), but only two possible values, \(-1\) and \(1\).
+
+By the pigeonhole principle, either \(p(x)\) takes the value \(1\) twice or it takes the value \(-1\) twice.
+
+But a first-degree polynomial cannot take the same value twice at two distinct inputs.
+
+This contradiction shows that the polynomial cannot be factored into the product of two nonconstant polynomials with integer coefficients.
+\end{solution}

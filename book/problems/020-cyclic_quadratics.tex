@@ -1,0 +1,31 @@
+\begin{problem}{20}{Cyclic quadratics}
+Let \(a,b,c>0\). Is it possible that each of the polynomials \[ P(x)=ax^2+bx+c, \] \[ Q(x)=cx^2+ax+b, \] and \[ R(x)=bx^2+cx+a \] has two real roots?
+\end{problem}
+
+\begin{solution}
+The answer is no.
+
+Suppose, by contradiction, that all three polynomials have two real roots.
+
+Recall that a quadratic polynomial \[ ux^2+vx+w \] has two distinct real roots if and only if its discriminant is positive: \[ v^2-4uw>0. \]
+
+For \[ P(x)=ax^2+bx+c, \] the discriminant is \[ b^2-4ac. \]
+
+Since \(P\) has two real roots, we must have \[ b^2-4ac>0, \] so \[ b^2>4ac. \]
+
+For \[ Q(x)=cx^2+ax+b, \] the discriminant is \[ a^2-4bc. \]
+
+Since \(Q\) has two real roots, we must have \[ a^2>4bc. \]
+
+For \[ R(x)=bx^2+cx+a, \] the discriminant is \[ c^2-4ab. \]
+
+Since \(R\) has two real roots, we must have \[ c^2>4ab. \]
+
+Multiplying the three inequalities gives \[ a^2b^2c^2>64a^2b^2c^2. \]
+
+Since \(a,b,c>0\), we have \[ a^2b^2c^2>0. \]
+
+Dividing by \(a^2b^2c^2\), we obtain \[ 1>64, \] which is impossible.
+
+Therefore the three polynomials cannot all have two real roots.
+\end{solution}

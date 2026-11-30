@@ -1,0 +1,23 @@
+\begin{problem}{4}{The 100-token game}
+Consider the following game. On a table there are \(100\) tokens. Two players take turns removing tokens from the table. At each turn, a player may remove \(5, 6, 7, 8, 9\), or \(10\) tokens, at their choice. The player who removes the last token wins. Which player has a winning strategy, and what is the strategy?
+\end{problem}
+
+\begin{solution}
+The first player has a winning strategy.
+
+The idea is to control the total number of tokens removed in each pair of moves.
+
+The first player begins by removing \(10\) tokens, leaving \(100 - 10 = 90\) tokens on the table.
+
+Suppose the second player removes \(n\) tokens, where \(5 \le n \le 10\). The first player then removes \(15 - n\) tokens.
+
+This is always possible because \(15-n\) is again between \(5\) and \(10\).
+
+Therefore, for every pair of moves, the total number of tokens removed is \(n + (15-n) = 15\).
+
+After the first move, \(90\) tokens remain, and \(90 = 6 \times 15\).
+
+So the total number of tokens decreases as \(90, 75, 60, 45, 30, 15, 0\).
+
+Because the first player always completes each block of \(15\), the last token is necessarily taken by the first player.
+\end{solution}

@@ -1,0 +1,41 @@
+\begin{problem}{17}{A polynomial plus its derivative}
+Let \(f(x)\) be a polynomial with real coefficients, and suppose that \[ f(x)+f'(x)>0 \] for all real numbers \(x\). Prove that \[ f(x)>0 \] for all real numbers \(x\).
+\end{problem}
+
+\begin{solution}
+Let \(g(x)=f(x)+f'(x)\).
+
+Since \(f'(x)\) has degree one less than \(f(x)\), the polynomials \(f(x)\) and \(f(x)+f'(x)\) have the same leading coefficient.
+
+Because \(g(x)>0\) for all real numbers \(x\), the polynomial \(g\) must tend to \(+\infty\) as \(x\to +\infty\) and as \(x\to -\infty\).
+
+Since \(f\) has the same leading coefficient and degree parity as \(g\), it follows that \[ f(x)\to +\infty \] as \(x\to +\infty\) and as \(x\to -\infty\).
+
+Now note that \(f\) cannot have multiple real roots.
+
+Indeed, if \(r\) were a multiple real root of \(f\), then \[ f(r)=0 \qquad \text{and} \qquad f'(r)=0. \]
+
+Hence \[ f(r)+f'(r)=0, \] contradicting the hypothesis \(f(x)+f'(x)>0\).
+
+So all real roots of \(f\), if any, must be simple roots.
+
+Since \(f(x)\to +\infty\) as \(x\to \pm\infty\), the polynomial must have an even number of real roots, if any.
+
+Write these roots as \[ x_1<x_2<\cdots<x_{2n}. \]
+
+Since the roots are simple, \(f\) changes sign at each root.
+
+In particular, between \(x_1\) and \(x_2\), the polynomial \(f\) must be negative.
+
+By Rolle's theorem, since \[ f(x_1)=f(x_2)=0, \] there exists a point \[ a\in(x_1,x_2) \] such that \[ f'(a)=0. \]
+
+But between \(x_1\) and \(x_2\), we have \[ f(a)<0. \]
+
+Therefore \[ f(a)+f'(a)=f(a)<0, \] which contradicts the hypothesis.
+
+Consequently, \(f\) has no real roots.
+
+Since \(f\) has no real roots and tends to \(+\infty\) at both ends, it cannot become negative.
+
+Therefore \[ f(x)>0 \] for all real numbers \(x\).
+\end{solution}

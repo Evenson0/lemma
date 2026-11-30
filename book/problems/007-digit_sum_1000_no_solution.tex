@@ -1,0 +1,17 @@
+\begin{problem}{7}{Digit sum and 1000}
+Let \(s(n)\) be the sum of the digits of \(n\) written in base \(10\). Find all integers \(n\) such that \[ n + s(n) + s(s(n)) = 1000. \]
+\end{problem}
+
+\begin{solution}
+Since a number and the sum of its digits are congruent modulo \(3\), we have \(s(n) \equiv n \pmod{3}\).
+
+Applying the same fact again gives \(s(s(n)) \equiv s(n) \equiv n \pmod{3}\).
+
+Therefore \[ n+s(n)+s(s(n)) \equiv n+n+n = 3n \equiv 0 \pmod{3}. \]
+
+So the left-hand side must be divisible by \(3\).
+
+But \(1000 \equiv 1 \pmod{3}\), which is impossible.
+
+Hence there is no integer \(n\) such that \(n+s(n)+s(s(n))=1000\).
+\end{solution}

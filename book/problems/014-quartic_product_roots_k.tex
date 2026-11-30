@@ -1,0 +1,41 @@
+\begin{problem}{14}{A product of quartic roots}
+The product of two of the four zeros of the quartic equation \[ x^4-18x^3+kx^2+200x-1984=0 \] is \(-32\). Find \(k\).
+\end{problem}
+
+\begin{solution}
+Let \(a,b,c,d\) be the zeros of the equation.
+
+By Vieta's formulas, \[ a+b+c+d=18, \] \[ ab+ac+ad+bc+bd+cd=k, \] \[ abc+abd+acd+bcd=-200, \] and \[ abcd=-1984. \]
+
+Assume that \[ ab=-32. \]
+
+Let \[ u=a+b, \qquad v=c+d, \qquad w=cd. \]
+
+Then \[ u+v=18. \]
+
+Also, \[ ab+ac+ad+bc+bd+cd=ab+(a+b)(c+d)+cd. \]
+
+Therefore \[ k=-32+uv+w. \]
+
+For the sum of triple products, \[ abc+abd+acd+bcd=ab(c+d)+cd(a+b). \]
+
+Hence \[ -32v+uw=-200. \]
+
+Finally, \[ abcd=(ab)(cd)=-32w=-1984. \]
+
+Thus \[ w=62. \]
+
+Substituting into \(-32v+uw=-200\), we get \[ -32v+62u=-200. \]
+
+Since \(u+v=18\), we have \(v=18-u\).
+
+Therefore \[ -32(18-u)+62u=-200. \]
+
+Expanding gives \[ -576+32u+62u=-200. \]
+
+Thus \[ 94u=376, \] so \[ u=4. \]
+
+Then \[ v=14. \]
+
+Now \[ k=-32+uv+w=-32+4\cdot 14+62=86. \]
+\end{solution}

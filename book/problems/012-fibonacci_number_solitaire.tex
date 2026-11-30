@@ -1,0 +1,39 @@
+\begin{problem}{12}{Fibonacci number solitaire}
+We play the game of number solitaire. Start with a finite set \(S\) of distinct integers, with smallest element \(0\) and largest element \(n\). If \(m,m+1\in S\) but \(m+2\notin S\), then we may remove \(m\) and \(m+1\) from \(S\) and replace them by \(m+2\). Show that we can continue until we obtain a set in which all the integers differ by at least \(2\), and whose largest element is either \(n\) or \(n+1\).
+\end{problem}
+
+\begin{solution}
+Define \[ \Sigma(S)=\sum_{m\in S}F_m, \] where \(F_m\) denotes the \(m\)-th Fibonacci number.
+
+If we replace \(m\) and \(m+1\) by \(m+2\), then the Fibonacci identity \[ F_m+F_{m+1}=F_{m+2} \] shows that \(\Sigma(S)\) does not change.
+
+Thus \(\Sigma(S)\) is an invariant of the process.
+
+Let \(N_k\) be the largest element of the set obtained after \(k\) steps.
+
+Since each move replaces two integers by a larger one, the maximum never decreases. Hence \[ n\le N_k. \]
+
+On the other hand, \[ F_{N_k}\le \Sigma(S_k)=\Sigma(S). \]
+
+Because the initial set has smallest element \(0\) and largest element \(n\), we have \[ \Sigma(S)\le \sum_{m=0}^{n}F_m=F_{n+2}-1. \]
+
+Therefore \[ F_{N_k}\le F_{n+2}-1<F_{n+2}. \]
+
+Since Fibonacci numbers are increasing, this implies \[ N_k<n+2. \]
+
+Hence \[ N_k\le n+1. \]
+
+So the largest element in any terminal position is either \(n\) or \(n+1\).
+
+It remains to show that a terminal position can be reached.
+
+Suppose there is a block of consecutive integers \[ r,r+1,\dots,r+\ell\in S, \qquad r+\ell+1\notin S. \]
+
+Then we may replace \(r+\ell-1\) and \(r+\ell\) by \(r+\ell+1\), then replace \(r+\ell-3\) and \(r+\ell-2\) by \(r+\ell-1\), and continue in this way.
+
+Thus any block of consecutive integers can be shortened.
+
+Repeating this local simplification eventually removes every pair of consecutive integers.
+
+Consequently, we arrive at a set in which all elements differ by at least \(2\), and whose largest element is either \(n\) or \(n+1\).
+\end{solution}
