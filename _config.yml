@@ -18,3 +18,5 @@ exclude:
   - videos
   - Instagram
   - studio/soundtrack.py
+
+  - studio/archive_releases.py

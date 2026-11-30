@@ -1,12 +1,13 @@
 {
   "episodes": [
-    "001-round-robin"
+    "001-round-robin",
+    "002-infinitely-many-primes",
+    "003-monty-hall"
   ],
   "language": "both",
   "format": "horizontal",
   "quality": "final",
-  "voice": "kokoro",
   "renderer": "manim",
-  "request_id": "round-robin-v3-soundtrack",
+  "request_id": "classical-music-only",
   "instagram": true
 }

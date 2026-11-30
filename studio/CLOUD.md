@@ -1,14 +1,5 @@
-# Production cloud / Cloud production
+# LEMMA
 
-No local installation is required. The public library is at https://evenson0.github.io/lemma/ .
+[Site FR/EN](https://evenson0.github.io/lemma/) · [Vidéos](videos/) · [Production GitHub](https://github.com/Evenson0/lemma/actions)
 
-## Request a new production
-Add a bilingual episode JSON in studio/episodes/ and register it in catalogue.json. Set studio/request.json with an array of 1–10 episode IDs, language (both/fr/en), format, quality, voice, renderer and a request ID. A push to main changing studio files starts the workflow. Manual production is also possible via GitHub Actions. All dependencies are installed on hosted Ubuntu.
-
-## Outputs
-- Every successful render: temporary ZIP artifact (MP4, SRT, transcript, metadata, credits), retained 90 days.
-- Final Manim/Piper renders on main: persistent GitHub Release assets, one release per episode. The website detects these assets via the public GitHub API. Drafts and alternate voice previews are not published.
-- No automatic upload to social media. Review results before sharing.
-
-## Français
-Aucun logiciel à installer. Modifier la demande de production sur GitHub suffit. Les films finaux sont hébergés dans les publications GitHub; le site les affiche avec les démonstrations et transcriptions. Les anciennes vidéos et anciens codes sont dans archived/. Les sous-titres SRT sont téléchargeables séparément. L'accès aux serveurs et les limites restent soumis à GitHub. Si une voix ou un rendu échoue, consulter les logs Actions; aucune publication n'est effectuée par le job de publication tant que les rendus demandés n'ont pas réussi.
+Films mathématiques sans narration, avec texte à l’écran et musique classique. Une seule version courante par épisode et langue. `videos/YYYY-MM/episode/FR` et `EN` ; `videos/YYYY-MM/Instagram/episode/EN` contient `with_music.mp4` et `without_music.mp4`. Les versions sont remplacées, pas empilées. Les fichiers d’origine restent dans `archived/`. Les fichiers de plus de 95 Mo restent sur Releases. Git conserve son historique normal; aucune réécriture destructive. Les brouillons Actions expirent après 7 jours. [Crédits musique](studio/MUSIC_CREDITS.md). Aucun logiciel à installer, aucune publication automatique sur les réseaux sociaux.

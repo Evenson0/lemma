@@ -21,7 +21,7 @@ class RoundRobinFilm(Scene):
             filled=Line(line.get_start(),line.get_start()+(line.get_end()-line.get_start())*(i+1)/len(data["beats"]),color=MINT,stroke_width=4)
             self.add(brand,title,line,filled)
             obj, animations=self.board(b)
-            self.fit(obj,self.fw*.88,self.fh*(.53 if data["format"]=="vertical" else .65)).move_to(UP*.18 if data["format"]=="vertical" else DOWN*.25)
+            self.fit(obj,self.fw*.88,self.fh*(.45 if data["format"]=="vertical" else .53)).move_to(UP*.40 if data["format"]=="vertical" else UP*.20)
             for fn,weight in animations: self.animate_for(fn,weight)
             remaining=self.frames-self.used
             if remaining>0:self.wait(remaining/config.frame_rate)

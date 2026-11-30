@@ -14,7 +14,8 @@
         "en": "1965 Putnam B2: a geometric and algebraic proof, followed by a combinatorial proof using triples."
       },
       "formula": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
-      "release": "episode-001-round-robin-v3"
+      "release": "episode-001-round-robin",
+      "month": "2026-11"
     },
     {
       "id": "002-infinitely-many-primes",
@@ -29,7 +30,8 @@
         "en": "Euclid's proof: a number built from a finite list forces a new prime to exist."
       },
       "formula": "2,3,5,7,\\ldots",
-      "release": "episode-002-infinitely-many-primes"
+      "release": "episode-002-infinitely-many-primes",
+      "month": "2026-11"
     },
     {
       "id": "003-monty-hall",
@@ -44,7 +46,8 @@
         "en": "Why switching doubles your chance of winning under the standard rules."
       },
       "formula": "1\\qquad 2\\qquad 3",
-      "release": "episode-003-monty-hall"
+      "release": "episode-003-monty-hall",
+      "month": "2026-11"
     }
   ]
 }

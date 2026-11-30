@@ -1,43 +1,44 @@
-"""Mirror published release assets into chronological folders; preserve revisions."""
+"""Copy only current music-only releases into stable monthly folders."""
 import json, os, re, subprocess, tempfile, shutil
-from datetime import datetime
-from zoneinfo import ZoneInfo
 from pathlib import Path
-
 ROOT=Path(__file__).resolve().parents[1]
-def gh(*args):
-    return subprocess.check_output(["gh",*args],text=True)
+def gh(*args):return subprocess.check_output(["gh",*args],text=True)
 def main():
-    releases=json.loads(gh("api","--paginate","--slurp",f"repos/{os.environ['GH_REPO']}/releases?per_page=100"))
-    for page in releases:
-        for release in page:
-            tag=release["tag_name"]
-            if release.get("draft") or not re.fullmatch(r"episode-[a-z0-9-]+",tag):continue
-            ts=release.get("published_at") or release["created_at"]
-            month=datetime.fromisoformat(ts.replace("Z","+00:00")).astimezone(ZoneInfo("America/Toronto")).strftime("%Y-%m")
-            assets={a["name"]:a for a in release["assets"]}
-            for name,asset in assets.items():
-                m=re.fullmatch(r"([a-z0-9-]+)-(fr|en)-(horizontal|vertical)\.mp4",name)
-                if not m:continue
-                ep,lang,fmt=m.groups()
-                if tag==f"episode-{ep}":rev=1
-                elif re.fullmatch(re.escape(f"episode-{ep}-v")+r"[1-9][0-9]*",tag):rev=int(tag.rsplit("-v",1)[1])
-                else:continue
-                dest=ROOT/("videos" if fmt=="horizontal" else "Instagram")/month/ep/lang.upper()/f"v{rev}"
+    cat=json.loads((ROOT/"catalogue.json").read_text())
+    pages=json.loads(gh("api","--paginate","--slurp",f"repos/{os.environ['GH_REPO']}/releases?per_page=100"))
+    releases={r["tag_name"]:r for page in pages for r in page if not r.get("draft")}
+    for ep in cat["episodes"]:
+        slug=ep["id"];month=ep["month"]
+        if not re.fullmatch(r"[a-z0-9-]+",slug) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])",month):raise ValueError("Invalid catalogue")
+        release=releases.get("episode-"+slug)
+        if not release:continue
+        assets={a["name"]:a for a in release["assets"]}
+        for lang in ("fr","en"):
+            for fmt in ("horizontal","vertical"):
+                prefix=f"{slug}-{lang}-{fmt}"
+                if prefix+"-metadata.json" not in assets:continue
+                with tempfile.TemporaryDirectory() as td:
+                    subprocess.run(["gh","release","download",release["tag_name"],"--pattern",prefix+"-metadata.json","--dir",td],check=True)
+                    meta=json.loads((Path(td)/(prefix+"-metadata.json")).read_text())
+                if meta.get("voice")!="none":continue
+                dest=ROOT/"videos"/month
+                if fmt=="vertical":dest=dest/"Instagram"
+                dest=dest/slug/lang.upper()
                 dest.mkdir(parents=True,exist_ok=True)
-                prefix=name[:-4]
-                for suffix,local in [(".mp4","video.mp4"),(".srt","subtitles.srt"),("-metadata.json","metadata.json"),("-transcript.md","transcript.md"),("-credits.md","credits.md")]:
+                pairs=[(".mp4","video.mp4" if fmt=="horizontal" else "with_music.mp4"),("-silent.mp4","without_music.mp4"),(".srt","subtitles.srt"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                for suffix,local in pairs:
                     item=assets.get(prefix+suffix)
                     if not item:continue
                     path=dest/local
                     if item["size"]>=95_000_000:
-                        (dest/(local+".link.md")).write_text(f"[Download original]({item['browser_download_url']})\n",encoding="utf-8")
+                        path.unlink(missing_ok=True)
+                        (dest/(local+".link.md")).write_text(f"[Download]({item['browser_download_url']})\n")
                         continue
-                    if path.is_file() and path.stat().st_size==item["size"]:continue
                     with tempfile.TemporaryDirectory() as td:
-                        subprocess.run(["gh","release","download",tag,"--pattern",item["name"],"--dir",td],check=True)
+                        subprocess.run(["gh","release","download",release["tag_name"],"--pattern",item["name"],"--dir",td],check=True)
                         downloaded=Path(td)/item["name"]
                         if downloaded.stat().st_size!=item["size"]:raise RuntimeError("Asset size mismatch")
                         shutil.copyfile(downloaded,path)
-                (dest/"README.md").write_text(f"# {ep} · {lang.upper()} · v{rev}\n\n[Watch/download on GitHub Releases](https://github.com/{os.environ['GH_REPO']}/releases/tag/{tag})\n",encoding="utf-8")
+                    (dest/(local+".link.md")).unlink(missing_ok=True)
+                (dest/"README.md").write_text(f"# {slug} · {lang.upper()}\n\n[Current films]({release['html_url']})\n")
 if __name__=="__main__":main()

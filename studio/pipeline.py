@@ -40,53 +40,6 @@ def duration(path):
         raise ValueError("Invalid audio duration")
     return seconds
 
-_KOKORO = {}
-
-def voice(text, lang, backend, target, external, cinematic=False):
-    if backend == "recorded":
-        if not external or not external.is_file():
-            raise SystemExit(f"Missing voice recording: {external}")
-        source = external
-    elif backend == "kokoro":
-        import numpy as np
-        import soundfile as sf
-        from kokoro import KPipeline
-        source = target.with_name(target.stem + "-raw.wav")
-        if lang not in _KOKORO:
-            _KOKORO[lang] = KPipeline(lang_code={"fr":"f","en":"a"}[lang], repo_id="hexgrad/Kokoro-82M", device="cpu")
-        segments = [audio for _, _, audio in _KOKORO[lang](text, voice={"fr":"ff_siwis","en":"am_michael"}[lang], speed=0.96, split_pattern=r"\n+") if audio is not None]
-        if not segments: raise RuntimeError("Kokoro produced no speech")
-        sf.write(str(source), np.concatenate([np.asarray(x) for x in segments]), 24000)
-    elif backend == "piper":
-        source = target.with_name(target.stem + "-raw.wav")
-        model = ({"fr": "fr_FR-tom-medium", "en": "en_US-joe-medium"} if cinematic else {"fr": "fr_FR-siwis-medium", "en": "en_US-ljspeech-medium"})[lang]
-        model_dir = ROOT / "build" / "voices"
-        if not (model_dir / (model + ".onnx")).is_file():
-            raise SystemExit("Piper voice model missing; use the GitHub Actions workflow.")
-        opts = ["--length-scale", "1.10", "--sentence-silence", "0.35"] if cinematic else []
-        run(sys.executable, "-m", "piper", "--data-dir", model_dir, "-m", model, *opts, "-f", source, "--", text)
-    elif backend == "gtts":
-        from gtts import gTTS
-        source = target.with_suffix(".mp3")
-        gTTS(text=text, lang=lang).save(str(source))
-    elif backend == "espeak":
-        source = target.with_name(target.stem + "-raw.wav")
-        run(require("espeak"), "-v", lang, "-s", "145", "-w", source, text)
-    elif backend == "sapi":
-        source = target.with_name(target.stem + "-raw.wav")
-        env = dict(os.environ, LEMMA_TEXT=text, LEMMA_LANG=lang, LEMMA_WAV=str(source.resolve()))
-        run(require("powershell"), "-NoProfile", "-Command",
-            "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Speech; "
-            "$s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
-            "$v=$s.GetInstalledVoices() | Where-Object {$_.Enabled -and $_.VoiceInfo.Culture.Name.StartsWith($env:LEMMA_LANG)} | Select-Object -First 1; "
-            "if (!$v) {throw 'Install a matching Windows speech voice'}; "
-            "$s.SelectVoice($v.VoiceInfo.Name); $s.Rate=-1; "
-            "$s.SetOutputToWaveFile($env:LEMMA_WAV); $s.Speak($env:LEMMA_TEXT); $s.Dispose()", env=env)
-    else:
-        raise ValueError(backend)
-    run(require("ffmpeg"), "-y", "-v", "error", "-i", source,
-        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", target)
-
 def stamp(seconds):
     ms = round(seconds * 1000)
     h, rem = divmod(ms, 3600000)
@@ -108,13 +61,17 @@ def build(args):
     plan=[]; captions=[]; offset=0.0
     beats = ep.get("instagram_beats", ep["beats"]) if args.format=="vertical" else ep["beats"]
     for b in beats:
-        audio=out/f'{b["id"]}.wav'
-        external=Path(args.recordings)/f'{b["id"]}.wav' if args.recordings else None
-        voice(b["narration"][args.lang],args.lang,args.voice,audio,external,cinematic)
-        spoken=duration(audio)
-        seconds=math.ceil((spoken+(1.0 if cinematic else 0.65))*fps)/fps
-        plan.append(dict(b, audio=str(audio.resolve()), seconds=seconds))
-        captions.append(f'{len(captions)+1}\n{stamp(offset)} --> {stamp(offset+spoken)}\n{b["narration"][args.lang]}\n')
+        import textwrap
+        text=b["narration"][args.lang]
+        lines=textwrap.wrap(text,width=37 if args.format=="vertical" else 65,break_long_words=False,break_on_hyphens=False)
+        chunks=["\n".join(lines[i:i+2]) for i in range(0,len(lines),2)]
+        lengths=[max(3.0,len(c.split())/2.5+0.6) for c in chunks]
+        seconds=math.ceil((sum(lengths)+0.8)*fps)/fps
+        plan.append(dict(b,seconds=seconds))
+        pos=offset+0.4
+        for chunk,span in zip(chunks,lengths):
+            captions.append(f'{len(captions)+1}\n{stamp(pos)} --> {stamp(pos+span)}\n{chunk}\n')
+            pos+=span
         offset+=seconds
     planpath=out/"render-plan.json"
     planpath.write_text(json.dumps({"beats":plan,"lang":args.lang,"title":ep["title"][args.lang],"format":args.format},ensure_ascii=False),encoding="utf-8")
@@ -130,35 +87,25 @@ def build(args):
     else:
         from preview import render
         visuals=render(plan,args.lang,out,width,height,fps)
-    # Normalize each beat to its allotted duration, including a short tail.
-    wavs=[]
-    for b in plan:
-        padded=out/f'{b["id"]}-padded.wav'
-        run(ff,"-y","-v","error","-i",b["audio"],"-af","apad","-t",f'{b["seconds"]:.6f}',"-ar","48000","-ac","1",padded)
-        wavs.append(padded)
-    merged=out/"narration.wav"
-    with wave.open(str(merged),"wb") as dest:
-        dest.setnchannels(1);dest.setsampwidth(2);dest.setframerate(48000)
-        for w in wavs:
-            with wave.open(str(w),"rb") as src:
-                dest.writeframes(src.readframes(src.getnframes()))
     final=out/"episode.mp4"
     (out/"episode.srt").write_text("\n".join(captions),encoding="utf-8")
-    from soundtrack import compose
-    music=out/"soundtrack.wav"
-    compose(music, offset)
-    # Keep the original instrumental bed well below the normalized voice.
-    filters="[1:a]highpass=f=75,acompressor=threshold=0.125:ratio=2:attack=15:release=120,loudnorm=I=-17:TP=-2:LRA=7[voice];[2:a]volume=0.13[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]"
-    opts=[]
+    music=ROOT/"build"/"music"/"bach-bwv846.ogg"
+    if not music.is_file():raise SystemExit("Missing classical recording; use GitHub Actions.")
+    fade=max(0,offset-2)
+    filters=f"loudnorm=I=-20:TP=-2:LRA=9,afade=t=in:st=0:d=1,afade=t=out:st={fade:.3f}:d=2"
+    style="FontName=DejaVu Sans,FontSize="+("13" if args.format=="vertical" else "19")+",PrimaryColour=&H00FFFFFF,BackColour=&H800B1020,BorderStyle=3,Outline=2,Shadow=0,MarginV="+("55" if args.format=="vertical" else "27")+",MarginL=18,MarginR=18"
+    run(ff,"-y","-v","error","-i",visuals,"-stream_loop","-1","-i",music,"-map","0:v:0","-map","1:a:0","-vf",f"subtitles=episode.srt:force_style='{style}'","-af",filters,"-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-c:a","aac","-b:a","160k","-movflags","+faststart","-t",f"{offset:.6f}",final,cwd=out)
     if args.format=="vertical":
-        opts=["-vf","subtitles=episode.srt:force_style='FontName=DejaVu Sans,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101B28,Outline=2,Shadow=0,MarginV=50,MarginL=18,MarginR=18'"]
-    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-i",music,"-filter_complex",filters,"-map","0:v:0","-map","[a]",*opts,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final,cwd=out)
+        silent=out/"silent.mp4"
+        run(ff,"-y","-v","error","-i",final,"-map","0:v:0","-c:v","copy","-an","-movflags","+faststart",silent)
+        silent_probe=json.loads(subprocess.check_output([require("ffprobe"),"-v","error","-show_streams","-of","json",str(silent)],text=True))
+        if any(s["codec_type"]=="audio" for s in silent_probe["streams"]):raise RuntimeError("Silent reel contains audio")
     (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
     probe = json.loads(subprocess.check_output([require("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)], text=True))
     kinds = {s["codec_type"] for s in probe["streams"]}
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"revision":ep.get("revision",1),"language":args.lang,"voice":args.voice,"music":"Lemma — Nocturne for an Idea (original synthetic instrumental)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"none","music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
     print(final)
 
 def main():
@@ -169,8 +116,6 @@ def main():
     p=sub.add_parser("render")
     p.add_argument("episode")
     p.add_argument("--lang",choices=["fr","en"],default="fr")
-    p.add_argument("--voice",choices=["kokoro","piper","gtts","sapi","espeak","recorded"],default="sapi" if os.name=="nt" else "espeak")
-    p.add_argument("--recordings",help="Directory with 01.wav, 02.wav, etc.")
     p.add_argument("--renderer",choices=["manim","preview"],default="manim")
     p.add_argument("--format",choices=["horizontal","vertical"],default="horizontal")
     p.add_argument("--quality",choices=["draft","final"],default="draft")
@@ -181,7 +126,7 @@ def main():
     elif args.command=="check":
         for f in sorted(EPISODES.glob("*.json")):load_episode(f.stem)
         print("Episode manifests OK")
-        for name in ("ffmpeg","ffprobe","latex","dvisvgm","espeak","powershell"):
+        for name in ("ffmpeg","ffprobe","latex","dvisvgm"):
             print(name,shutil.which(name) or "not found (some are optional)")
     else:
         build(args)
