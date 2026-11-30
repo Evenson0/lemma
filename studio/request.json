@@ -5,7 +5,8 @@
   "language": "both",
   "format": "horizontal",
   "quality": "final",
-  "voice": "piper",
+  "voice": "kokoro",
   "renderer": "manim",
-  "request_id": "round-robin-revision-2"
+  "request_id": "round-robin-v3-soundtrack",
+  "instagram": true
 }

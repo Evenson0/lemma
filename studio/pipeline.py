@@ -40,11 +40,23 @@ def duration(path):
         raise ValueError("Invalid audio duration")
     return seconds
 
+_KOKORO = {}
+
 def voice(text, lang, backend, target, external, cinematic=False):
     if backend == "recorded":
         if not external or not external.is_file():
             raise SystemExit(f"Missing voice recording: {external}")
         source = external
+    elif backend == "kokoro":
+        import numpy as np
+        import soundfile as sf
+        from kokoro import KPipeline
+        source = target.with_name(target.stem + "-raw.wav")
+        if lang not in _KOKORO:
+            _KOKORO[lang] = KPipeline(lang_code={"fr":"f","en":"a"}[lang], repo_id="hexgrad/Kokoro-82M", device="cpu")
+        segments = [audio for _, _, audio in _KOKORO[lang](text, voice={"fr":"ff_siwis","en":"am_michael"}[lang], speed=0.96, split_pattern=r"\n+") if audio is not None]
+        if not segments: raise RuntimeError("Kokoro produced no speech")
+        sf.write(str(source), np.concatenate([np.asarray(x) for x in segments]), 24000)
     elif backend == "piper":
         source = target.with_name(target.stem + "-raw.wav")
         model = ({"fr": "fr_FR-tom-medium", "en": "en_US-joe-medium"} if cinematic else {"fr": "fr_FR-siwis-medium", "en": "en_US-ljspeech-medium"})[lang]
@@ -94,7 +106,8 @@ def build(args):
     fps=30
     cinematic = ep.get("renderer") == "round_robin"
     plan=[]; captions=[]; offset=0.0
-    for b in ep["beats"]:
+    beats = ep.get("instagram_beats", ep["beats"]) if args.format=="vertical" else ep["beats"]
+    for b in beats:
         audio=out/f'{b["id"]}.wav'
         external=Path(args.recordings)/f'{b["id"]}.wav' if args.recordings else None
         voice(b["narration"][args.lang],args.lang,args.voice,audio,external,cinematic)
@@ -130,14 +143,22 @@ def build(args):
             with wave.open(str(w),"rb") as src:
                 dest.writeframes(src.readframes(src.getnframes()))
     final=out/"episode.mp4"
-    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-af","highpass=f=75,acompressor=threshold=0.125:ratio=2:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=7","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final)
     (out/"episode.srt").write_text("\n".join(captions),encoding="utf-8")
+    from soundtrack import compose
+    music=out/"soundtrack.wav"
+    compose(music, offset)
+    # Keep the original instrumental bed well below the normalized voice.
+    filters="[1:a]highpass=f=75,acompressor=threshold=0.125:ratio=2:attack=15:release=120,loudnorm=I=-17:TP=-2:LRA=7[voice];[2:a]volume=0.13[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]"
+    opts=[]
+    if args.format=="vertical":
+        opts=["-vf","subtitles=episode.srt:force_style='FontName=DejaVu Sans,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101B28,Outline=2,Shadow=0,MarginV=50,MarginL=18,MarginR=18'"]
+    run(ff,"-y","-v","error","-i",visuals,"-i",merged,"-i",music,"-filter_complex",filters,"-map","0:v:0","-map","[a]",*opts,"-c:v","libx264","-pix_fmt","yuv420p","-crf","19","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",final,cwd=out)
     (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
     probe = json.loads(subprocess.check_output([require("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)], text=True))
     kinds = {s["codec_type"] for s in probe["streams"]}
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"revision":ep.get("revision",1),"language":args.lang,"voice":args.voice,"renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"revision":ep.get("revision",1),"language":args.lang,"voice":args.voice,"music":"Lemma — Nocturne for an Idea (original synthetic instrumental)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
     print(final)
 
 def main():
@@ -148,7 +169,7 @@ def main():
     p=sub.add_parser("render")
     p.add_argument("episode")
     p.add_argument("--lang",choices=["fr","en"],default="fr")
-    p.add_argument("--voice",choices=["piper","gtts","sapi","espeak","recorded"],default="sapi" if os.name=="nt" else "espeak")
+    p.add_argument("--voice",choices=["kokoro","piper","gtts","sapi","espeak","recorded"],default="sapi" if os.name=="nt" else "espeak")
     p.add_argument("--recordings",help="Directory with 01.wav, 02.wav, etc.")
     p.add_argument("--renderer",choices=["manim","preview"],default="manim")
     p.add_argument("--format",choices=["horizontal","vertical"],default="horizontal")

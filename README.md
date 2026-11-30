@@ -29,3 +29,7 @@ Aucune installation. Le site est statique et responsive; GitHub Pages sert le ca
 - .github/workflows/: cloud build and release
 
 Voice credits: [studio/VOICE_CREDITS.md](studio/VOICE_CREDITS.md). Review math, audio and accessibility before sharing outside the site.
+
+## Video storage / Vidéothèque
+
+[Videos by month](videos/) · [Instagram vertical](Instagram/). Final MP4s and companion files are copied into month/episode/language/revision folders. Oversize assets remain on Releases with a link. English vertical reels are requested by default on horizontal productions. All films are produced in GitHub Actions; no local installation. Kokoro speech and an original classical-style background score are the preferred audio profile.

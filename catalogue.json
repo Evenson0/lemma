@@ -14,7 +14,7 @@
         "en": "1965 Putnam B2: a geometric and algebraic proof, followed by a combinatorial proof using triples."
       },
       "formula": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
-      "release": "episode-001-round-robin-v2"
+      "release": "episode-001-round-robin-v3"
     },
     {
       "id": "002-infinitely-many-primes",

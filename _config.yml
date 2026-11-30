@@ -14,3 +14,7 @@ exclude:
   - studio/request.json
 
   - studio/round_robin.py
+
+  - videos
+  - Instagram
+  - studio/soundtrack.py

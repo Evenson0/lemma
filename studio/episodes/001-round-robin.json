@@ -272,7 +272,7 @@
       }
     ]
   },
-  "revision": 2,
+  "revision": 3,
   "renderer": "round_robin",
   "references": [
     {
@@ -286,6 +286,116 @@
     {
       "title": "University of Texas — Putnam problems about games",
       "url": "https://web.ma.utexas.edu/users/rusin/Putnam/2014/week8.pdf"
+    }
+  ],
+  "instagram_beats": [
+    {
+      "id": "01",
+      "design": "hook",
+      "visual": "equation",
+      "heading": {
+        "fr": "Une identité surprenante",
+        "en": "A surprising identity"
+      },
+      "formula": {
+        "fr": "Une identité surprenante",
+        "en": "A surprising identity"
+      },
+      "latex": "\\sum W_k^2=\\sum L_k^2",
+      "narration": {
+        "fr": "Quatre joueurs. L’un gagne tous ses matchs. Les sommes des carrés restent égales.",
+        "en": "Four players. One wins every game. The squares of wins and losses still add up to the same number."
+      }
+    },
+    {
+      "id": "02",
+      "design": "squares",
+      "visual": "equation",
+      "heading": {
+        "fr": "Deux scores, un total",
+        "en": "Two scores, one total"
+      },
+      "formula": {
+        "fr": "Deux scores, un total",
+        "en": "Two scores, one total"
+      },
+      "latex": "9+1+1+1=4+4+4",
+      "narration": {
+        "fr": "Neuf plus trois unités. Ou trois fois quatre. Douze dans les deux cas. Pourquoi ?",
+        "en": "Nine plus three ones. Or three fours. Both are twelve. Why?"
+      }
+    },
+    {
+      "id": "03",
+      "design": "local",
+      "visual": "equation",
+      "heading": {
+        "fr": "Chacun joue n − 1 matchs",
+        "en": "Everyone plays n − 1 games"
+      },
+      "formula": {
+        "fr": "Chacun joue n − 1 matchs",
+        "en": "Everyone plays n − 1 games"
+      },
+      "latex": "W_k+L_k=n-1",
+      "narration": {
+        "fr": "Chacun joue exactement n moins un matchs. La somme des deux scores est constante.",
+        "en": "Everyone plays exactly n minus one games. So wins plus losses is the same for every player."
+      }
+    },
+    {
+      "id": "04",
+      "design": "factor",
+      "visual": "equation",
+      "heading": {
+        "fr": "Factoriser la différence",
+        "en": "Factor the difference"
+      },
+      "formula": {
+        "fr": "Factoriser la différence",
+        "en": "Factor the difference"
+      },
+      "latex": "\\begin{gathered}W_k^2-L_k^2\\\\=(n-1)(W_k-L_k)\\end{gathered}",
+      "narration": {
+        "fr": "Factorisons la différence des carrés. La somme devient n moins un fois la différence des totaux.",
+        "en": "Factor the difference of squares. The sum becomes n minus one times the difference of the total wins and losses."
+      }
+    },
+    {
+      "id": "05",
+      "design": "balance",
+      "visual": "equation",
+      "heading": {
+        "fr": "Toute victoire est une défaite",
+        "en": "Every win is a loss"
+      },
+      "formula": {
+        "fr": "Toute victoire est une défaite",
+        "en": "Every win is a loss"
+      },
+      "latex": "\\sum W_k=\\sum L_k",
+      "narration": {
+        "fr": "Chaque match donne une victoire et une défaite. Les totaux s’annulent. Les carrés sont donc égaux.",
+        "en": "Every match gives one win and one loss. The totals cancel. And so the squares must balance too."
+      }
+    },
+    {
+      "id": "06",
+      "design": "end",
+      "visual": "equation",
+      "heading": {
+        "fr": "Le secret : la conservation",
+        "en": "The secret is conservation"
+      },
+      "formula": {
+        "fr": "Le secret : la conservation",
+        "en": "The secret is conservation"
+      },
+      "latex": "\\sum W_k^2=\\sum L_k^2",
+      "narration": {
+        "fr": "Une contrainte locale. Une conservation globale. Voilà le secret.",
+        "en": "A local constraint. A global conservation law. That's the secret."
+      }
     }
   ]
 }
