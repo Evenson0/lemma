@@ -1,0 +1,128 @@
+{
+  "id": "002-infinitely-many-primes",
+  "series": "Foundations",
+  "topic": "number-theory",
+  "title": {
+    "fr": "Pourquoi existe-t-il une infinité de nombres premiers ?",
+    "en": "Why are there infinitely many primes?"
+  },
+  "description": {
+    "fr": "La preuve d’Euclide : un nombre construit à partir d’une liste finie force l’existence d’un nouveau premier.",
+    "en": "Euclid's proof: a number built from a finite list forces a new prime to exist."
+  },
+  "proof": {
+    "statement": {
+      "fr": "Démontrer que l’ensemble des nombres premiers est infini.",
+      "en": "Prove that there are infinitely many primes."
+    },
+    "steps": [
+      {
+        "fr": "Supposons par contradiction qu'il n'existe que r nombres premiers.",
+        "en": "Assume for contradiction that there are only r primes.",
+        "math": "p_1,p_2,\\ldots,p_r"
+      },
+      {
+        "fr": "Construisons un entier strictement supérieur à 1.",
+        "en": "Construct an integer strictly greater than 1.",
+        "math": "N=p_1p_2\\cdots p_r+1"
+      },
+      {
+        "fr": "La division de N par chacun des premiers de la liste laisse un reste de 1.",
+        "en": "Dividing N by any prime in the list leaves remainder 1.",
+        "math": "N\\equiv1\\pmod{p_i}\\quad(1\\le i\\le r)"
+      },
+      {
+        "fr": "Tout entier supérieur à 1 possède un diviseur premier. Aucun des premiers listés ne divise N. Contradiction.",
+        "en": "Every integer greater than 1 has a prime divisor. None of the listed primes divides N. Contradiction.",
+        "math": "\\boxed{\\#\\mathbb P=\\infty}"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "01",
+      "heading": {
+        "fr": "Une liste de tous les premiers ?",
+        "en": "A list of all primes?"
+      },
+      "formula": {
+        "fr": "2, 3, 5, 7, …",
+        "en": "2, 3, 5, 7, …"
+      },
+      "latex": "2,3,5,7,\\ldots",
+      "visual": "equation",
+      "narration": {
+        "fr": "Les nombres premiers ne s’arrêtent jamais. Comment prouver que toute liste finie de nombres premiers est incomplète ?",
+        "en": "Prime numbers never end. How can we prove that every finite list of primes is incomplete?"
+      }
+    },
+    {
+      "id": "02",
+      "heading": {
+        "fr": "Supposons la liste complète",
+        "en": "Assume the list is complete"
+      },
+      "formula": {
+        "fr": "p₁, p₂, …, pᵣ",
+        "en": "p₁, p₂, …, pᵣ"
+      },
+      "latex": "p_1,p_2,\\ldots,p_r",
+      "visual": "equation",
+      "narration": {
+        "fr": "Supposons que cette liste contienne tous les nombres premiers. Nous allons construire un nombre qui rend cette hypothèse impossible.",
+        "en": "Suppose this list contains every prime. We will construct a number that makes this assumption impossible."
+      }
+    },
+    {
+      "id": "03",
+      "heading": {
+        "fr": "Multiplier, puis ajouter un",
+        "en": "Multiply, then add one"
+      },
+      "formula": {
+        "fr": "N = p₁p₂…pᵣ + 1",
+        "en": "N = p₁p₂…pᵣ + 1"
+      },
+      "latex": "N=p_1p_2\\cdots p_r+1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Multiplions tous les premiers de la liste, puis ajoutons un. Le nombre obtenu est strictement supérieur à un.",
+        "en": "Multiply all the primes in the list, then add one. The resulting integer is strictly greater than one."
+      }
+    },
+    {
+      "id": "04",
+      "heading": {
+        "fr": "Un reste de un",
+        "en": "A remainder of one"
+      },
+      "formula": {
+        "fr": "N ≡ 1 (mod pᵢ)",
+        "en": "N ≡ 1 (mod pᵢ)"
+      },
+      "latex": "N\\equiv 1\\pmod{p_i}",
+      "visual": "equation",
+      "narration": {
+        "fr": "Chaque premier de la liste divise le produit, mais aucun ne divise le produit plus un. Le reste est toujours un.",
+        "en": "Each listed prime divides the product, but none divides the product plus one. The remainder is always one."
+      }
+    },
+    {
+      "id": "05",
+      "heading": {
+        "fr": "Un nouveau premier",
+        "en": "A new prime"
+      },
+      "formula": {
+        "fr": "q | N, q ∉ {p₁,…,pᵣ}",
+        "en": "q | N, q ∉ {p₁,…,pᵣ}"
+      },
+      "latex": "q\\mid N,\\quad q\\notin\\{p_1,\\ldots,p_r\\}",
+      "visual": "equation",
+      "narration": {
+        "fr": "Tout entier supérieur à un a un diviseur premier. Ce diviseur ne peut figurer dans la liste. La liste était donc incomplète. Il existe une infinité de nombres premiers.",
+        "en": "Every integer greater than one has a prime divisor. That divisor cannot occur in the list. The list was therefore incomplete. There are infinitely many primes."
+      }
+    }
+  ]
+}

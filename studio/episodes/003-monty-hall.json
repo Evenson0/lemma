@@ -1,0 +1,106 @@
+{
+  "id": "003-monty-hall",
+  "series": "Probability",
+  "topic": "probability",
+  "title": {
+    "fr": "Le paradoxe de Monty Hall",
+    "en": "The Monty Hall problem"
+  },
+  "description": {
+    "fr": "Pourquoi changer de porte double la probabilité de gagner, sous les règles classiques du jeu.",
+    "en": "Why switching doubles your chance of winning under the standard rules."
+  },
+  "proof": {
+    "statement": {
+      "fr": "Trois portes cachent une voiture et deux chèvres. Le présentateur sait où est la voiture, ouvre toujours une autre porte avec une chèvre et propose toujours de changer. Quelle stratégie maximise les chances de gagner ?",
+      "en": "Three doors hide one car and two goats. The host knows where the car is, always opens a different door with a goat, and always offers a switch. Which strategy maximizes the chance of winning?"
+    },
+    "steps": [
+      {
+        "fr": "La position de la voiture est uniforme. Le premier choix gagne avec probabilité 1/3.",
+        "en": "The car location is uniform. The initial choice wins with probability 1/3.",
+        "math": "\\mathbb P(\\text{initial correct})=\\frac13"
+      },
+      {
+        "fr": "Le premier choix est incorrect avec probabilité 2/3. Dans ce cas, le présentateur est forcé d'ouvrir l'autre porte perdante.",
+        "en": "The initial choice is incorrect with probability 2/3. In that case the host must open the other losing door.",
+        "math": "\\mathbb P(\\text{initial wrong})=\\frac23"
+      },
+      {
+        "fr": "Changer gagne exactement lorsque le premier choix était incorrect. Rester gagne exactement lorsque le premier choix était correct.",
+        "en": "Switching wins exactly when the initial choice was wrong. Staying wins exactly when it was correct.",
+        "math": "\\boxed{P(\\text{switch})=\\frac23,\\quad P(\\text{stay})=\\frac13}"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "01",
+      "heading": {
+        "fr": "Trois portes",
+        "en": "Three doors"
+      },
+      "formula": {
+        "fr": "🚪  🚪  🚪",
+        "en": "🚪  🚪  🚪"
+      },
+      "latex": "1\\qquad 2\\qquad 3",
+      "visual": "equation",
+      "narration": {
+        "fr": "Trois portes, une voiture et deux chèvres. Tu choisis une porte. Le présentateur connaît la réponse et ouvre toujours une autre porte qui cache une chèvre.",
+        "en": "Three doors, one car and two goats. You pick a door. The host knows the answer and always opens another door hiding a goat."
+      }
+    },
+    {
+      "id": "02",
+      "heading": {
+        "fr": "Le premier choix",
+        "en": "The first choice"
+      },
+      "formula": {
+        "fr": "P(gagner au départ) = 1/3",
+        "en": "P(initial win) = 1/3"
+      },
+      "latex": "P(\\text{initial correct})=\\frac13",
+      "visual": "equation",
+      "narration": {
+        "fr": "Au départ, la voiture a une chance sur trois de se trouver derrière ta porte. Les deux autres portes, ensemble, ont deux chances sur trois.",
+        "en": "Initially the car has a one in three chance of being behind your door. The other two doors together have a two in three chance."
+      }
+    },
+    {
+      "id": "03",
+      "heading": {
+        "fr": "Une information décisive",
+        "en": "Decisive information"
+      },
+      "formula": {
+        "fr": "P(premier choix faux) = 2/3",
+        "en": "P(initial wrong) = 2/3"
+      },
+      "latex": "P(\\text{initial wrong})=\\frac23",
+      "visual": "equation",
+      "narration": {
+        "fr": "Si ton premier choix est faux, le présentateur est obligé d'ouvrir l'autre porte perdante. La dernière porte fermée contient alors la voiture.",
+        "en": "If your initial choice is wrong, the host must open the other losing door. The remaining closed door then contains the car."
+      }
+    },
+    {
+      "id": "04",
+      "heading": {
+        "fr": "Il faut changer",
+        "en": "Switch doors"
+      },
+      "formula": {
+        "fr": "Changer : 2/3   Rester : 1/3",
+        "en": "Switch: 2/3   Stay: 1/3"
+      },
+      "latex": "P(\\text{switch})=\\frac23,\\quad P(\\text{stay})=\\frac13",
+      "visual": "equation",
+      "narration": {
+        "fr": "Changer gagne exactement dans les deux cas sur trois où le premier choix était mauvais. Rester gagne dans le seul cas où il était bon. Il faut donc changer.",
+        "en": "Switching wins in exactly the two cases out of three where the initial choice was wrong. Staying wins only when it was correct. So switch."
+      }
+    }
+  ]
+}

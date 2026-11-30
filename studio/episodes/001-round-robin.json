@@ -1,7 +1,7 @@
 {
   "id": "001-round-robin",
   "series": "Olympiad",
-  "source": "book/problems/001-round_robin_identity.tex",
+  "source": "archived/book/problems/001-round_robin_identity.tex",
   "title": {
     "fr": "L’identité du tournoi toutes rondes",
     "en": "The round-robin identity"
@@ -109,5 +109,38 @@
         "en": "The difference is zero. We have proved the identity even for a single player. A local constraint and a global conservation law: that is the entire proof."
       }
     }
-  ]
+  ],
+  "topic": "combinatorics",
+  "description": {
+    "fr": "Une contrainte individuelle et une conservation globale suffisent à établir une identité surprenante entre victoires et défaites.",
+    "en": "An individual constraint and a global conservation law establish a surprising identity between wins and losses."
+  },
+  "proof": {
+    "statement": {
+      "fr": "Dans un tournoi à n joueurs, chaque paire joue exactement un match, sans match nul. Si Wₖ et Lₖ désignent les victoires et défaites du joueur k, montrer que les sommes de leurs carrés sont égales.",
+      "en": "In an n-player tournament, each pair plays exactly once, with no draws. If Wₖ and Lₖ are player k's wins and losses, show that the sums of their squares are equal."
+    },
+    "steps": [
+      {
+        "fr": "Chaque joueur dispute n − 1 matchs.",
+        "en": "Each player plays n − 1 matches.",
+        "math": "W_k+L_k=n-1"
+      },
+      {
+        "fr": "Factorisons la différence des deux sommes.",
+        "en": "Factor the difference of the two sums.",
+        "math": "\\sum_{k=1}^n(W_k^2-L_k^2)=(n-1)\\sum_{k=1}^n(W_k-L_k)"
+      },
+      {
+        "fr": "Chaque match produit une victoire et une défaite : les deux totaux sont identiques.",
+        "en": "Each match produces one win and one loss: the two totals are identical.",
+        "math": "\\sum_{k=1}^n W_k=\\sum_{k=1}^n L_k=\\binom n2"
+      },
+      {
+        "fr": "La différence est donc nulle, y compris pour n = 1.",
+        "en": "The difference is therefore zero, including when n = 1.",
+        "math": "\\boxed{\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2}"
+      }
+    ]
+  }
 }

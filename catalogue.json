@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "episodes": [
+    {
+      "id": "001-round-robin",
+      "series": "Olympiad",
+      "topic": "combinatorics",
+      "title": {
+        "fr": "L’identité du tournoi toutes rondes",
+        "en": "The round-robin identity"
+      },
+      "description": {
+        "fr": "Une contrainte individuelle et une conservation globale suffisent à établir une identité surprenante entre victoires et défaites.",
+        "en": "An individual constraint and a global conservation law establish a surprising identity between wins and losses."
+      },
+      "formula": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
+      "release": "episode-001-round-robin"
+    },
+    {
+      "id": "002-infinitely-many-primes",
+      "series": "Foundations",
+      "topic": "number-theory",
+      "title": {
+        "fr": "Pourquoi existe-t-il une infinité de nombres premiers ?",
+        "en": "Why are there infinitely many primes?"
+      },
+      "description": {
+        "fr": "La preuve d’Euclide : un nombre construit à partir d’une liste finie force l’existence d’un nouveau premier.",
+        "en": "Euclid's proof: a number built from a finite list forces a new prime to exist."
+      },
+      "formula": "2,3,5,7,\\ldots",
+      "release": "episode-002-infinitely-many-primes"
+    },
+    {
+      "id": "003-monty-hall",
+      "series": "Probability",
+      "topic": "probability",
+      "title": {
+        "fr": "Le paradoxe de Monty Hall",
+        "en": "The Monty Hall problem"
+      },
+      "description": {
+        "fr": "Pourquoi changer de porte double la probabilité de gagner, sous les règles classiques du jeu.",
+        "en": "Why switching doubles your chance of winning under the standard rules."
+      },
+      "formula": "1\\qquad 2\\qquad 3",
+      "release": "episode-003-monty-hall"
+    }
+  ]
+}
