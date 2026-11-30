@@ -25,8 +25,8 @@ class LemmaEpisode(Scene):
             else:
                 visual=MathTex(b["latex"],color="#F9C74F",font_size=54)
             fit(visual,width*.87)
-            if visual.height>height*.32:visual.scale_to_fit_height(height*.32)
-            visual.move_to(UP*.35)
+            if visual.height>height*.40:visual.scale_to_fit_height(height*.32)
+            visual.move_to(ORIGIN)
             footer=Text(f"{i+1:02d} / {len(plan['beats']):02d}",font_size=23,color="#A8B8CC").to_edge(DOWN,buff=.4)
             progress=Line(LEFT*width*.41,RIGHT*width*.41,color="#314057",stroke_width=5).next_to(footer,UP,buff=.2)
             filled=Line(progress.get_start(),progress.get_start()+(progress.get_end()-progress.get_start())*(i+1)/len(plan["beats"]),color="#70DFC1",stroke_width=5)

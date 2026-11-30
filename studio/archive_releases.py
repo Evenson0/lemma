@@ -1,4 +1,4 @@
-"""Copy only current music-only releases into stable monthly folders."""
+"""Copy only current clean audio variants into stable monthly folders."""
 import json, os, re, subprocess, tempfile, shutil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,12 +20,14 @@ def main():
                 with tempfile.TemporaryDirectory() as td:
                     subprocess.run(["gh","release","download",release["tag_name"],"--pattern",prefix+"-metadata.json","--dir",td],check=True)
                     meta=json.loads((Path(td)/(prefix+"-metadata.json")).read_text())
-                if meta.get("voice")!="none":continue
+                if meta.get("subtitles") is not False:continue
+                if fmt=="horizontal" and meta.get("voice")!="kokoro":continue
+                if fmt=="vertical" and meta.get("voice")!="none":continue
                 dest=ROOT/"videos"/month
                 if fmt=="vertical":dest=dest/"Instagram"
                 dest=dest/slug/lang.upper()
                 dest.mkdir(parents=True,exist_ok=True)
-                pairs=[(".mp4","video.mp4" if fmt=="horizontal" else "with_music.mp4"),("-silent.mp4","without_music.mp4"),(".srt","subtitles.srt"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                pairs=[(".mp4","with_music.mp4"),("-voice.mp4","voice_and_music.mp4"),("-silent.mp4","without_music.mp4"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
                 for suffix,local in pairs:
                     item=assets.get(prefix+suffix)
                     if not item:continue
@@ -40,5 +42,7 @@ def main():
                         if downloaded.stat().st_size!=item["size"]:raise RuntimeError("Asset size mismatch")
                         shutil.copyfile(downloaded,path)
                     (dest/(local+".link.md")).unlink(missing_ok=True)
+                for stale in ("video.mp4","video.mp4.link.md","subtitles.srt","subtitles.srt.link.md"):
+                    (dest/stale).unlink(missing_ok=True)
                 (dest/"README.md").write_text(f"# {slug} · {lang.upper()}\n\n[Current films]({release['html_url']})\n")
 if __name__=="__main__":main()

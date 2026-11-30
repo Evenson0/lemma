@@ -1,1 +1,1 @@
-One current film per episode, language and format. YYYY-MM/episode/FR or EN; YYYY-MM/Instagram/episode/EN contains with_music.mp4 and without_music.mp4.
+Current exports only. YYYY-MM/episode/FR or EN: with_music.mp4, voice_and_music.mp4. YYYY-MM/Instagram/episode/EN: with_music.mp4, without_music.mp4. No subtitles.
