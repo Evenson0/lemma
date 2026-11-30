@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,081
+Three doors, one car and two goats. You pick a door. The host knows the answer and always opens another door hiding a goat.
+
+2
+00:00:08,733 --> 00:00:15,641
+Initially the car has a one in three chance of being behind your door. The other two doors together have a two in three chance.
+
+3
+00:00:16,300 --> 00:00:23,742
+If your initial choice is wrong, the host must open the other losing door. The remaining closed door then contains the car.
+
+4
+00:00:24,400 --> 00:00:33,131
+Switching wins in exactly the two cases out of three where the initial choice was wrong. Staying wins only when it was correct. So switch.

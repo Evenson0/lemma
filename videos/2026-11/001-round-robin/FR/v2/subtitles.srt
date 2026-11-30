@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:15,953
+Imagine quatre joueurs. Le premier remporte tous ses matchs. Les trois autres ne gagnent qu'une fois chacun. Et pourtant, les sommes des carrés de leurs victoires et de leurs défaites sont exactement égales. Pourquoi ?
+
+2
+00:00:16,967 --> 00:00:31,749
+Dessinons les joueurs. Une flèche relie le gagnant au perdant. A bat les trois autres. B bat C, C bat D, et D bat B. Chaque paire joue exactement une fois. Aucun match nul.
+
+3
+00:00:32,767 --> 00:00:48,302
+Les flèches qui sortent donnent les victoires. Celles qui entrent donnent les défaites. A gagne trois fois, sans jamais perdre. Les autres gagnent une fois et perdent deux fois. Les distributions sont très différentes.
+
+4
+00:00:49,333 --> 00:01:04,781
+Représentons chaque score par un carré. Les victoires donnent neuf cases et trois petites cases. Les défaites donnent trois carrés de quatre cases. Douze dans les deux cas. Ce n'est pas une coïncidence.
+
+5
+00:01:05,800 --> 00:01:20,322
+Dans un tournoi quelconque de n joueurs, chacun dispute exactement n moins un matchs. Les victoires et les défaites se partagent donc une longueur constante. Si l'une augmente, l'autre diminue d'autant.
+
+6
+00:01:21,333 --> 00:01:40,241
+Prenons deux carrés, de côtés trois et deux. Retirons le petit du grand. Les cinq cases restantes se réarrangent en rectangle. En général, ses côtés sont la différence et la somme des deux longueurs. Si les défaites dominent, cette aire est comptée négativement.
+
+7
+00:01:41,267 --> 00:01:55,790
+Cette somme des longueurs est toujours n moins un. Additionnons les différences d'aires signées de tous les joueurs. Le facteur commun sort de la somme. Notre problème de carrés est devenu un problème de comptage.
+
+8
+00:01:56,800 --> 00:02:12,055
+Chaque flèche crée exactement une victoire à son origine et une défaite à son extrémité. Les totaux sont donc égaux. Leur différence vaut zéro. C'est déjà une preuve complète, même s'il n'y a qu'un joueur.
+
+9
+00:02:13,067 --> 00:02:34,002
+Choisissons trois joueurs. Il n'existe que deux configurations, à permutation près. Un cycle, où chacun gagne une fois. Ou une hiérarchie, où un joueur bat les deux autres et un autre perd contre les deux autres. Le cycle contribue zéro aux deux comptages de paires. La hiérarchie contribue une fois à chacun.
+
+10
+00:02:35,033 --> 00:02:56,861
+Un carré compte les paires ordonnées de matchs. Sur la diagonale, on choisit deux fois le même match. Hors diagonale, chaque paire de matchs distincts apparaît deux fois. Les paires distinctes correspondent aux triples précédents. Comme les totaux simples et les totaux de paires sont égaux, les sommes de carrés le sont aussi.
+
+11
+00:02:57,867 --> 00:03:12,204
+Attention. Les cubes ne vérifient pas cette identité. Dans notre exemple, les victoires donnent trente, les défaites vingt-quatre. Le carré possède précisément la structure dont nous avions besoin.
+
+12
+00:03:13,233 --> 00:03:31,799
+Une contrainte locale. Un comptage global. Et une identité surprenante devient inévitable. La prochaine fois que tu rencontres une somme de carrés, demande-toi ce que ces carrés comptent. Voilà la beauté de ce problème du Putnam de mille neuf cent soixante-cinq.

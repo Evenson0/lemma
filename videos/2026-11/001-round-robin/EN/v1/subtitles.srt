@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:07,012
+With n players, every pair plays exactly one match, with no draws. A win for one is a loss for another.
+
+2
+00:00:07,667 --> 00:00:15,550
+Let W sub k be the number of wins of player k, and L sub k the number of losses. Why are the sums of their squares equal?
+
+3
+00:00:16,200 --> 00:00:23,224
+Each player faces exactly n minus one opponents. Their number of wins plus losses is therefore n minus one.
+
+4
+00:00:23,900 --> 00:00:31,888
+Factor the difference of squares. Since the sum of wins and losses of each player is constant, take n minus one outside the sum.
+
+5
+00:00:32,567 --> 00:00:40,113
+Each match adds exactly one win and one loss to the tournament. The total number of wins equals the total number of losses.
+
+6
+00:00:40,767 --> 00:00:50,217
+The difference is zero. We have proved the identity even for a single player. A local constraint and a global conservation law: that is the entire proof.

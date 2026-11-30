@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,195
+Trois portes, une voiture et deux chèvres. Tu choisis une porte. Le présentateur connaît la réponse et ouvre toujours une autre porte qui cache une chèvre.
+
+2
+00:00:09,867 --> 00:00:17,611
+Au départ, la voiture a une chance sur trois de se trouver derrière ta porte. Les deux autres portes, ensemble, ont deux chances sur trois.
+
+3
+00:00:18,267 --> 00:00:26,069
+Si ton premier choix est faux, le présentateur est obligé d'ouvrir l'autre porte perdante. La dernière porte fermée contient alors la voiture.
+
+4
+00:00:26,733 --> 00:00:35,046
+Changer gagne exactement dans les deux cas sur trois où le premier choix était mauvais. Rester gagne dans le seul cas où il était bon. Il faut donc changer.

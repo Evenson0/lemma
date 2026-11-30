@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,677
+Prime numbers never end. How can we prove that every finite list of primes is incomplete?
+
+2
+00:00:06,333 --> 00:00:12,498
+Suppose this list contains every prime. We will construct a number that makes this assumption impossible.
+
+3
+00:00:13,167 --> 00:00:19,285
+Multiply all the primes in the list, then add one. The resulting integer is strictly greater than one.
+
+4
+00:00:19,967 --> 00:00:26,909
+Each listed prime divides the product, but none divides the product plus one. The remainder is always one.
+
+5
+00:00:27,567 --> 00:00:37,412
+Every integer greater than one has a prime divisor. That divisor cannot occur in the list. The list was therefore incomplete. There are infinitely many primes.

@@ -1,0 +1,12 @@
+{
+  "episode": "001-round-robin",
+  "revision": 2,
+  "language": "en",
+  "voice": "piper",
+  "renderer": "manim",
+  "format": "horizontal",
+  "quality": "final",
+  "duration_seconds": 202.1,
+  "width": 1920,
+  "height": 1080
+}
