@@ -1,12 +1,17 @@
 {
   "episode": "002-infinitely-many-primes",
   "language": "fr",
-  "voice": "none",
+  "voice": "kokoro",
+  "subtitles": false,
+  "audio_variants": [
+    "music",
+    "voice_and_music"
+  ],
   "music": "J. S. Bach \u2014 Prelude BWV 846, Kimiko Ishizaka (CC0)",
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 52.233333,
+  "duration_seconds": 43.267,
   "width": 1920,
   "height": 1080
 }
