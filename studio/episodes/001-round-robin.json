@@ -9,111 +9,225 @@
   "beats": [
     {
       "id": "01",
+      "visual": "equation",
+      "design": "hook",
       "heading": {
-        "fr": "Un tournoi, une identité surprenante",
-        "en": "A tournament, a surprising identity"
+        "fr": "Une égalité inattendue",
+        "en": "An unexpected equality"
       },
       "formula": {
-        "fr": "Tournoi toutes rondes",
-        "en": "Round-robin tournament"
+        "fr": "Une égalité inattendue",
+        "en": "An unexpected equality"
       },
-      "latex": "",
-      "visual": "tournament",
+      "latex": "\\sum W_k^2=\\sum L_k^2",
       "narration": {
-        "fr": "Pour n joueurs, chaque paire dispute exactement un match, sans match nul. Une victoire pour l’un est une défaite pour l’autre.",
-        "en": "With n players, every pair plays exactly one match, with no draws. A win for one is a loss for another."
+        "fr": "Imagine quatre joueurs. Le premier remporte tous ses matchs. Les trois autres ne gagnent qu'une fois chacun. Et pourtant, les sommes des carrés de leurs victoires et de leurs défaites sont exactement égales. Pourquoi ?",
+        "en": "Imagine four players. The first wins every game. The other three win just once each. Yet the sums of the squares of their wins and losses are exactly equal. Why?"
       }
     },
     {
       "id": "02",
+      "visual": "equation",
+      "design": "graph",
       "heading": {
-        "fr": "Le défi",
-        "en": "The challenge"
+        "fr": "Six matchs, six flèches",
+        "en": "Six games, six arrows"
       },
       "formula": {
-        "fr": "Σ Wₖ² = Σ Lₖ²",
-        "en": "Σ Wₖ² = Σ Lₖ²"
+        "fr": "Six matchs, six flèches",
+        "en": "Six games, six arrows"
       },
-      "latex": "\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2",
-      "visual": "equation",
+      "latex": "\\binom42=6",
       "narration": {
-        "fr": "On note W indice k le nombre de victoires du joueur k et L indice k son nombre de défaites. Pourquoi les sommes des carrés sont-elles égales ?",
-        "en": "Let W sub k be the number of wins of player k, and L sub k the number of losses. Why are the sums of their squares equal?"
+        "fr": "Dessinons les joueurs. Une flèche relie le gagnant au perdant. A bat les trois autres. B bat C, C bat D, et D bat B. Chaque paire joue exactement une fois. Aucun match nul.",
+        "en": "Draw the players. An arrow points from the winner to the loser. A beats the other three. B beats C, C beats D, and D beats B. Every pair plays exactly once. No draws."
       }
     },
     {
       "id": "03",
+      "visual": "equation",
+      "design": "scores",
       "heading": {
-        "fr": "Une contrainte individuelle",
-        "en": "An individual constraint"
+        "fr": "Deux distributions différentes",
+        "en": "Two different distributions"
       },
       "formula": {
-        "fr": "Wₖ + Lₖ = n − 1",
-        "en": "Wₖ + Lₖ = n − 1"
+        "fr": "Deux distributions différentes",
+        "en": "Two different distributions"
       },
-      "latex": "W_k+L_k=n-1",
-      "visual": "equation",
+      "latex": "W=(3,1,1,1),\\quad L=(0,2,2,2)",
       "narration": {
-        "fr": "Chaque joueur affronte exactement n moins un adversaires. Son nombre de victoires plus son nombre de défaites vaut donc n moins un.",
-        "en": "Each player faces exactly n minus one opponents. Their number of wins plus losses is therefore n minus one."
+        "fr": "Les flèches qui sortent donnent les victoires. Celles qui entrent donnent les défaites. A gagne trois fois, sans jamais perdre. Les autres gagnent une fois et perdent deux fois. Les distributions sont très différentes.",
+        "en": "Outgoing arrows count wins. Incoming arrows count losses. A wins three times and never loses. The others win once and lose twice. The distributions are very different."
       }
     },
     {
       "id": "04",
+      "visual": "equation",
+      "design": "squares",
       "heading": {
-        "fr": "Factoriser",
-        "en": "Factor the difference"
+        "fr": "La surprise des carrés",
+        "en": "The surprise of squares"
       },
       "formula": {
-        "fr": "Σ(Wₖ² − Lₖ²)\n= (n − 1) Σ(Wₖ − Lₖ)",
-        "en": "Σ(Wₖ² − Lₖ²)\n= (n − 1) Σ(Wₖ − Lₖ)"
+        "fr": "La surprise des carrés",
+        "en": "The surprise of squares"
       },
-      "latex": "\\sum_{k=1}^n(W_k^2-L_k^2)=(n-1)\\sum_{k=1}^n(W_k-L_k)",
-      "visual": "equation",
+      "latex": "3^2+1^2+1^2+1^2=0^2+2^2+2^2+2^2=12",
       "narration": {
-        "fr": "La différence des carrés se factorise. Puisque la somme des victoires et des défaites de chaque joueur est constante, on sort n moins un de la somme.",
-        "en": "Factor the difference of squares. Since the sum of wins and losses of each player is constant, take n minus one outside the sum."
+        "fr": "Représentons chaque score par un carré. Les victoires donnent neuf cases et trois petites cases. Les défaites donnent trois carrés de quatre cases. Douze dans les deux cas. Ce n'est pas une coïncidence.",
+        "en": "Represent each score as a square. The wins give nine tiles and three little tiles. The losses give three squares of four tiles. Twelve in both cases. This is no coincidence."
       }
     },
     {
       "id": "05",
+      "visual": "equation",
+      "design": "local",
+      "heading": {
+        "fr": "Une longueur constante",
+        "en": "A constant length"
+      },
+      "formula": {
+        "fr": "Une longueur constante",
+        "en": "A constant length"
+      },
+      "latex": "W_k+L_k=n-1",
+      "narration": {
+        "fr": "Dans un tournoi quelconque de n joueurs, chacun dispute exactement n moins un matchs. Les victoires et les défaites se partagent donc une longueur constante. Si l'une augmente, l'autre diminue d'autant.",
+        "en": "In any tournament with n players, each plays exactly n minus one games. Wins and losses therefore share a constant total length. If one increases, the other decreases by the same amount."
+      }
+    },
+    {
+      "id": "06",
+      "visual": "equation",
+      "design": "area",
+      "heading": {
+        "fr": "Voir la différence des carrés",
+        "en": "See the difference of squares"
+      },
+      "formula": {
+        "fr": "Voir la différence des carrés",
+        "en": "See the difference of squares"
+      },
+      "latex": "W_k^2-L_k^2=(W_k-L_k)(W_k+L_k)",
+      "narration": {
+        "fr": "Prenons deux carrés, de côtés trois et deux. Retirons le petit du grand. Les cinq cases restantes se réarrangent en rectangle. En général, ses côtés sont la différence et la somme des deux longueurs. Si les défaites dominent, cette aire est comptée négativement.",
+        "en": "Take two squares of side lengths three and two. Remove the small one from the large one. The five remaining tiles rearrange into a rectangle. In general, its sides are the difference and the sum of the two lengths. If losses dominate, count the area negatively."
+      }
+    },
+    {
+      "id": "07",
+      "visual": "equation",
+      "design": "factor",
+      "heading": {
+        "fr": "Le facteur commun",
+        "en": "The common factor"
+      },
+      "formula": {
+        "fr": "Le facteur commun",
+        "en": "The common factor"
+      },
+      "latex": "\\sum_{k=1}^n(W_k^2-L_k^2)=(n-1)\\sum_{k=1}^n(W_k-L_k)",
+      "narration": {
+        "fr": "Cette somme des longueurs est toujours n moins un. Additionnons les différences d'aires signées de tous les joueurs. Le facteur commun sort de la somme. Notre problème de carrés est devenu un problème de comptage.",
+        "en": "The sum of the lengths is always n minus one. Add the signed area differences for all players. The common factor comes outside the sum. Our problem about squares becomes a counting problem."
+      }
+    },
+    {
+      "id": "08",
+      "visual": "equation",
+      "design": "balance",
       "heading": {
         "fr": "Une conservation globale",
         "en": "A global conservation law"
       },
       "formula": {
-        "fr": "Σ Wₖ = Σ Lₖ",
-        "en": "Σ Wₖ = Σ Lₖ"
+        "fr": "Une conservation globale",
+        "en": "A global conservation law"
       },
-      "latex": "\\sum_{k=1}^n W_k=\\sum_{k=1}^n L_k",
-      "visual": "balance",
+      "latex": "\\sum W_k=\\sum L_k=\\binom n2",
       "narration": {
-        "fr": "Chaque match ajoute exactement une victoire et une défaite au tournoi. Le total des victoires est donc égal au total des défaites.",
-        "en": "Each match adds exactly one win and one loss to the tournament. The total number of wins equals the total number of losses."
+        "fr": "Chaque flèche crée exactement une victoire à son origine et une défaite à son extrémité. Les totaux sont donc égaux. Leur différence vaut zéro. C'est déjà une preuve complète, même s'il n'y a qu'un joueur.",
+        "en": "Every arrow creates exactly one win at its tail and one loss at its head. The totals are equal. Their difference is zero. That already proves the identity, even for a single player."
       }
     },
     {
-      "id": "06",
+      "id": "09",
+      "visual": "equation",
+      "design": "triples",
       "heading": {
-        "fr": "L’identité est démontrée",
-        "en": "The identity is proved"
+        "fr": "Une autre preuve : les triples",
+        "en": "Another proof: triples"
       },
       "formula": {
-        "fr": "Σ Wₖ² = Σ Lₖ²",
-        "en": "Σ Wₖ² = Σ Lₖ²"
+        "fr": "Une autre preuve : les triples",
+        "en": "Another proof: triples"
       },
-      "latex": "\\boxed{\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2}",
-      "visual": "equation",
+      "latex": "\\sum_{k=1}^n\\binom{W_k}{2}=\\sum_{k=1}^n\\binom{L_k}{2}",
       "narration": {
-        "fr": "La différence est nulle. Nous avons démontré l’identité, même lorsqu’il n’y a qu’un seul joueur. Une contrainte locale et une conservation globale : c’est toute la preuve.",
-        "en": "The difference is zero. We have proved the identity even for a single player. A local constraint and a global conservation law: that is the entire proof."
+        "fr": "Choisissons trois joueurs. Il n'existe que deux configurations, à permutation près. Un cycle, où chacun gagne une fois. Ou une hiérarchie, où un joueur bat les deux autres et un autre perd contre les deux autres. Le cycle contribue zéro aux deux comptages de paires. La hiérarchie contribue une fois à chacun.",
+        "en": "Choose three players. Up to relabeling, there are only two configurations. A cycle, where everyone wins once. Or a hierarchy, where one player beats both others and another loses to both. The cycle contributes zero to both pair counts. The hierarchy contributes once to each."
+      }
+    },
+    {
+      "id": "10",
+      "visual": "equation",
+      "design": "pairs",
+      "heading": {
+        "fr": "Que compte un carré ?",
+        "en": "What does a square count?"
+      },
+      "formula": {
+        "fr": "Que compte un carré ?",
+        "en": "What does a square count?"
+      },
+      "latex": "w^2=w+2\\binom w2",
+      "narration": {
+        "fr": "Un carré compte les paires ordonnées de matchs. Sur la diagonale, on choisit deux fois le même match. Hors diagonale, chaque paire de matchs distincts apparaît deux fois. Les paires distinctes correspondent aux triples précédents. Comme les totaux simples et les totaux de paires sont égaux, les sommes de carrés le sont aussi.",
+        "en": "A square counts ordered pairs of games. On the diagonal, we choose the same game twice. Off the diagonal, each pair of distinct games appears twice. Distinct pairs correspond to the triples we just saw. Since both single counts and pair counts agree, the sums of squares agree too."
+      }
+    },
+    {
+      "id": "11",
+      "visual": "equation",
+      "design": "limit",
+      "heading": {
+        "fr": "Pourquoi seulement les carrés ?",
+        "en": "Why specifically squares?"
+      },
+      "formula": {
+        "fr": "Pourquoi seulement les carrés ?",
+        "en": "Why specifically squares?"
+      },
+      "latex": "3^3+1^3+1^3+1^3=30\\ne24=0^3+2^3+2^3+2^3",
+      "narration": {
+        "fr": "Attention. Les cubes ne vérifient pas cette identité. Dans notre exemple, les victoires donnent trente, les défaites vingt-quatre. Le carré possède précisément la structure dont nous avions besoin.",
+        "en": "Careful. Cubes do not satisfy this identity. In our example, wins give thirty and losses give twenty-four. The square has precisely the structure we needed."
+      }
+    },
+    {
+      "id": "12",
+      "visual": "equation",
+      "design": "end",
+      "heading": {
+        "fr": "Deux idées, une identité",
+        "en": "Two ideas, one identity"
+      },
+      "formula": {
+        "fr": "Deux idées, une identité",
+        "en": "Two ideas, one identity"
+      },
+      "latex": "\\boxed{\\sum_{k=1}^nW_k^2=\\sum_{k=1}^nL_k^2}",
+      "narration": {
+        "fr": "Une contrainte locale. Un comptage global. Et une identité surprenante devient inévitable. La prochaine fois que tu rencontres une somme de carrés, demande-toi ce que ces carrés comptent. Voilà la beauté de ce problème du Putnam de mille neuf cent soixante-cinq.",
+        "en": "A local constraint. A global count. And a surprising identity becomes inevitable. Next time you encounter a sum of squares, ask what those squares are counting. That is the beauty of this problem from the nineteen sixty-five Putnam competition."
       }
     }
   ],
   "topic": "combinatorics",
   "description": {
-    "fr": "Une contrainte individuelle et une conservation globale suffisent à établir une identité surprenante entre victoires et défaites.",
-    "en": "An individual constraint and a global conservation law establish a surprising identity between wins and losses."
+    "fr": "Putnam 1965 B2 : une preuve géométrique et algébrique, puis une preuve combinatoire par triples.",
+    "en": "1965 Putnam B2: a geometric and algebraic proof, followed by a combinatorial proof using triples."
   },
   "proof": {
     "statement": {
@@ -140,7 +254,38 @@
         "fr": "La différence est donc nulle, y compris pour n = 1.",
         "en": "The difference is therefore zero, including when n = 1.",
         "math": "\\boxed{\\sum_{k=1}^n W_k^2=\\sum_{k=1}^n L_k^2}"
+      },
+      {
+        "fr": "Seconde preuve : un triple est cyclique ou transitif. Un triple cyclique ne contribue à aucun comptage ; un triple transitif possède un unique joueur qui bat les deux autres et un unique joueur qui perd contre les deux autres.",
+        "en": "Second proof: a triple is cyclic or transitive. Cyclic triples contribute nothing; transitive triples have a unique player beating both others and a unique player losing to both.",
+        "math": "\\sum_{k=1}^n\\binom{W_k}{2}=\\sum_{k=1}^n\\binom{L_k}{2}"
+      },
+      {
+        "fr": "En combinant cette égalité avec celle des totaux simples, on retrouve l'identité cherchée.",
+        "en": "Combining this equality with equality of the single counts recovers the desired identity.",
+        "math": "x^2=x+2\\binom{x}{2}"
+      },
+      {
+        "fr": "Les cubes ne sont pas égaux en général, comme le montre le tournoi à quatre joueurs de la vidéo.",
+        "en": "Cubes are not equal in general, as the four-player tournament in the film shows.",
+        "math": "30=3^3+1^3+1^3+1^3\\ne0^3+2^3+2^3+2^3=24"
       }
     ]
-  }
+  },
+  "revision": 2,
+  "renderer": "round_robin",
+  "references": [
+    {
+      "title": "Canadian Mathematical Society — problem 171",
+      "url": "https://www2.smc.math.ca/Concours/MOCP/2002/sol_sep.html"
+    },
+    {
+      "title": "Putnam 1965 B2 — Hugh Thomas, combinatorial proof",
+      "url": "https://math.stackexchange.com/questions/499127/1965-putnam-b2"
+    },
+    {
+      "title": "University of Texas — Putnam problems about games",
+      "url": "https://web.ma.utexas.edu/users/rusin/Putnam/2014/week8.pdf"
+    }
+  ]
 }
