@@ -26,12 +26,17 @@ class PrimeFilm(Cinema):
         if d=="blocks":
             panels=[];events=[]
             for cols in (2,3,5):
-                tiles=VGroup(*[Square(side_length=.20,stroke_width=.8,stroke_color=BG,fill_color=BLUE,fill_opacity=.82) for _ in range(30)]).arrange_in_grid(rows=30//cols,cols=cols,buff=0)
+                if self.vertical:
+                    group_count=30//cols
+                    tiles=VGroup(*[VGroup(*[Square(side_length=.20,stroke_width=.8,stroke_color=BG,fill_color=BLUE,fill_opacity=.85) for _ in range(cols)]).arrange(DOWN,buff=0) for _ in range(group_count)])
+                    tiles.arrange_in_grid(rows=math.ceil(group_count/5),cols=min(5,group_count),buff=.10)
+                else:
+                    tiles=VGroup(*[Square(side_length=.20,stroke_width=.8,stroke_color=BG,fill_color=BLUE,fill_opacity=.82) for _ in range(30)]).arrange_in_grid(rows=30//cols,cols=cols,buff=0)
                 extra=Square(side_length=.20,stroke_width=1,stroke_color=GOLD,fill_color=GOLD,fill_opacity=1).next_to(tiles,RIGHT,buff=.18)
                 head=self.eq(str(cols),32,MINT); rem=self.eq("+1",28,GOLD)
-                panel=VGroup(head,VGroup(tiles,extra),rem).arrange(DOWN,buff=.18)
+                panel=VGroup(head,VGroup(tiles,extra),rem).arrange(RIGHT if self.vertical else DOWN,buff=.27)
                 panels.append((panel,head,tiles,extra,rem))
-            body=VGroup(*[x[0] for x in panels]).arrange(RIGHT,buff=.55)
+            body=VGroup(*[x[0] for x in panels]).arrange(DOWN if self.vertical else RIGHT,buff=.35 if self.vertical else .55)
             q=self.eq(r"2\cdot3\cdot5+1=31",42)
             g=VGroup(body,q).arrange(DOWN,buff=.4)
             for panel,h,t,e,r in panels:
@@ -56,7 +61,7 @@ class PrimeFilm(Cinema):
             return g,[(lambda:Write(a),.18),(lambda:Write(b1),.17),(lambda:LaggedStart(*[Create(x) for x in arrows],lag_ratio=.15),.15),(lambda:FadeIn(factors),.23)]
         a=self.eq(r"N>1\ \Longrightarrow\ \exists q\ \text{prime}:q\mid N",35,INK)
         b1=self.eq(r"q\notin\{p_1,\ldots,p_r\}",43,MINT)
-        q=self.label("Une infinité de nombres premiers","Infinitely many primes",35,GOLD)
+        q=self.label("Une infinité de\nnombres premiers","Infinitely many\nprimes",42,GOLD) if self.vertical else self.label("Une infinité de nombres premiers","Infinitely many primes",35,GOLD)
         g=VGroup(a,b1,q).arrange(DOWN,buff=.6)
         return g,[(lambda:Write(a),.22),(lambda:Write(b1),.22),(lambda:FadeIn(q,shift=UP*.1),.23)]
 

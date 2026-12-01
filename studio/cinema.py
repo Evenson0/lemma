@@ -19,27 +19,43 @@ class Cinema(Scene):
         self.lang=data["lang"];self.vertical=data["format"]=="vertical"
         self.fw=config.frame_width;self.fh=config.frame_height
         self.camera.background_color=BG
+        expected=9/16 if self.vertical else 16/9
+        if abs(self.fw/self.fh-expected)>1e-6 or abs(self.camera.frame_width/self.camera.frame_height-expected)>1e-6 or abs(config.pixel_width/config.pixel_height-expected)>1e-6:
+            raise ValueError("Logical and pixel aspect ratios must match the requested orientation")
         self.layout=[]
     def begin_beat(self,b,i,tag):
         self.total=round(b["seconds"]*config.frame_rate);self.used=0
         self.frames=self.total
-        # Header and diagram occupy disjoint safe rectangles, including portrait margins.
-        self.brand=Text("L E M M A  /  "+tag,font=FONT,font_size=21,color=MINT)
-        self.fit(self.brand,self.fw*.84,self.fh*.045)
-        self.brand.move_to(UP*self.fh*.414)
-        # Choose line breaks before reducing font; no title can enter the diagram.
+        self.brand=Text("L E M M A  /  "+tag,font=FONT,font_size=31 if self.vertical else 21,color=MINT)
         title=b["heading"][self.lang]
-        wrapped="\n".join(textwrap.wrap(title,width=23 if self.vertical else 52,break_long_words=False,break_on_hyphens=False))
-        self.title=Text(wrapped,font=FONT,font_size=39,weight="MEDIUM",line_spacing=.9,color=INK)
-        self.fit(self.title,self.fw*.85,self.fh*.105)
-        self.title.move_to(UP*self.fh*.312)
+        wrapped="\n".join(textwrap.wrap(title,width=21 if self.vertical else 52,break_long_words=False,break_on_hyphens=False))
+        self.title=Text(wrapped,font=FONT,font_size=56 if self.vertical else 39,weight="MEDIUM",line_spacing=.95,color=INK)
+        if self.vertical:
+            # Conservative social overlay margins; reserve space for app controls.
+            x=-.035*self.fw
+            self.fit(self.brand,self.fw*.76,self.fh*.032)
+            self.brand.move_to([x,.365*self.fh,0])
+            self.fit(self.title,self.fw*.79,self.fh*.115)
+            self.title.move_to([x,.275*self.fh,0])
+            self.audit_rect("header",VGroup(self.brand,self.title),-.46*self.fw,.39*self.fw,.21*self.fh,.39*self.fh)
+        else:
+            self.fit(self.brand,self.fw*.84,self.fh*.045)
+            self.brand.move_to(UP*self.fh*.414)
+            self.fit(self.title,self.fw*.85,self.fh*.105)
+            self.title.move_to(UP*self.fh*.312)
+            self.audit_rect("header",VGroup(self.brand,self.title),-.48*self.fw,.48*self.fw,.24*self.fh,.47*self.fh)
         self.add(self.brand,self.title)
-        self.audit_rect("header",VGroup(self.brand,self.title),-.48*self.fw,.48*self.fw,.24*self.fh,.47*self.fh)
     def place_board(self,m):
-        # Top at <= .205h, bottom >= -.40h. No lower UI/progress strip.
-        self.fit(m,self.fw*(.85 if self.vertical else .90),self.fh*.60)
-        m.move_to(DOWN*self.fh*.095)
-        self.audit_rect("board",m,-.46*self.fw,.46*self.fw,-.405*self.fh,.215*self.fh)
+        if self.vertical:
+            # Upscale small boards to fill the usable portrait envelope.
+            factor=min(.80*self.fw/max(m.width,1e-6),.48*self.fh/max(m.height,1e-6),2.7)
+            m.scale(factor)
+            m.move_to([-.035*self.fw,-.045*self.fh,0])
+            self.audit_rect("board",m,-.445*self.fw,.375*self.fw,-.295*self.fh,.205*self.fh)
+        else:
+            self.fit(m,self.fw*.90,self.fh*.60)
+            m.move_to(DOWN*self.fh*.095)
+            self.audit_rect("board",m,-.46*self.fw,.46*self.fw,-.405*self.fh,.215*self.fh)
         return m
     def audit_rect(self,role,m,l,r,b,t):
         bounds=[float(m.get_left()[0]),float(m.get_right()[0]),float(m.get_bottom()[1]),float(m.get_top()[1])]
@@ -71,4 +87,4 @@ class Cinema(Scene):
             self.place_board(group)
             for fn,weight in events:self.step(fn,weight)
             self.finish_beat(last)
-        Path(os.environ["LEMMA_LAYOUT"]).write_text(json.dumps({"frame":[self.fw,self.fh],"checks":self.layout},indent=2),encoding="utf-8")
+        Path(os.environ["LEMMA_LAYOUT"]).write_text(json.dumps({"frame":[self.fw,self.fh],"pixels":[config.pixel_width,config.pixel_height],"orientation":"vertical" if self.vertical else "horizontal","checks":self.layout},indent=2),encoding="utf-8")

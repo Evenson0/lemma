@@ -5,10 +5,10 @@
     "003-monty-hall",
     "004-beauty-of-randomness"
   ],
-  "language": "both",
-  "format": "horizontal",
+  "language": "en",
+  "format": "vertical",
   "quality": "final",
   "renderer": "manim",
-  "request_id": "cinema-layout-and-proof-remaster",
-  "instagram": true
+  "request_id": "native-portrait-full-screen-20261130",
+  "instagram": false
 }

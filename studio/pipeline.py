@@ -72,6 +72,7 @@ def build(args):
     if args.format == "vertical":
         width, height = height, width
     fps=30
+    frame_w,frame_h=(8.0,8.0*16/9) if args.format=="vertical" else (8.0*16/9,8.0)
     scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm"),"primes":("visual_proofs.py","PrimeFilm"),"monty":("visual_proofs.py","MontyFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
     plan=[]; offset=0.0
     horizontal=args.format=="horizontal"
@@ -96,8 +97,10 @@ def build(args):
     planpath.write_text(json.dumps({"beats":plan,"lang":args.lang,"title":ep["title"][args.lang],"format":args.format},ensure_ascii=False),encoding="utf-8")
     env=dict(os.environ,LEMMA_PLAN=str(planpath.resolve()),LEMMA_LAYOUT=str((out/"layout.json").resolve()),PYTHONPATH=str(ROOT/"studio")+os.pathsep+os.environ.get("PYTHONPATH",""))
     if args.renderer=="manim":
+        config_path=out/"manim-render.cfg"
+        config_path.write_text(f"[CLI]\npixel_width = {width}\npixel_height = {height}\nframe_width = {frame_w:.12f}\nframe_height = {frame_h:.12f}\nframe_rate = {fps}\n",encoding="utf-8")
         run(sys.executable,"-m","manim","--renderer","cairo","--format","mp4",
-            "-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
+            "--config_file",str(config_path.resolve()),"-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
             "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/scene_file),scene_class,env=env,cwd=ROOT)
         matches=list((out/"media").rglob("lemma-visuals.mp4"))
         if len(matches)!=1:
@@ -128,6 +131,9 @@ def build(args):
         probe=json.loads(subprocess.check_output([require("ffprobe"),"-v","error","-show_streams","-show_format","-of","json",str(path)],text=True))
         kinds={s["codec_type"] for s in probe["streams"]}
         expected={"video","audio"} if audio else {"video"}
+        v=next((s for s in probe["streams"] if s["codec_type"]=="video"),{})
+        if (v.get("width"),v.get("height"))!=(width,height):raise RuntimeError(f"Wrong pixel dimensions: {v.get('width')}x{v.get('height')}")
+        if v.get("sample_aspect_ratio") not in (None,"1:1","N/A"):raise RuntimeError("Non-square video pixels")
         if kinds!=expected or abs(float(probe["format"]["duration"])-offset)>.5:
             raise RuntimeError(f"Unexpected streams or duration: {path} {kinds}")
         return probe
@@ -138,7 +144,7 @@ def build(args):
     kinds = {s["codec_type"] for s in probe["streams"]}
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if horizontal else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if horizontal else ["music"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if horizontal else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if horizontal else ["music"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height,"logical_frame_width":frame_w,"logical_frame_height":frame_h,"layout_profile":"portrait-native" if not horizontal else "landscape"},indent=2),encoding="utf-8")
     # Export one keyframe per beat for human review; not part of the public MP4 collection.
     review=out/"review";review.mkdir(exist_ok=True)
     pos=0.0

@@ -13,6 +13,7 @@ class RandomnessFilm(Cinema):
         self.walks=np.column_stack([np.zeros(40,dtype=int),np.cumsum(rng.choice([-1,1],size=(40,400)),axis=1)])
         self.film(data,"004",lambda b:self.board(b["design"]))
     def axes(self,xr,yr,xl,yl,wide=8,high=3.5):
+        if self.vertical:wide=min(wide,5.9)
         a=Axes(x_range=xr,y_range=yr,x_length=wide,y_length=high,tips=False,axis_config={"color":MUTED,"stroke_width":1.5,"include_numbers":True,"font_size":23,"numbers_to_exclude":[0]})
         labels=VGroup(MathTex(xl,font_size=25,color=MUTED).next_to(a.x_axis,RIGHT,buff=.12),MathTex(yl,font_size=25,color=MUTED).next_to(a.y_axis,UP,buff=.12))
         return a,VGroup(a,labels)
@@ -90,7 +91,7 @@ class RandomnessFilm(Cinema):
         if d=="normal":
             panels=[];events=[]
             for n in (6,24,96):
-                h,a,b,c=self.hist(n,wide=5.1,high=2.7)
+                h,a,b,c=self.hist(n,wide=5.5 if self.vertical else 5.1,high=1.6 if self.vertical else 2.7)
                 panel=VGroup(self.eq(f"n={n}",28,MINT),h).arrange(DOWN,buff=.14)
                 panels.append((panel,a,b,c))
             body=VGroup(*[x[0] for x in panels]).arrange(DOWN,buff=.26) if self.vertical else VGroup(*[x[0] for x in panels]).arrange(RIGHT,buff=.48)

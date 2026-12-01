@@ -58,14 +58,15 @@ class RoundRobinFilm(Cinema):
             target=self.tiles(1,W)
             target=VGroup(*[Square(side_length=.34,fill_color=W,fill_opacity=.9,stroke_color=BG,stroke_width=1.2) for _ in range(5)]).arrange(RIGHT,buff=0)
             marker=Arrow(LEFT*.35,RIGHT*.35,color=GOLD)
-            body=VGroup(big,marker,target).arrange(RIGHT,buff=.65)
+            body=VGroup(big,marker,target).arrange(DOWN if self.vertical else RIGHT,buff=.65)
+            if self.vertical:marker.rotate(-PI/2)
             caption=self.label("Exemple : 3² − 2² = 5 × 1","Example: 3² − 2² = 5 × 1",25)
             obj=VGroup(body,caption,q).arrange(DOWN,buff=.45)
             return obj,[(lambda:LaggedStart(*[FadeIn(tile) for tile in big],lag_ratio=.05),.10),(lambda:small.animate.set_fill(L,opacity=.9),.12),(lambda:FadeOut(small),.13),(lambda:AnimationGroup(Create(marker),TransformFromCopy(strips,target)),.23),(lambda:FadeIn(caption),.11),(lambda:Write(q),.16)]
         if d=="balance":
             ar=Arrow(LEFT*1.4,RIGHT*1.4,color=GOLD)
             x=MathTex("+1",color=W).next_to(ar,LEFT);y=MathTex("+1",color=L).next_to(ar,RIGHT)
-            body=VGroup(x,ar,y);caption=self.label("Une victoire • Une défaite","One win • One loss",28)
+            body=VGroup(x,ar,y);caption=self.label("Une victoire\nUne défaite","One win\nOne loss",34) if self.vertical else self.label("Une victoire • Une défaite","One win • One loss",28)
             obj=VGroup(body,caption,q).arrange(DOWN,buff=.45)
             return obj,[(lambda:Create(ar),.14),(lambda:AnimationGroup(Write(x),Write(y)),.2),(lambda:FadeIn(caption),.14),(lambda:Write(q),.23)]
         if d=="triples":
@@ -90,6 +91,6 @@ class RoundRobinFilm(Cinema):
         elif d=="limit":
             x=self.label("Les cubes ne sont pas égaux","The cubes are not equal",28,L)
         else:
-            x=self.label("Contrainte locale + conservation globale","Local constraint + global conservation",26,MINT)
+            x=self.label("Contrainte locale\nConservation globale","Local constraint\nGlobal conservation",30,MINT) if self.vertical else self.label("Contrainte locale + conservation globale","Local constraint + global conservation",26,MINT)
         obj=VGroup(x,q).arrange(DOWN,buff=.55)
         return obj,[(lambda:FadeIn(x),.16),(lambda:Write(q),.29)]
