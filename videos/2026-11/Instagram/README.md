@@ -1,1 +1,1 @@
-Portrait EN films, music only. No captions or narration.
+Portrait EN films with classical music. Episode 002 also has a narrated mix. No captions or silent exports.

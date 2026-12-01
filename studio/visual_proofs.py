@@ -10,6 +10,29 @@ class PrimeFilm(Cinema):
         self.film(data,"002",self.board)
     def board(self,b):
         d=b["design"]
+        if d in ("spiral","infinity"):
+            side=31;limit=side*side
+            prime=[True]*(limit+1);prime[0]=prime[1]=False
+            for k in range(2,math.isqrt(limit)+1):
+                if prime[k]:
+                    for j in range(k*k,limit+1,k):prime[j]=False
+            coords=[(0,0)];x=y=0;length=1;direction=0
+            dirs=[(1,0),(0,1),(-1,0),(0,-1)]
+            while len(coords)<limit:
+                for _ in range(2):
+                    dx,dy=dirs[direction%4];direction+=1
+                    for _ in range(length):
+                        if len(coords)>=limit:break
+                        x+=dx;y+=dy;coords.append((x,y))
+                length+=1
+            groups=[]
+            for lo,hi in ((-1,3),(3,7),(7,11),(11,15)):
+                groups.append(VGroup(*[Dot([xx*.13,yy*.13,0],radius=.036,color=GOLD) for n,(xx,yy) in enumerate(coords,1) if prime[n] and lo<max(abs(xx),abs(yy))<=hi]))
+            cloud=VGroup(*groups)
+            outline=Square(side_length=side*.13,stroke_color=GRID,stroke_width=1.3)
+            q=self.eq(r"\#\mathcal P=\infty",57,MINT) if d=="infinity" else self.label("Spirale d'Ulam · 961 entiers","Ulam spiral · 961 integers",25)
+            g=VGroup(VGroup(outline,cloud),q).arrange(DOWN,buff=.35)
+            return g,[(lambda:Create(outline),.09),(lambda:LaggedStart(*[FadeIn(v,scale=.95) for v in groups],lag_ratio=.35),.54),(lambda:FadeIn(q),.17)]
         if d=="sieve":
             cells=VGroup(*[VGroup(RoundedRectangle(width=.78,height=.60,corner_radius=.08,stroke_color=GRID,fill_color=GRID,fill_opacity=.28),Text(str(n),font=FONT,font_size=27,color=INK)) for n in range(1,31)]).arrange_in_grid(rows=6 if self.vertical else 5,cols=5 if self.vertical else 6,buff=.12)
             primes=[2,3,5,7,11,13,17,19,23,29]
@@ -20,7 +43,7 @@ class PrimeFilm(Cinema):
         if d=="list":
             tokens=VGroup(*[self.eq(s,42) for s in ["p_1","p_2",r"\cdots","p_r"]]).arrange(RIGHT,buff=.42)
             box=SurroundingRectangle(tokens,buff=.3,color=BLUE,corner_radius=.12)
-            q=self.label("Une liste finie quelconque","Any finite list",30)
+            q=self.label("Supposons la liste complète","Assume the list is complete",30)
             g=VGroup(VGroup(box,tokens),q).arrange(DOWN,buff=.5)
             return g,[(lambda:LaggedStart(*[FadeIn(t,shift=UP*.1) for t in tokens],lag_ratio=.25),.3),(lambda:Create(box),.17),(lambda:FadeIn(q),.18)]
         if d=="blocks":
@@ -41,15 +64,16 @@ class PrimeFilm(Cinema):
             g=VGroup(body,q).arrange(DOWN,buff=.4)
             for panel,h,t,e,r in panels:
                 events.extend([(lambda h=h,t=t:FadeIn(VGroup(h,t)),.12),(lambda e=e,r=r:AnimationGroup(FadeIn(e,shift=RIGHT*.12),Write(r)),.10)])
-            events.append((lambda:Write(q),.20))
+            events.insert(0,(lambda:Write(q),.12))
             return g,events
         if d=="general":
-            a=self.eq(r"M=p_1p_2\cdots p_r",43,BLUE)
-            c=self.eq(r"N=M+1",46,GOLD)
-            d1=self.eq(r"N\equiv1\pmod{p_i}",42,MINT)
-            q=self.eq(r"p_i\nmid N\qquad(1\le i\le r)",40)
-            g=VGroup(a,c,d1,q).arrange(DOWN,buff=.48)
-            return g,[(lambda:Write(a),.18),(lambda:TransformFromCopy(a,c),.18),(lambda:Write(d1),.20),(lambda:Write(q),.20)]
+            a=MathTex("M","=",r"p_1p_2\cdots p_r",font_size=44,color=BLUE)
+            c=MathTex("N","=","M","+","1",font_size=46,color=INK);c[-1].set_color(GOLD)
+            relation=self.eq(r"p_i\mid M",40,BLUE)
+            diff=MathTex("N","-","M","=","1",font_size=45,color=INK);diff[-1].set_color(GOLD)
+            q=self.eq(r"p_i\nmid N\quad(1\le i\le r)",41,MINT)
+            g=VGroup(a,c,relation,diff,q).arrange(DOWN,buff=.31)
+            return g,[(lambda:Write(a),.15),(lambda:Write(c),.14),(lambda:Write(relation),.14),(lambda:TransformMatchingTex(c.copy(),diff),.22),(lambda:Write(q),.18)]
         if d=="composite":
             a=self.eq(r"2\cdot3\cdot5\cdot7\cdot11\cdot13+1",40)
             b1=self.eq("30031",60,INK)

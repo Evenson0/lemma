@@ -1,14 +1,11 @@
 {
   "episodes": [
-    "001-round-robin",
-    "002-infinitely-many-primes",
-    "003-monty-hall",
-    "004-beauty-of-randomness"
+    "002-infinitely-many-primes"
   ],
-  "language": "en",
-  "format": "vertical",
+  "language": "both",
+  "format": "horizontal",
   "quality": "final",
   "renderer": "manim",
-  "request_id": "native-portrait-full-screen-20261130",
-  "instagram": false
+  "request_id": "euclid-visual-laboratory",
+  "instagram": true
 }

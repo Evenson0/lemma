@@ -116,8 +116,8 @@ jobs:
           python -m pip install -r studio/requirements.txt
           python studio/pipeline.py check
           python -m unittest discover -s studio/tests -v
-      - name: Install neural voice for horizontal films
-        if: env.FORMAT == 'horizontal'
+      - name: Install neural voice where requested
+        if: env.FORMAT == 'horizontal' || env.EPISODE == '002-infinitely-many-primes'
         run: |
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install kokoro==0.9.4 soundfile
@@ -134,7 +134,7 @@ jobs:
           mkdir -p delivery
           DIR="build/studio/$EPISODE/$LANG_CODE/$FORMAT/$QUALITY"
           cp "$DIR/episode.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
-          if [ "$FORMAT" = horizontal ]; then cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
+          if jq -e '.audio_variants | index("voice_and_music")' "$DIR/metadata.json" >/dev/null; then cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
           cp "$DIR/transcript.md" "$DIR/metadata.json" delivery/
           cp studio/MUSIC_CREDITS.md delivery/
           if [ -f "$DIR/layout.json" ]; then cp "$DIR/layout.json" delivery/; fi
@@ -188,7 +188,7 @@ jobs:
               gh release create "$tag" --target "$GITHUB_SHA" --title "LEMMA / $EPISODE" --notes "Bilingual mathematical films. Source and credits are included in the repository or release assets." --latest=false
             fi
             gh release upload "$tag" "$folder/$prefix.mp4" "$folder/$prefix-transcript.md" "$folder/$prefix-metadata.json" "$folder/$prefix-credits.md" --clobber
-            if [ "$FORMAT" = horizontal ]; then gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber; fi
+            if jq -e '.audio_variants | index("voice_and_music")' "$folder/metadata.json" >/dev/null; then gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber; fi
             if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix.srt"; then gh release delete-asset "$tag" "$prefix.srt" --yes; fi
             echo "- [$prefix](https://github.com/$GH_REPO/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
           done

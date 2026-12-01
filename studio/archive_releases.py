@@ -22,7 +22,8 @@ def main():
                     meta=json.loads((Path(td)/(prefix+"-metadata.json")).read_text())
                 if meta.get("subtitles") is not False:continue
                 if fmt=="horizontal" and meta.get("voice")!="kokoro":continue
-                if fmt=="vertical" and meta.get("voice")!="none":continue
+                if fmt=="vertical" and meta.get("voice") not in ("none","kokoro"):continue
+                if fmt=="vertical" and meta.get("voice")=="kokoro" and prefix+"-voice.mp4" not in assets:continue
                 dest=ROOT/"videos"/month
                 if fmt=="vertical":dest=dest/"Instagram"
                 dest=dest/slug/lang.upper()
@@ -31,8 +32,9 @@ def main():
                     silent_asset=prefix+"-silent.mp4"
                     if silent_asset in assets:
                         subprocess.run(["gh","release","delete-asset",release["tag_name"],silent_asset,"--yes"],check=True)
-                    if meta.get("audio_variants")!=["music"]:
-                        meta["audio_variants"]=["music"]
+                    expected=["music","voice_and_music"] if meta.get("voice")=="kokoro" else ["music"]
+                    if meta.get("audio_variants")!=expected:
+                        meta["audio_variants"]=expected
                         with tempfile.TemporaryDirectory() as td:
                             corrected=Path(td)/(prefix+"-metadata.json")
                             corrected.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
