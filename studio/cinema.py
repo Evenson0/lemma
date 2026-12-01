@@ -26,7 +26,7 @@ class Cinema(Scene):
     def begin_beat(self,b,i,tag):
         self.total=round(b["seconds"]*config.frame_rate);self.used=0
         self.frames=self.total
-        self.brand=Text("L E M M A  /  "+tag,font="CMU Sans Serif",font_size=31 if self.vertical else 21,color=MINT)
+        self.brand=Text("LEMMA",font="CMU Sans Serif",font_size=26 if self.vertical else 20,color=MUTED).set_opacity(.82)
         title=b["heading"][self.lang]
         wrapped="\n".join(textwrap.wrap(title,width=21 if self.vertical else 52,break_long_words=False,break_on_hyphens=False))
         self.title=Text(wrapped,font=FONT,font_size=56 if self.vertical else 39,weight="NORMAL",line_spacing=.95,color=INK)
@@ -34,13 +34,13 @@ class Cinema(Scene):
             # Conservative social overlay margins; reserve space for app controls.
             x=-.035*self.fw
             self.fit(self.brand,self.fw*.76,self.fh*.032)
-            self.brand.move_to([x,.365*self.fh,0])
+            self.brand.move_to([-.44*self.fw+self.brand.width/2,.365*self.fh,0])
             self.fit(self.title,self.fw*.79,self.fh*.115)
             self.title.move_to([x,.275*self.fh,0])
             self.audit_rect("header",VGroup(self.brand,self.title),-.46*self.fw,.39*self.fw,.21*self.fh,.39*self.fh)
         else:
             self.fit(self.brand,self.fw*.84,self.fh*.045)
-            self.brand.move_to(UP*self.fh*.414)
+            self.brand.move_to([-.46*self.fw+self.brand.width/2,.414*self.fh,0])
             self.fit(self.title,self.fw*.85,self.fh*.105)
             self.title.move_to(UP*self.fh*.312)
             self.audit_rect("header",VGroup(self.brand,self.title),-.48*self.fw,.48*self.fw,.24*self.fh,.47*self.fh)

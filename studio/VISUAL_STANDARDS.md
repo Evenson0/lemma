@@ -16,3 +16,6 @@ All social exports default to 1080×1920 English video with no audio stream. `in
 
 ## All active films — visual proof standard
 All four catalogue episodes use CMU Serif and silent-by-default native portrait. The 1965 Putnam film uses a tournament matrix to double-count the same cells; the short includes the factorization and conserved totals. Monty Hall explicitly shows the host rules, three equiprobable prize locations, strategy tree and hundred-door analogy. Randomness uses one fixed-axis animated sequence of exact binomial histograms and a Chebyshev bound in the portrait proof. All animations original; references in episode manifests. Portrait captions are diagram labels and proof notation, not narration subtitles. Historical archived originals remain unchanged.
+
+## Public identity
+Only `LEMMA` appears as a small, discreet upper-left wordmark in all active films and cover art. Public episode headings and release titles use the actual mathematical title. Technical IDs and stable paths/tags remain unchanged.

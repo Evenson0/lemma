@@ -9,6 +9,6 @@
   "format": "horizontal",
   "quality": "final",
   "renderer": "manim",
-  "request_id": "fix-numeric-scene-ids-and-preflight",
+  "request_id": "minimal-lemma-wordmark-no-public-episode-numbers",
   "instagram": true
 }

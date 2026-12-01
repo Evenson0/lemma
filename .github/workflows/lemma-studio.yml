@@ -190,6 +190,7 @@ jobs:
             [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]]
             [[ "$LANG_CODE" =~ ^(fr|en)$ ]]
             [[ "$FORMAT" =~ ^(horizontal|vertical)$ ]]
+            TITLE=$(jq -er '.title.en' "$folder/metadata.json")
             tag="episode-$EPISODE"
             prefix="$EPISODE-$LANG_CODE-$FORMAT"
             test -s "$folder/$prefix.mp4"
@@ -197,7 +198,9 @@ jobs:
             cp "$folder/metadata.json" "$folder/$prefix-metadata.json"
             cp "$folder/MUSIC_CREDITS.md" "$folder/$prefix-credits.md"
             if ! gh release view "$tag" >/dev/null 2>&1; then
-              gh release create "$tag" --target "$GITHUB_SHA" --title "LEMMA / $EPISODE" --notes "Bilingual mathematical films. Source and credits are included in the repository or release assets." --latest=false
+              gh release create "$tag" --target "$GITHUB_SHA" --title "$TITLE" --notes "Bilingual mathematical films. Source and credits are included in the repository or release assets." --latest=false
+            else
+              gh release edit "$tag" --title "$TITLE"
             fi
             gh release upload "$tag" "$folder/$prefix.mp4" "$folder/$prefix-transcript.md" "$folder/$prefix-metadata.json" "$folder/$prefix-credits.md" --clobber
             if jq -e '.audio_variants | index("voice_and_music")' "$folder/metadata.json" >/dev/null; then
