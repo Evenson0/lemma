@@ -1,15 +1,17 @@
 # Pourquoi existe-t-il une infinité de nombres premiers ?
 
-Voici les entiers disposés en spirale. Les points dorés sont les nombres premiers, calculés exactement. Des diagonales apparaissent. Mais aucune image finie ne peut démontrer l'infini. Pour cela, il faut une idée.
+Les nombres premiers illuminent cette spirale d'entiers. On peut prolonger le dessin, mais aucun calcul fini ne prouvera que les premiers sont infinis. Il nous faut une idée qui fonctionne quelle que soit la liste.
 
-Supposons qu'il n'existe qu'un nombre fini de premiers. Appelons-les p un, p deux, jusqu'à p r. Nous allons construire un entier qui échappe à chacun de ces nombres.
+Euclide part d'une liste finie quelconque de nombres premiers. Il veut construire un premier absent de cette liste. Commençons avec deux, trois et cinq, pour voir le mécanisme.
 
-Deux fois trois fois cinq vaut trente. Trente cases se rangent en groupes de deux, de trois ou de cinq. Ajoutons une case dorée. Quel que soit le regroupement, il reste une case. Trente et un n'est divisible par aucun de ces trois premiers.
+Multiplions les trois nombres. Trente cases se regroupent parfaitement par deux, par trois ou par cinq. Les cases bleues restent les mêmes ; seul leur arrangement change. Maintenant ajoutons une unité dorée. Dans chaque regroupement, cette unité reste seule.
 
-Appelons M le produit de tous les premiers de la liste, et N ce produit augmenté de un. Chaque premier divise M. S'il divisait aussi N, il diviserait leur différence, un. Or aucun premier ne divise un. Voilà pourquoi cette construction fonctionne toujours.
+Regardons les multiples sur trois droites graduées. Trente est un point commun aux trois. Trente et un est juste après ce point, et n'appartient à aucune des trois suites de multiples. Il reste toujours un, et non zéro.
 
-Attention : le produit plus un n'est pas toujours premier. Avec les six premiers nombres premiers, on obtient trente mille trente et un. Ce nombre est composé : cinquante-neuf fois cinq cent neuf. Ces deux facteurs sont premiers et absents de la liste.
+Pour une liste quelconque, posons M égal au produit de tous les premiers donnés, et N égal à M plus un. Si un premier de la liste divisait aussi N, il diviserait la différence N moins M. Cette différence vaut un. C'est impossible. Aucun des premiers donnés ne divise N.
 
-Tout entier supérieur à un possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier. Prenons un tel diviseur de N. Il ne figure pas dans notre liste, puisque aucun premier de la liste ne divise N. Notre hypothèse était impossible.
+La construction ne garantit pas que N est premier. En multipliant les six premiers nombres premiers et en ajoutant un, on obtient trente mille trente et un. Ses facteurs premiers sont cinquante-neuf et cinq cent neuf, tous deux absents de la liste.
 
-Quelle que soit la longueur de la liste, cette construction force l'existence d'un premier absent de celle-ci. Une seule unité suffit à passer du fini à l'infini.
+Puisque N est supérieur à un, il possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier, car sinon un facteur propre serait un diviseur encore plus petit. Ce premier ne figure pas dans A. Nous pouvons donc agrandir la liste.
+
+On peut recommencer avec cette liste agrandie, aussi souvent qu'on le souhaite. Toute liste finie de premiers peut être prolongée. C'est cela, la preuve de l'infini. Une unité a suffi.

@@ -1,15 +1,17 @@
 # Why are there infinitely many primes?
 
-Here are the integers arranged in a spiral. Gold dots mark exactly the prime numbers. Diagonal patterns appear. But no finite picture can prove infinity. For that, we need an idea.
+Prime numbers illuminate this spiral of integers. We can extend the picture, but no finite computation proves that primes are infinite. We need an idea that works for any list.
 
-Suppose there are only finitely many primes. Call them p one, p two, all the way to p r. We will construct an integer that escapes every prime on the list.
+Euclid starts with any finite list of primes. He wants to construct a prime that is not on the list. Start with two, three and five to see how it works.
 
-Two times three times five equals thirty. Thirty tiles fit into groups of two, three or five. Add one gold tile. Every arrangement leaves one extra tile. Thirty-one is divisible by none of these three primes.
+Multiply the three numbers. Thirty tiles fit perfectly into groups of two, three or five. The blue tiles stay the same; only their arrangement changes. Now add one golden unit. In every arrangement, the extra unit remains.
 
-Let M be the product of every prime on the list, and N be M plus one. Every listed prime divides M. If one also divided N, it would divide their difference, one. But no prime divides one. This construction always works.
+Look at the multiples on three number lines. Thirty is common to all three. Thirty-one is just past that point and is on none of the three sequences of multiples. The remainder is always one, not zero.
 
-Beware: the product plus one is not always prime. With the first six primes we obtain thirty thousand thirty-one. This is composite: fifty-nine times five hundred nine. Both factors are prime and absent from the list.
+For any list, let M be the product of all the given primes, and N be M plus one. If a listed prime also divided N, it would divide the difference N minus M. That difference equals one. Impossible. No listed prime divides N.
 
-Every integer greater than one has a prime divisor: its smallest divisor greater than one must be prime. Take such a divisor of N. It cannot be on the list, because no listed prime divides N. Our assumption was impossible.
+The construction does not guarantee that N is prime. Multiply the first six primes and add one to obtain thirty thousand thirty-one. Its prime factors are fifty-nine and five hundred nine, both absent from the original list.
 
-However long the list, this construction forces a prime missing from it. One extra unit takes us from the finite to the infinite.
+Since N is greater than one, it has a prime divisor. Its smallest divisor greater than one must be prime, since otherwise a proper factor would be a smaller divisor. That prime is not in A. We can therefore extend our list.
+
+Repeat with the enlarged list as often as desired. Every finite list of primes can be extended. That is the proof of infinity. One extra unit was enough.

@@ -11,7 +11,79 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 170.433333,
+  "duration_seconds": 188.133333,
   "width": 1920,
-  "height": 1080
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Une \u00e9galit\u00e9 inattendue",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Six matchs, six fl\u00e8ches",
+      "start": 12.9
+    },
+    {
+      "id": "03",
+      "title": "Deux distributions diff\u00e9rentes",
+      "start": 24.6
+    },
+    {
+      "id": "04",
+      "title": "La surprise des carr\u00e9s",
+      "start": 37.333
+    },
+    {
+      "id": "05",
+      "title": "Une longueur constante",
+      "start": 49.767
+    },
+    {
+      "id": "06",
+      "title": "Voir la diff\u00e9rence des carr\u00e9s",
+      "start": 62.9
+    },
+    {
+      "id": "07",
+      "title": "Le facteur commun",
+      "start": 78.3
+    },
+    {
+      "id": "08",
+      "title": "Une conservation globale",
+      "start": 91.433
+    },
+    {
+      "id": "09",
+      "title": "Chaque match a deux lectures",
+      "start": 104.733
+    },
+    {
+      "id": "10",
+      "title": "Une autre preuve : les triples",
+      "start": 122.433
+    },
+    {
+      "id": "11",
+      "title": "Que compte un carr\u00e9 ?",
+      "start": 140.7
+    },
+    {
+      "id": "12",
+      "title": "Pourquoi seulement les carr\u00e9s ?",
+      "start": 158.9
+    },
+    {
+      "id": "13",
+      "title": "Deux id\u00e9es, une identit\u00e9",
+      "start": 171.8
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

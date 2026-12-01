@@ -11,7 +11,44 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 91.0,
+  "duration_seconds": 109.8,
   "width": 1920,
-  "height": 1080
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Three doors. One prize.",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Probability before the reveal",
+      "start": 15.533
+    },
+    {
+      "id": "03",
+      "title": "Three possible worlds",
+      "start": 30.433
+    },
+    {
+      "id": "04",
+      "title": "Two strategies, three outcomes",
+      "start": 48.433
+    },
+    {
+      "id": "05",
+      "title": "What about a hundred doors?",
+      "start": 67.233
+    },
+    {
+      "id": "06",
+      "title": "Switching is the better strategy",
+      "start": 88.267
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

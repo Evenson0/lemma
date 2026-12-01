@@ -4,16 +4,50 @@
   "voice": "none",
   "subtitles": false,
   "audio_variants": [
-    "music"
+    "silent"
   ],
-  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "music": null,
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 54.0,
+  "duration_seconds": 52.0,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
   "logical_frame_height": 14.222222222222221,
-  "layout_profile": "portrait-native"
+  "layout_profile": "portrait-native",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "One step, then another",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "A crowd of paths",
+      "start": 7.0
+    },
+    {
+      "id": "04",
+      "title": "The paradox of two scales",
+      "start": 14.0
+    },
+    {
+      "id": "05",
+      "title": "Why the average stabilizes",
+      "start": 24.0
+    },
+    {
+      "id": "07",
+      "title": "The birth of a bell",
+      "start": 34.0
+    },
+    {
+      "id": "09",
+      "title": "Order emerging from randomness",
+      "start": 45.0
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

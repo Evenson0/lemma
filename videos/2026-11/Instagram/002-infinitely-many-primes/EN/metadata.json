@@ -1,17 +1,16 @@
 {
   "episode": "002-infinitely-many-primes",
   "language": "en",
-  "voice": "kokoro",
+  "voice": "none",
   "subtitles": false,
   "audio_variants": [
-    "music",
-    "voice_and_music"
+    "silent"
   ],
-  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "music": null,
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 51.167,
+  "duration_seconds": 59.0,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
@@ -25,33 +24,40 @@
     },
     {
       "id": "02",
-      "title": "Imagine a complete list",
-      "start": 4.5
+      "title": "Give me any finite prime list",
+      "start": 5.0
     },
     {
       "id": "03",
-      "title": "The power of one",
-      "start": 9.0
+      "title": "The same thirty tiles",
+      "start": 10.0
     },
     {
       "id": "04",
-      "title": "The general construction",
-      "start": 17.9
+      "title": "One step past the multiples",
+      "start": 21.0
     },
     {
       "id": "05",
-      "title": "A composite with new primes",
-      "start": 27.233
+      "title": "The same idea for every list",
+      "start": 29.0
     },
     {
       "id": "06",
-      "title": "A new prime must exist",
-      "start": 35.433
+      "title": "Product plus one may be composite",
+      "start": 39.0
     },
     {
       "id": "07",
-      "title": "Every finite list is incomplete",
-      "start": 45.767
+      "title": "One more prime",
+      "start": 46.0
+    },
+    {
+      "id": "08",
+      "title": "No finite list is enough",
+      "start": 54.0
     }
-  ]
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

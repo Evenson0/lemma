@@ -11,7 +11,7 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 106.667,
+  "duration_seconds": 125.6,
   "width": 1920,
   "height": 1080,
   "logical_frame_width": 14.222222222222221,
@@ -25,33 +25,40 @@
     },
     {
       "id": "02",
-      "title": "Imagine a complete list",
-      "start": 15.033
+      "title": "Give me any finite prime list",
+      "start": 13.9
     },
     {
       "id": "03",
-      "title": "The power of one",
-      "start": 27.567
+      "title": "The same thirty tiles",
+      "start": 25.8
     },
     {
       "id": "04",
-      "title": "The general construction",
-      "start": 44.667
+      "title": "One step past the multiples",
+      "start": 44.0
     },
     {
       "id": "05",
-      "title": "A composite with new primes",
-      "start": 62.6
+      "title": "The same idea for every list",
+      "start": 59.8
     },
     {
       "id": "06",
-      "title": "A new prime must exist",
-      "start": 79.3
+      "title": "Product plus one may be composite",
+      "start": 78.367
     },
     {
       "id": "07",
-      "title": "Every finite list is incomplete",
-      "start": 96.667
+      "title": "One more prime",
+      "start": 95.6
+    },
+    {
+      "id": "08",
+      "title": "No finite list is enough",
+      "start": 112.633
     }
-  ]
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

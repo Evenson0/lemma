@@ -11,7 +11,7 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 96.933333,
+  "duration_seconds": 113.9,
   "width": 1920,
   "height": 1080,
   "logical_frame_width": 14.222222222222221,
@@ -20,38 +20,45 @@
   "chapters": [
     {
       "id": "01",
-      "title": "Les premiers ne s'arr\u00eatent-ils jamais ?",
+      "title": "Les nombres premiers ont-ils une fin ?",
       "start": 0.0
     },
     {
       "id": "02",
-      "title": "Imagine une liste compl\u00e8te",
-      "start": 13.833
+      "title": "Donne-moi une liste de premiers",
+      "start": 12.7
     },
     {
       "id": "03",
-      "title": "Le pouvoir d'une unit\u00e9",
-      "start": 24.433
+      "title": "Les m\u00eames trente cases",
+      "start": 24.2
     },
     {
       "id": "04",
-      "title": "La construction g\u00e9n\u00e9rale",
-      "start": 38.833
+      "title": "Un pas hors des multiples",
+      "start": 39.5
     },
     {
       "id": "05",
-      "title": "Un nombre compos\u00e9, de nouveaux premiers",
-      "start": 54.733
+      "title": "La m\u00eame id\u00e9e pour toute liste",
+      "start": 53.0
     },
     {
       "id": "06",
-      "title": "Un nouveau premier doit exister",
-      "start": 69.5
+      "title": "Le produit plus un peut \u00eatre compos\u00e9",
+      "start": 70.233
     },
     {
       "id": "07",
-      "title": "Toute liste finie est incompl\u00e8te",
-      "start": 86.333
+      "title": "Un premier de plus",
+      "start": 85.133
+    },
+    {
+      "id": "08",
+      "title": "Aucune liste finie ne suffit",
+      "start": 101.833
     }
-  ]
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

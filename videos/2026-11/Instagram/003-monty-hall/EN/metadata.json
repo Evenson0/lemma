@@ -4,16 +4,50 @@
   "voice": "none",
   "subtitles": false,
   "audio_variants": [
-    "music"
+    "silent"
   ],
-  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "music": null,
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 36.0,
+  "duration_seconds": 50.0,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
   "logical_frame_height": 14.222222222222221,
-  "layout_profile": "portrait-native"
+  "layout_profile": "portrait-native",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Three doors. One prize.",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Probability before the reveal",
+      "start": 8.0
+    },
+    {
+      "id": "03",
+      "title": "Three possible worlds",
+      "start": 15.0
+    },
+    {
+      "id": "04",
+      "title": "Two strategies, three outcomes",
+      "start": 25.0
+    },
+    {
+      "id": "05",
+      "title": "What about a hundred doors?",
+      "start": 35.0
+    },
+    {
+      "id": "06",
+      "title": "Switching is the better strategy",
+      "start": 43.0
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

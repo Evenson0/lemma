@@ -11,7 +11,79 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 193.2,
+  "duration_seconds": 212.233333,
   "width": 1920,
-  "height": 1080
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "An unexpected equality",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Six games, six arrows",
+      "start": 13.333
+    },
+    {
+      "id": "03",
+      "title": "Two different distributions",
+      "start": 27.467
+    },
+    {
+      "id": "04",
+      "title": "The surprise of squares",
+      "start": 41.6
+    },
+    {
+      "id": "05",
+      "title": "A constant length",
+      "start": 56.033
+    },
+    {
+      "id": "06",
+      "title": "See the difference of squares",
+      "start": 71.333
+    },
+    {
+      "id": "07",
+      "title": "The common factor",
+      "start": 90.633
+    },
+    {
+      "id": "08",
+      "title": "A global conservation law",
+      "start": 105.267
+    },
+    {
+      "id": "09",
+      "title": "Each game counts twice",
+      "start": 119.733
+    },
+    {
+      "id": "10",
+      "title": "Another proof: triples",
+      "start": 138.767
+    },
+    {
+      "id": "11",
+      "title": "What does a square count?",
+      "start": 159.733
+    },
+    {
+      "id": "12",
+      "title": "Why specifically squares?",
+      "start": 181.0
+    },
+    {
+      "id": "13",
+      "title": "Two ideas, one identity",
+      "start": 193.733
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

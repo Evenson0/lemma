@@ -16,6 +16,8 @@ Cette somme des longueurs est toujours n moins un. Additionnons les différences
 
 Chaque flèche crée exactement une victoire à son origine et une défaite à son extrémité. Les totaux sont donc égaux. Leur différence vaut zéro. C'est déjà une preuve complète, même s'il n'y a qu'un joueur.
 
+Une matrice de tournoi permet de voir les victoires et les défaites simultanément. Une case bleue à la ligne du gagnant et à la colonne du perdant représente un seul match. Les lignes comptent les victoires et les colonnes les défaites. On compte exactement les mêmes cases deux fois, donc les totaux sont égaux.
+
 Choisissons trois joueurs. Il n'existe que deux configurations, à permutation près. Un cycle, où chacun gagne une fois. Ou une hiérarchie, où un joueur bat les deux autres et un autre perd contre les deux autres. Le cycle contribue zéro aux deux comptages de paires. La hiérarchie contribue une fois à chacun.
 
 Un carré compte les paires ordonnées de matchs. Sur la diagonale, on choisit deux fois le même match. Hors diagonale, chaque paire de matchs distincts apparaît deux fois. Les paires distinctes correspondent aux triples précédents. Comme les totaux simples et les totaux de paires sont égaux, les sommes de carrés le sont aussi.

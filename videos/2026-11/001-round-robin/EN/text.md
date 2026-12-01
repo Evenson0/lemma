@@ -16,6 +16,8 @@ The sum of the lengths is always n minus one. Add the signed area differences fo
 
 Every arrow creates exactly one win at its tail and one loss at its head. The totals are equal. Their difference is zero. That already proves the identity, even for a single player.
 
+A tournament matrix lets us see wins and losses at once. Each blue cell in the winner's row and the loser's column represents one game. Rows count wins and columns count losses. We count exactly the same cells in two ways, so the totals agree.
+
 Choose three players. Up to relabeling, there are only two configurations. A cycle, where everyone wins once. Or a hierarchy, where one player beats both others and another loses to both. The cycle contributes zero to both pair counts. The hierarchy contributes once to each.
 
 A square counts ordered pairs of games. On the diagonal, we choose the same game twice. Off the diagonal, each pair of distinct games appears twice. Distinct pairs correspond to the triples we just saw. Since both single counts and pair counts agree, the sums of squares agree too.

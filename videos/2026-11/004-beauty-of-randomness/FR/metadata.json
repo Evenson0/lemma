@@ -13,5 +13,57 @@
   "quality": "final",
   "duration_seconds": 181.167,
   "width": 1920,
-  "height": 1080
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Un pas, puis un autre",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Une foule de trajectoires",
+      "start": 15.0
+    },
+    {
+      "id": "03",
+      "title": "La distance typique grandit",
+      "start": 32.467
+    },
+    {
+      "id": "04",
+      "title": "Le paradoxe des deux \u00e9chelles",
+      "start": 49.867
+    },
+    {
+      "id": "05",
+      "title": "Pourquoi la moyenne se stabilise",
+      "start": 68.867
+    },
+    {
+      "id": "06",
+      "title": "Compter les chemins",
+      "start": 90.533
+    },
+    {
+      "id": "07",
+      "title": "La naissance d'une cloche",
+      "start": 110.833
+    },
+    {
+      "id": "08",
+      "title": "Et si l'espace changeait ?",
+      "start": 137.0
+    },
+    {
+      "id": "09",
+      "title": "L'ordre qui \u00e9merge du hasard",
+      "start": 162.367
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }

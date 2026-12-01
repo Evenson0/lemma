@@ -4,16 +4,55 @@
   "voice": "none",
   "subtitles": false,
   "audio_variants": [
-    "music"
+    "silent"
   ],
-  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "music": null,
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 34.833333,
+  "duration_seconds": 54.0,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
   "logical_frame_height": 14.222222222222221,
-  "layout_profile": "portrait-native"
+  "layout_profile": "portrait-native",
+  "chapters": [
+    {
+      "id": "02",
+      "title": "Six games, six arrows",
+      "start": 0.0
+    },
+    {
+      "id": "04",
+      "title": "The surprise of squares",
+      "start": 7.0
+    },
+    {
+      "id": "05",
+      "title": "A constant length",
+      "start": 15.0
+    },
+    {
+      "id": "06",
+      "title": "See the difference of squares",
+      "start": 21.0
+    },
+    {
+      "id": "07",
+      "title": "The common factor",
+      "start": 29.0
+    },
+    {
+      "id": "09",
+      "title": "Each game counts twice",
+      "start": 39.0
+    },
+    {
+      "id": "13",
+      "title": "Two ideas, one identity",
+      "start": 48.0
+    }
+  ],
+  "typography": "CMU Serif",
+  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
 }
