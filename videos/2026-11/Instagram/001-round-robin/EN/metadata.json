@@ -4,10 +4,9 @@
   "voice": "none",
   "subtitles": false,
   "audio_variants": [
-    "music",
-    "silent"
+    "music"
   ],
-  "music": "J. S. Bach \u2014 Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
