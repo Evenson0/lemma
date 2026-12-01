@@ -1,13 +1,15 @@
 # Why are there infinitely many primes?
 
-Look at the integers from one to thirty. Cross out one, then multiples of two, three and five, leaving the primes. We know how to find them. But how can we know there will always be another?
+Here are the integers arranged in a spiral. Gold dots mark exactly the prime numbers. Diagonal patterns appear. But no finite picture can prove infinity. For that, we need an idea.
 
-Take any finite nonempty list of primes, not necessarily the first ones in order. We will construct an integer that every prime on this list fails to divide.
+Suppose there are only finitely many primes. Call them p one, p two, all the way to p r. We will construct an integer that escapes every prime on the list.
 
-Here is an example. Thirty tiles can be packed into rows of two, three, or five. Add one tile. In every arrangement exactly one is left over. Thirty-one is divisible by none of the three primes on our list.
+Two times three times five equals thirty. Thirty tiles fit into groups of two, three or five. Add one gold tile. Every arrangement leaves one extra tile. Thirty-one is divisible by none of these three primes.
 
-In general, call the product of all listed primes M. Every listed prime divides M. None can divide M plus one, because then it would divide their difference, one. This is why the construction works for a list of any length.
+Let M be the product of every prime on the list, and N be M plus one. Every listed prime divides M. If one also divided N, it would divide their difference, one. But no prime divides one. This construction always works.
 
-The constructed number need not be prime. For example, the product of the first six primes plus one equals thirty thousand thirty-one. It factors into fifty-nine times five hundred nine. What matters is that a prime divisor must be new.
+Beware: the product plus one is not always prime. With the first six primes we obtain thirty thousand thirty-one. This is composite: fifty-nine times five hundred nine. Both factors are prime and absent from the list.
 
-Every integer greater than one has a prime divisor. Take such a divisor of our constructed integer. It cannot be in the original list. Every finite list of primes is therefore incomplete. That is why there are infinitely many primes.
+Every integer greater than one has a prime divisor: its smallest divisor greater than one must be prime. Take such a divisor of N. It cannot be on the list, because no listed prime divides N. Our assumption was impossible.
+
+However long the list, this construction forces a prime missing from it. One extra unit takes us from the finite to the infinite.

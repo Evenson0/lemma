@@ -11,7 +11,47 @@
   "renderer": "manim",
   "format": "horizontal",
   "quality": "final",
-  "duration_seconds": 87.3,
+  "duration_seconds": 96.933333,
   "width": 1920,
-  "height": 1080
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Les premiers ne s'arr\u00eatent-ils jamais ?",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Imagine une liste compl\u00e8te",
+      "start": 13.833
+    },
+    {
+      "id": "03",
+      "title": "Le pouvoir d'une unit\u00e9",
+      "start": 24.433
+    },
+    {
+      "id": "04",
+      "title": "La construction g\u00e9n\u00e9rale",
+      "start": 38.833
+    },
+    {
+      "id": "05",
+      "title": "Un nombre compos\u00e9, de nouveaux premiers",
+      "start": 54.733
+    },
+    {
+      "id": "06",
+      "title": "Un nouveau premier doit exister",
+      "start": 69.5
+    },
+    {
+      "id": "07",
+      "title": "Toute liste finie est incompl\u00e8te",
+      "start": 86.333
+    }
+  ]
 }

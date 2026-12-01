@@ -1,19 +1,57 @@
 {
   "episode": "002-infinitely-many-primes",
   "language": "en",
-  "voice": "none",
+  "voice": "kokoro",
   "subtitles": false,
   "audio_variants": [
-    "music"
+    "music",
+    "voice_and_music"
   ],
   "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 45.0,
+  "duration_seconds": 51.167,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
   "logical_frame_height": 14.222222222222221,
-  "layout_profile": "portrait-native"
+  "layout_profile": "portrait-native",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Do primes ever end?",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Imagine a complete list",
+      "start": 4.5
+    },
+    {
+      "id": "03",
+      "title": "The power of one",
+      "start": 9.0
+    },
+    {
+      "id": "04",
+      "title": "The general construction",
+      "start": 17.9
+    },
+    {
+      "id": "05",
+      "title": "A composite with new primes",
+      "start": 27.233
+    },
+    {
+      "id": "06",
+      "title": "A new prime must exist",
+      "start": 35.433
+    },
+    {
+      "id": "07",
+      "title": "Every finite list is incomplete",
+      "start": 45.767
+    }
+  ]
 }

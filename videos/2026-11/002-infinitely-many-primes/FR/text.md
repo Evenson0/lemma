@@ -1,13 +1,15 @@
 # Pourquoi existe-t-il une infinité de nombres premiers ?
 
-Regarde les entiers de un à trente. En éliminant un, puis les multiples de deux, de trois et de cinq, il reste les nombres premiers. Nous savons en trouver. Mais comment savoir qu'il en existera toujours un autre ?
+Voici les entiers disposés en spirale. Les points dorés sont les nombres premiers, calculés exactement. Des diagonales apparaissent. Mais aucune image finie ne peut démontrer l'infini. Pour cela, il faut une idée.
 
-Prenons n'importe quelle liste finie de nombres premiers. Pas nécessairement les premiers dans l'ordre. Nous allons fabriquer un entier que chacun de ces nombres échoue à diviser.
+Supposons qu'il n'existe qu'un nombre fini de premiers. Appelons-les p un, p deux, jusqu'à p r. Nous allons construire un entier qui échappe à chacun de ces nombres.
 
-Voici un exemple. Trente cases peuvent être rangées en rangées de deux, de trois ou de cinq. Ajoutons une seule case. Quel que soit le rangement, il reste exactement une case. Trente et un n'est divisible par aucun des trois nombres de notre liste.
+Deux fois trois fois cinq vaut trente. Trente cases se rangent en groupes de deux, de trois ou de cinq. Ajoutons une case dorée. Quel que soit le regroupement, il reste une case. Trente et un n'est divisible par aucun de ces trois premiers.
 
-En général, appelons M le produit des nombres premiers de la liste. Chaque premier divise M. Il ne peut donc diviser M plus un, sinon il diviserait leur différence, un. C'est la raison pour laquelle cette construction fonctionne quelle que soit la longueur de la liste.
+Appelons M le produit de tous les premiers de la liste, et N ce produit augmenté de un. Chaque premier divise M. S'il divisait aussi N, il diviserait leur différence, un. Or aucun premier ne divise un. Voilà pourquoi cette construction fonctionne toujours.
 
-Le nombre construit n'a pas besoin d'être premier. Par exemple le produit des six premiers nombres premiers, plus un, vaut trente mille trente et un. Il se factorise en cinquante-neuf fois cinq cent neuf. Ce qui compte, c'est qu'au moins un de ses diviseurs premiers est nouveau.
+Attention : le produit plus un n'est pas toujours premier. Avec les six premiers nombres premiers, on obtient trente mille trente et un. Ce nombre est composé : cinquante-neuf fois cinq cent neuf. Ces deux facteurs sont premiers et absents de la liste.
 
-Tout entier supérieur à un admet un diviseur premier. Prenons un tel diviseur de notre entier construit. Il ne peut pas être dans la liste initiale. Toute liste finie de premiers est donc incomplète. Voilà pourquoi il existe une infinité de nombres premiers.
+Tout entier supérieur à un possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier. Prenons un tel diviseur de N. Il ne figure pas dans notre liste, puisque aucun premier de la liste ne divise N. Notre hypothèse était impossible.
+
+Quelle que soit la longueur de la liste, cette construction force l'existence d'un premier absent de celle-ci. Une seule unité suffit à passer du fini à l'infini.
