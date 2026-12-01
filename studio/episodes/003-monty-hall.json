@@ -97,7 +97,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "tree",
+      "id": "04",
       "design": "tree",
       "heading": {
         "fr": "Deux stratégies, trois situations",
@@ -116,7 +116,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "04",
+      "id": "05",
       "design": "hundred",
       "heading": {
         "fr": "Et avec cent portes ?",
@@ -135,7 +135,7 @@
       "silent_seconds": 8
     },
     {
-      "id": "05",
+      "id": "06",
       "design": "result",
       "heading": {
         "fr": "Changer est la meilleure stratégie",
@@ -214,7 +214,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "tree",
+      "id": "04",
       "design": "tree",
       "heading": {
         "fr": "Deux stratégies, trois situations",
@@ -233,7 +233,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "04",
+      "id": "05",
       "design": "hundred",
       "heading": {
         "fr": "Et avec cent portes ?",
@@ -252,7 +252,7 @@
       "silent_seconds": 8
     },
     {
-      "id": "05",
+      "id": "06",
       "design": "result",
       "heading": {
         "fr": "Changer est la meilleure stratégie",

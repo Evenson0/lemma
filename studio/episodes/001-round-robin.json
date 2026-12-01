@@ -160,7 +160,7 @@
       "silent_seconds": 6
     },
     {
-      "id": "matrix",
+      "id": "09",
       "design": "matrix",
       "heading": {
         "fr": "Chaque match a deux lectures",
@@ -179,7 +179,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "09",
+      "id": "10",
       "visual": "equation",
       "design": "triples",
       "heading": {
@@ -198,7 +198,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "10",
+      "id": "11",
       "visual": "equation",
       "design": "pairs",
       "heading": {
@@ -217,7 +217,7 @@
       "silent_seconds": 8
     },
     {
-      "id": "11",
+      "id": "12",
       "visual": "equation",
       "design": "limit",
       "heading": {
@@ -236,7 +236,7 @@
       "silent_seconds": 6
     },
     {
-      "id": "12",
+      "id": "13",
       "visual": "equation",
       "design": "end",
       "heading": {
@@ -420,7 +420,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "matrix",
+      "id": "09",
       "design": "matrix",
       "heading": {
         "fr": "Chaque match a deux lectures",
@@ -439,7 +439,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "12",
+      "id": "13",
       "visual": "equation",
       "design": "end",
       "heading": {

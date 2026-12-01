@@ -13,6 +13,14 @@ class StudioTests(unittest.TestCase):
             for beat in episode["beats"]:
                 if beat["visual"]!="tournament":
                     self.assertTrue(beat["latex"])
+    def test_numeric_unique_scene_ids(self):
+        from pipeline import EPISODES
+        for path in EPISODES.glob("*.json"):
+            episode=load_episode(path.stem)
+            for sequence in ("beats","instagram_beats"):
+                ids=[b["id"] for b in episode.get(sequence,episode["beats"])]
+                self.assertTrue(all(i.isdigit() for i in ids), (path.stem,sequence,ids))
+                self.assertEqual(len(ids),len(set(ids)), (path.stem,sequence,ids))
     def test_timestamps(self):
         self.assertEqual(stamp(0),"00:00:00,000")
         self.assertEqual(stamp(61.123),"00:01:01,123")

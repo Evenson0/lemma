@@ -21,15 +21,20 @@ def load_episode(slug):
     ep = json.loads((EPISODES / f"{slug}.json").read_text(encoding="utf-8"))
     if ep["id"] != slug or not ep["beats"]:
         raise ValueError("Invalid episode")
-    seen = set()
-    for b in ep["beats"]:
-        if not b["id"].isdigit() or b["id"] in seen:
-            raise ValueError("Duplicate or invalid beat ID")
-        seen.add(b["id"])
-        for k in ("heading", "formula", "narration"):
-            for lang in ("fr", "en"):
-                if not isinstance(b[k][lang], str) or not b[k][lang].strip():
-                    raise ValueError(f"Missing {k} ({lang})")
+    for sequence in ("beats", "instagram_beats"):
+        beats = ep.get(sequence, ep["beats"])
+        if not isinstance(beats, list) or not beats:
+            raise ValueError(f"{slug}/{sequence}: expected a nonempty scene list")
+        seen = set()
+        for b in beats:
+            ident = b.get("id")
+            if not isinstance(ident, str) or not ident.isdigit() or ident in seen:
+                raise ValueError(f"{slug}/{sequence}: duplicate or invalid beat ID {ident!r}")
+            seen.add(ident)
+            for k in ("heading", "formula", "narration"):
+                for lang in ("fr", "en"):
+                    if not isinstance(b[k][lang], str) or not b[k][lang].strip():
+                        raise ValueError(f"{slug}/{sequence}/{ident}: missing {k} ({lang})")
     return ep
 
 def duration(path):

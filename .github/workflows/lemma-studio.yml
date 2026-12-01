@@ -49,6 +49,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate scene manifests before launching renders
+        run: |
+          python3 -m compileall -q studio
+          python3 studio/pipeline.py check
+          python3 -m unittest discover -s studio/tests -v
       - id: request
         env:
           EVENT: ${{ github.event_name }}
