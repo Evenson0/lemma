@@ -1,0 +1,74 @@
+{
+  "episode": "005-polynomial-positivity",
+  "language": "en",
+  "voice": "kokoro",
+  "subtitles": false,
+  "audio_variants": [
+    "music",
+    "voice_and_music"
+  ],
+  "music": "J. S. Bach \u2014 Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "renderer": "manim",
+  "format": "horizontal",
+  "quality": "final",
+  "duration_seconds": 171.1,
+  "width": 1920,
+  "height": 1080,
+  "logical_frame_width": 14.222222222222221,
+  "logical_frame_height": 8.0,
+  "layout_profile": "landscape",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "A mysterious constraint",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "Both ends rise",
+      "start": 17.1
+    },
+    {
+      "id": "03",
+      "title": "A multiple root is impossible",
+      "start": 41.267
+    },
+    {
+      "id": "04",
+      "title": "A valley below zero",
+      "start": 57.1
+    },
+    {
+      "id": "05",
+      "title": "The tangent that reveals everything",
+      "start": 74.6
+    },
+    {
+      "id": "06",
+      "title": "The contradiction",
+      "start": 90.067
+    },
+    {
+      "id": "07",
+      "title": "A shortcut: the global minimum",
+      "start": 109.333
+    },
+    {
+      "id": "08",
+      "title": "Test it on a parabola",
+      "start": 131.467
+    },
+    {
+      "id": "09",
+      "title": "The curve cannot dip below zero",
+      "start": 155.7
+    }
+  ],
+  "typography": "CMU Serif",
+  "wordmark": "LEMMA",
+  "title": {
+    "fr": "Pourquoi ce polyn\u00f4me ne peut pas \u00eatre n\u00e9gatif",
+    "en": "Why this polynomial can never be negative"
+  },
+  "source_commit": "686d0bde4b303da33db606bd505f3d60fd0bc6c0"
+}
