@@ -123,9 +123,6 @@ def build(args):
         # A quiet classical bed under levelled speech; reuse the clean visuals.
         mix="[1:a]highpass=f=75,acompressor=threshold=0.125:ratio=2:attack=15:release=120,loudnorm=I=-16:TP=-2:LRA=7[voice];[0:a]volume=0.20[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]"
         run(ff,"-y","-v","error","-i",final,"-i",narration,"-filter_complex",mix,"-map","0:v:0","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{offset:.6f}",mixed)
-    else:
-        silent=out/"silent.mp4"
-        run(ff,"-y","-v","error","-i",final,"-map","0:v:0","-c:v","copy","-an","-movflags","+faststart",silent)
     def check(path, audio):
         probe=json.loads(subprocess.check_output([require("ffprobe"),"-v","error","-show_streams","-show_format","-of","json",str(path)],text=True))
         kinds={s["codec_type"] for s in probe["streams"]}
@@ -134,13 +131,13 @@ def build(args):
             raise RuntimeError(f"Unexpected streams or duration: {path} {kinds}")
         return probe
     check(final,True)
-    check(mixed if horizontal else silent,horizontal)
+    if horizontal:check(mixed,True)
     (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
     probe = json.loads(subprocess.check_output([require("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)], text=True))
     kinds = {s["codec_type"] for s in probe["streams"]}
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if horizontal else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if horizontal else ["music","silent"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if horizontal else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if horizontal else ["music"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
     print(final)
 
 def main():

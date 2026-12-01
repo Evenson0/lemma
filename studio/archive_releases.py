@@ -27,11 +27,26 @@ def main():
                 if fmt=="vertical":dest=dest/"Instagram"
                 dest=dest/slug/lang.upper()
                 dest.mkdir(parents=True,exist_ok=True)
-                pairs=[(".mp4","with_music.mp4"),("-voice.mp4","voice_and_music.mp4"),("-silent.mp4","without_music.mp4"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                if fmt=="vertical":
+                    silent_asset=prefix+"-silent.mp4"
+                    if silent_asset in assets:
+                        subprocess.run(["gh","release","delete-asset",release["tag_name"],silent_asset,"--yes"],check=True)
+                    if meta.get("audio_variants")!=["music"]:
+                        meta["audio_variants"]=["music"]
+                        with tempfile.TemporaryDirectory() as td:
+                            corrected=Path(td)/(prefix+"-metadata.json")
+                            corrected.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+                            subprocess.run(["gh","release","upload",release["tag_name"],str(corrected),"--clobber"],check=True)
+                    for stale in ("without_music.mp4","without_music.mp4.link.md"):
+                        (dest/stale).unlink(missing_ok=True)
+                pairs=[(".mp4","with_music.mp4"),("-voice.mp4","voice_and_music.mp4"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
                 for suffix,local in pairs:
                     item=assets.get(prefix+suffix)
                     if not item:continue
                     path=dest/local
+                    if fmt=="vertical" and local=="metadata.json":
+                        path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+                        continue
                     if item["size"]>=95_000_000:
                         path.unlink(missing_ok=True)
                         (dest/(local+".link.md")).write_text(f"[Download]({item['browser_download_url']})\n")

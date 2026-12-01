@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'studio/**'
-      - '.github/workflows/lemma-studio.yml'
+      - 'studio/request.json'
   workflow_dispatch:
     inputs:
       episode:
@@ -135,12 +134,12 @@ jobs:
           mkdir -p delivery
           DIR="build/studio/$EPISODE/$LANG_CODE/$FORMAT/$QUALITY"
           cp "$DIR/episode.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
-          if [ "$FORMAT" = vertical ]; then cp "$DIR/silent.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-silent.mp4"; else cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
+          if [ "$FORMAT" = horizontal ]; then cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
           cp "$DIR/transcript.md" "$DIR/metadata.json" delivery/
           cp studio/MUSIC_CREDITS.md delivery/
           ffprobe -v error -show_entries stream=codec_type,width,height -of json "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
           echo "### ▶ $EPISODE / $LANG_CODE / $FORMAT" >> "$GITHUB_STEP_SUMMARY"
-          echo "Download the ZIP from **Artifacts** below. Includes two clean MP4s, film text and audio credits." >> "$GITHUB_STEP_SUMMARY"
+          echo "Download the ZIP from **Artifacts** below. Includes clean MP4 exports, film text and audio credits." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: lemma-${{ matrix.episode }}-${{ matrix.lang }}-${{ matrix.format }}-${{ needs.plan.outputs.quality }}
@@ -187,7 +186,7 @@ jobs:
               gh release create "$tag" --target "$GITHUB_SHA" --title "LEMMA / $EPISODE" --notes "Bilingual mathematical films. Source and credits are included in the repository or release assets." --latest=false
             fi
             gh release upload "$tag" "$folder/$prefix.mp4" "$folder/$prefix-transcript.md" "$folder/$prefix-metadata.json" "$folder/$prefix-credits.md" --clobber
-            if [ "$FORMAT" = vertical ]; then gh release upload "$tag" "$folder/$prefix-silent.mp4" --clobber; else gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber; fi
+            if [ "$FORMAT" = horizontal ]; then gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber; fi
             if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix.srt"; then gh release delete-asset "$tag" "$prefix.srt" --yes; fi
             echo "- [$prefix](https://github.com/$GH_REPO/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
           done

@@ -1,1 +1,1 @@
-Portrait EN films, with music or silent. No captions or narration.
+Portrait EN films, music only. No captions or narration.
