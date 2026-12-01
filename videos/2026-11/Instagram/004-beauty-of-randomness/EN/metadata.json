@@ -1,0 +1,16 @@
+{
+  "episode": "004-beauty-of-randomness",
+  "language": "en",
+  "voice": "none",
+  "subtitles": false,
+  "audio_variants": [
+    "music"
+  ],
+  "music": "J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)",
+  "renderer": "manim",
+  "format": "vertical",
+  "quality": "final",
+  "duration_seconds": 54.0,
+  "width": 1080,
+  "height": 1920
+}
