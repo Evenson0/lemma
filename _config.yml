@@ -22,3 +22,7 @@ exclude:
   - studio/archive_releases.py
 
   - studio/randomness.py
+
+  - studio/cinema.py
+  - studio/visual_proofs.py
+  - studio/VISUAL_STANDARDS.md

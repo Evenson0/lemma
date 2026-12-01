@@ -1,0 +1,7 @@
+# Lemma — visual production standards
+
+Original scenes built with Manim Community 0.19, not copied from the 3Blue1Brown video repository. The 3b1b/videos source is CC BY-NC-SA 4.0; the Manim engine itself is separately licensed. References: https://github.com/3b1b/videos ; https://github.com/3b1b/manim ; https://docs.manim.community/en/stable/guides/using_text.html ; https://docs.manim.community/en/stable/reference/manim.animation.transform_matching_parts.TransformMatchingTex.html .
+
+Design: DejaVu Sans installed on the runner, LaTeX math, restrained palette, no progress bar or subtitles, explicit separate title/content rectangles, portrait-aware layouts, beat-aligned fade transitions. Layout bounds checked at render time; contact frames per beat included in temporary Actions artifacts for review. Bounds checks do not guarantee absence of all internal overlaps or quality of speech; review actual video before public posting.
+
+Math: Euclid uses a new prime divisor, not necessarily a prime product plus one (Southampton number theory notes). Monty Hall enumerates equiprobable car placements, distinguishes unconditional strategy from conditioning on a specific revealed door (UC Berkeley). Round-robin shows equal total wins and losses and the difference of squares, and counts transitive triples. Randomness uses reproducible fair walks, exact binomial probabilities, Chebyshev, and Pólya theorem with finite paths explicitly identified as illustrations. No source video clips or channel branding reused.

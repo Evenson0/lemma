@@ -72,7 +72,7 @@ def build(args):
     if args.format == "vertical":
         width, height = height, width
     fps=30
-    scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
+    scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm"),"primes":("visual_proofs.py","PrimeFilm"),"monty":("visual_proofs.py","MontyFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
     plan=[]; offset=0.0
     horizontal=args.format=="horizontal"
     if horizontal:
@@ -94,7 +94,7 @@ def build(args):
         offset+=seconds
     planpath=out/"render-plan.json"
     planpath.write_text(json.dumps({"beats":plan,"lang":args.lang,"title":ep["title"][args.lang],"format":args.format},ensure_ascii=False),encoding="utf-8")
-    env=dict(os.environ,LEMMA_PLAN=str(planpath.resolve()))
+    env=dict(os.environ,LEMMA_PLAN=str(planpath.resolve()),LEMMA_LAYOUT=str((out/"layout.json").resolve()),PYTHONPATH=str(ROOT/"studio")+os.pathsep+os.environ.get("PYTHONPATH",""))
     if args.renderer=="manim":
         run(sys.executable,"-m","manim","--renderer","cairo","--format","mp4",
             "-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
@@ -103,6 +103,7 @@ def build(args):
         if len(matches)!=1:
             raise SystemExit("Expected exactly one Manim video")
         visuals=matches[0]
+        if ep.get("renderer") in {"round_robin","randomness","primes","monty"} and not (out/"layout.json").is_file():raise RuntimeError("Layout checks did not complete")
     else:
         from preview import render
         visuals=render(plan,args.lang,out,width,height,fps)
@@ -138,6 +139,12 @@ def build(args):
     if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
     (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if horizontal else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if horizontal else ["music"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height},indent=2),encoding="utf-8")
+    # Export one keyframe per beat for human review; not part of the public MP4 collection.
+    review=out/"review";review.mkdir(exist_ok=True)
+    pos=0.0
+    for index,b in enumerate(plan,1):
+        run(ff,"-y","-v","error","-ss",f'{pos+b["seconds"]*.82:.3f}',"-i",final,"-frames:v","1","-vf","scale=480:-2",review/f"{index:02}.jpg")
+        pos+=b["seconds"]
     print(final)
 
 def main():

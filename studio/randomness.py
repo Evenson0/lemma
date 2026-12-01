@@ -3,53 +3,28 @@ import json, os, math
 from pathlib import Path
 import numpy as np
 from manim import *
+from cinema import Cinema, FONT
 
 BG="#0B1020"; MINT="#70DFC1"; BLUE="#4CC9F0"; GOLD="#F9C74F"; PINK="#FF8291"; MUTED="#A8B8CC"; GRID="#25374A"
-class RandomnessFilm(Scene):
+class RandomnessFilm(Cinema):
     def construct(self):
         data=json.loads(Path(os.environ["LEMMA_PLAN"]).read_text(encoding="utf-8"))
-        self.lang=data["lang"];self.vertical=data["format"]=="vertical"
-        self.camera.background_color=BG
-        self.fw=config.frame_width;self.fh=config.frame_height
         rng=np.random.default_rng(20261130)
         self.walks=np.column_stack([np.zeros(40,dtype=int),np.cumsum(rng.choice([-1,1],size=(40,400)),axis=1)])
-        for i,b in enumerate(data["beats"]):
-            self.clear();self.total=round(b["seconds"]*config.frame_rate);self.used=0
-            brand=self.fit(Text("L E M M A   /   0 0 4",font_size=25,color=MINT),self.fw*.87).to_edge(UP,buff=.36)
-            title=self.fit(Text(b["heading"][self.lang],font_size=42,color=WHITE),self.fw*.89).next_to(brand,DOWN,buff=.3)
-            rail=Line(LEFT*self.fw*.42,RIGHT*self.fw*.42,stroke_width=3,color=GRID).to_edge(DOWN,buff=.4)
-            progress=Line(rail.get_start(),rail.get_start()+(rail.get_end()-rail.get_start())*(i+1)/len(data["beats"]),stroke_width=3,color=MINT)
-            self.add(brand,title,rail,progress)
-            group,events=self.board(b["design"])
-            self.fit(group,self.fw*.90,self.fh*(.66 if not self.vertical else .69)).move_to(DOWN*.15)
-            for fn,weight in events:self.step(fn,weight)
-            left=self.total-self.used
-            if left>0:self.wait(left/config.frame_rate)
-    def fit(self,m,w,h=None):
-        if m.width>w:m.scale_to_fit_width(w)
-        if h is not None and m.height>h:m.scale_to_fit_height(h)
-        return m
-    def step(self,fn,weight):
-        if self.used>=self.total:return
-        n=max(1,min(self.total-self.used,round(weight*self.total)))
-        self.play(fn(),run_time=n/config.frame_rate);self.used+=n
-    def label(self,fr,en,size=27,color=MUTED):
-        return Text(fr if self.lang=="fr" else en,font_size=size,color=color)
-    def eq(self,tex,size=46,color=GOLD):
-        return MathTex(tex,font_size=size,color=color)
+        self.film(data,"004",lambda b:self.board(b["design"]))
     def axes(self,xr,yr,xl,yl,wide=8,high=3.5):
-        a=Axes(x_range=xr,y_range=yr,x_length=wide,y_length=high,tips=False,axis_config={"color":MUTED,"stroke_width":1.5,"include_numbers":True,"font_size":22})
+        a=Axes(x_range=xr,y_range=yr,x_length=wide,y_length=high,tips=False,axis_config={"color":MUTED,"stroke_width":1.5,"include_numbers":True,"font_size":23,"numbers_to_exclude":[0]})
         labels=VGroup(MathTex(xl,font_size=25,color=MUTED).next_to(a.x_axis,RIGHT,buff=.12),MathTex(yl,font_size=25,color=MUTED).next_to(a.y_axis,UP,buff=.12))
         return a,VGroup(a,labels)
     def path(self,a,x,y,color=BLUE,opacity=1,width=2):
         m=VMobject(stroke_color=color,stroke_opacity=opacity,stroke_width=width)
         m.set_points_as_corners([a.c2p(float(i),float(j)) for i,j in zip(x,y)])
         return m
-    def paths(self,a,count=25,relative=False):
+    def paths(self,a,count=40,relative=False):
         n=np.arange(1,401)
         return VGroup(*[self.path(a,n,self.walks[k,1:]/n if relative else self.walks[k,1:],BLUE if k else GOLD,.22 if k else 1,1.3 if k else 3) for k in range(count)])
     def panel_walk(self,relative=False,wide=8,high=3.5):
-        a,axes=self.axes([0,400,100],[-1,1,.5] if relative else [-80,80,40],"n",r"S_n/n" if relative else r"S_n",wide,high)
+        a,axes=self.axes([0,400,100],[-1,1,.5] if relative else [-100,100,50],"n",r"S_n/n" if relative else r"S_n",wide,high)
         traces=self.paths(a,relative=relative)
         return VGroup(axes,traces),axes,traces
     def hist(self,n,wide=7.8,high=3.3):
@@ -118,7 +93,7 @@ class RandomnessFilm(Scene):
                 h,a,b,c=self.hist(n,wide=5.1,high=2.7)
                 panel=VGroup(self.eq(f"n={n}",28,MINT),h).arrange(DOWN,buff=.14)
                 panels.append((panel,a,b,c))
-            body=VGroup(*[x[0] for x in panels]).arrange(DOWN if self.vertical else RIGHT,buff=.32)
+            body=VGroup(*[x[0] for x in panels]).arrange(DOWN,buff=.26) if self.vertical else VGroup(*[x[0] for x in panels]).arrange(RIGHT,buff=.48)
             q=self.eq(r"S_n/\sqrt n\xrightarrow{\ d\ }\mathcal N(0,1)",39)
             g=VGroup(body,q).arrange(DOWN,buff=.4)
             for panel,a,b,c in panels:

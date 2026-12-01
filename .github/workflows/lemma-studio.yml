@@ -87,7 +87,7 @@ jobs:
     name: Render ${{ matrix.episode }} / ${{ matrix.lang }} / ${{ matrix.format }}
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -137,6 +137,8 @@ jobs:
           if [ "$FORMAT" = horizontal ]; then cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
           cp "$DIR/transcript.md" "$DIR/metadata.json" delivery/
           cp studio/MUSIC_CREDITS.md delivery/
+          if [ -f "$DIR/layout.json" ]; then cp "$DIR/layout.json" delivery/; fi
+          cp -r "$DIR/review" delivery/
           ffprobe -v error -show_entries stream=codec_type,width,height -of json "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
           echo "### ▶ $EPISODE / $LANG_CODE / $FORMAT" >> "$GITHUB_STEP_SUMMARY"
           echo "Download the ZIP from **Artifacts** below. Includes clean MP4 exports, film text and audio credits." >> "$GITHUB_STEP_SUMMARY"

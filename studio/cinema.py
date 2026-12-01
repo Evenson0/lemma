@@ -1,0 +1,74 @@
+"""Original Lemma visual system. Explicit safe rectangles and frame-accurate transitions."""
+from manim import *
+import textwrap, json, os
+from pathlib import Path
+
+BG="#0B1120"; INK="#F2F5FA"; MUTED="#A9BCD0"; MINT="#72DEC4"; GOLD="#F4C76A"; BLUE="#58C7EC"; PINK="#F18B9D"; GRID="#2B4058"
+FONT="DejaVu Sans"
+
+class Cinema(Scene):
+    def fit(self,m,w,h=None):
+        if m.width>w:m.scale_to_fit_width(w)
+        if h is not None and m.height>h:m.scale_to_fit_height(h)
+        return m
+    def label(self,fr,en,size=30,color=MUTED):
+        return Text(fr if self.lang=="fr" else en,font=FONT,font_size=size,color=color)
+    def eq(self,s,size=48,color=GOLD):
+        return MathTex(s,font_size=size,color=color)
+    def setup_film(self,data):
+        self.lang=data["lang"];self.vertical=data["format"]=="vertical"
+        self.fw=config.frame_width;self.fh=config.frame_height
+        self.camera.background_color=BG
+        self.layout=[]
+    def begin_beat(self,b,i,tag):
+        self.total=round(b["seconds"]*config.frame_rate);self.used=0
+        self.frames=self.total
+        # Header and diagram occupy disjoint safe rectangles, including portrait margins.
+        self.brand=Text("L E M M A  /  "+tag,font=FONT,font_size=21,color=MINT)
+        self.fit(self.brand,self.fw*.84,self.fh*.045)
+        self.brand.move_to(UP*self.fh*.414)
+        # Choose line breaks before reducing font; no title can enter the diagram.
+        title=b["heading"][self.lang]
+        wrapped="\n".join(textwrap.wrap(title,width=23 if self.vertical else 52,break_long_words=False,break_on_hyphens=False))
+        self.title=Text(wrapped,font=FONT,font_size=39,weight="MEDIUM",line_spacing=.9,color=INK)
+        self.fit(self.title,self.fw*.85,self.fh*.105)
+        self.title.move_to(UP*self.fh*.312)
+        self.add(self.brand,self.title)
+        self.audit_rect("header",VGroup(self.brand,self.title),-.48*self.fw,.48*self.fw,.24*self.fh,.47*self.fh)
+    def place_board(self,m):
+        # Top at <= .205h, bottom >= -.40h. No lower UI/progress strip.
+        self.fit(m,self.fw*(.85 if self.vertical else .90),self.fh*.60)
+        m.move_to(DOWN*self.fh*.095)
+        self.audit_rect("board",m,-.46*self.fw,.46*self.fw,-.405*self.fh,.215*self.fh)
+        return m
+    def audit_rect(self,role,m,l,r,b,t):
+        bounds=[float(m.get_left()[0]),float(m.get_right()[0]),float(m.get_bottom()[1]),float(m.get_top()[1])]
+        if bounds[0]<l-1e-5 or bounds[1]>r+1e-5 or bounds[2]<b-1e-5 or bounds[3]>t+1e-5:
+            raise ValueError(f"Unsafe {role}: {bounds}, allowed {(l,r,b,t)}")
+        self.layout.append({"role":role,"bounds":bounds,"allowed":[l,r,b,t]})
+    def step(self,fn,weight):
+        # Leave a short fade at the end of every beat except the last.
+        available=max(0,self.total-self.used-self.transition_frames)
+        if available==0:return
+        n=max(1,min(available,round(weight*self.total)))
+        self.play(fn(),run_time=n/config.frame_rate);self.used+=n
+    def animate_for(self,fn,portion):
+        self.step(fn,portion)
+    def finish_beat(self,last):
+        remaining=self.total-self.used-self.transition_frames
+        if remaining>0:self.wait(remaining/config.frame_rate)
+        if self.transition_frames and self.mobjects:
+            self.play(*[FadeOut(m) for m in list(self.mobjects)],run_time=self.transition_frames/config.frame_rate)
+        elif self.transition_frames:self.wait(self.transition_frames/config.frame_rate)
+        self.clear()
+    def film(self,data,tag,make_board):
+        self.setup_film(data)
+        for i,b in enumerate(data["beats"]):
+            self.begin_beat(b,i,tag)
+            last=i==len(data["beats"])-1
+            self.transition_frames=0 if last else min(round(.30*config.frame_rate),max(1,self.total//10))
+            group,events=make_board(b)
+            self.place_board(group)
+            for fn,weight in events:self.step(fn,weight)
+            self.finish_beat(last)
+        Path(os.environ["LEMMA_LAYOUT"]).write_text(json.dumps({"frame":[self.fw,self.fh],"checks":self.layout},indent=2),encoding="utf-8")

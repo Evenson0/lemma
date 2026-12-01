@@ -3,43 +3,19 @@ import json, os
 from pathlib import Path
 import numpy as np
 from manim import *
+from cinema import Cinema, FONT
 
 BG="#0B1020"; W="#4CC9F0"; L="#FF8291"; GOLD="#F9C74F"; MINT="#70DFC1"; MUTED="#A8B8CC"
 
-class RoundRobinFilm(Scene):
+class RoundRobinFilm(Cinema):
     def construct(self):
         data=json.loads(Path(os.environ["LEMMA_PLAN"]).read_text(encoding="utf-8"))
-        self.lang=data["lang"]
-        self.camera.background_color=BG
-        self.fw=config.frame_width; self.fh=config.frame_height
-        for i,b in enumerate(data["beats"]):
-            self.clear()
-            self.frames=round(b["seconds"]*config.frame_rate); self.used=0
-            brand=self.fit(Text("L E M M A  /  PUTNAM 1965 B2",font_size=22,color=MINT),self.fw*.9).to_edge(UP,buff=.25)
-            title=self.fit(Text(b["heading"][self.lang],font_size=38),self.fw*.88).next_to(brand,DOWN,buff=.25)
-            line=Line(LEFT*self.fw*.42,RIGHT*self.fw*.42,color="#304459",stroke_width=4).to_edge(DOWN,buff=.25)
-            filled=Line(line.get_start(),line.get_start()+(line.get_end()-line.get_start())*(i+1)/len(data["beats"]),color=MINT,stroke_width=4)
-            self.add(brand,title,line,filled)
-            obj, animations=self.board(b)
-            self.fit(obj,self.fw*.88,self.fh*(.57 if data["format"]=="vertical" else .64)).move_to(DOWN*.12)
-            for fn,weight in animations: self.animate_for(fn,weight)
-            remaining=self.frames-self.used
-            if remaining>0:self.wait(remaining/config.frame_rate)
-    def fit(self,m,w,h=None):
-        if m.width>w:m.scale_to_fit_width(w)
-        if h and m.height>h:m.scale_to_fit_height(h)
-        return m
-    def animate_for(self,fn,portion):
-        if self.used>=self.frames:return
-        n=max(1,min(self.frames-self.used,round(self.frames*portion)))
-        self.play(fn(),run_time=n/config.frame_rate);self.used+=n
-    def label(self,fr,en,size=26,color=MUTED):
-        return Text(fr if self.lang=="fr" else en,font_size=size,color=color)
-    def eq(self,s,size=48):
-        return MathTex(s,font_size=size)
+        self.film(data,"001",self.board)
+    def label(self,fr,en,size=30,color=MUTED):
+        return Text(fr if self.lang=="fr" else en,font=FONT,font_size=size,color=color)
     def graph(self,labels,edges):
         n=len(labels);pts=[np.array([1.55*np.cos(PI/2+TAU*i/n),1.55*np.sin(PI/2+TAU*i/n),0]) for i in range(n)]
-        nodes=VGroup(*[VGroup(Circle(radius=.25,color=MINT,fill_color=BG,fill_opacity=1,stroke_width=2),Text(x,font_size=22)).move_to(p) for x,p in zip(labels,pts)])
+        nodes=VGroup(*[VGroup(Circle(radius=.25,color=MINT,fill_color=BG,fill_opacity=1,stroke_width=2),Text(x,font=FONT,font_size=22)).move_to(p) for x,p in zip(labels,pts)])
         arrows=VGroup(*[Arrow(pts[a],pts[b],buff=.32,color=GOLD,stroke_width=3,max_tip_length_to_length_ratio=.12) for a,b in edges])
         return VGroup(arrows,nodes),arrows,nodes
     def tiles(self,n,color):
@@ -54,8 +30,11 @@ class RoundRobinFilm(Scene):
                 caption=self.label("gagnant → perdant","winner → loser",24)
                 obj=VGroup(g,caption,q).arrange(DOWN,buff=.32)
                 return obj,[(lambda:FadeIn(nd),.08),(lambda:LaggedStart(*[Create(x) for x in ar],lag_ratio=.55),.46),(lambda:FadeIn(caption),.08),(lambda:Write(q),.11)]
-            table=VGroup(self.label("Joueur     V     D","Player     W     L",24),*[VGroup(MathTex(name,font_size=32),MathTex(str(w),color=W,font_size=32),MathTex(str(l),color=L,font_size=32)).arrange(RIGHT,buff=.48) for name,w,l in zip("ABCD",[3,1,1,1],[0,2,2,2])]).arrange(DOWN,buff=.17)
-            body=VGroup(g,table).arrange(RIGHT,buff=.75)
+            table=VGroup()
+            for j,row in enumerate([("J" if self.lang=="fr" else "P","V" if self.lang=="fr" else "W","D" if self.lang=="fr" else "L")]+list(zip("ABCD",["3","1","1","1"],["0","2","2","2"]))):
+                for k,value in enumerate(row):
+                    table.add(Text(value,font=FONT,font_size=28,color=[MUTED,W,L][k]).move_to([k*.75,-j*.48,0]))
+            body=VGroup(g,table).arrange(DOWN if self.vertical else RIGHT,buff=.65)
             obj=VGroup(body,q).arrange(DOWN,buff=.38)
             return obj,[(lambda:FadeIn(g),.12),(lambda:LaggedStart(*[FadeIn(x) for x in table],lag_ratio=.45),.48),(lambda:Write(q),.16)]
         if d=="squares":
@@ -63,7 +42,7 @@ class RoundRobinFilm(Scene):
             lr=VGroup(*[self.tiles(n,L) for n in [0,2,2,2]]).arrange(RIGHT,buff=.22,aligned_edge=DOWN)
             a=VGroup(self.label("Victoires","Wins",25,W),wr,MathTex("12",color=W)).arrange(DOWN,buff=.2)
             c=VGroup(self.label("Défaites","Losses",25,L),lr,MathTex("12",color=L)).arrange(DOWN,buff=.2)
-            obj=VGroup(VGroup(a,c).arrange(RIGHT,buff=.8),q).arrange(DOWN,buff=.4)
+            obj=VGroup(VGroup(a,c).arrange(DOWN if self.vertical else RIGHT,buff=.6),q).arrange(DOWN,buff=.4)
             return obj,[(lambda:FadeIn(a[0]),.06),(lambda:LaggedStart(*[FadeIn(x) for x in wr],lag_ratio=.4),.18),(lambda:FadeIn(c[0]),.06),(lambda:LaggedStart(*[FadeIn(x) for x in lr],lag_ratio=.4),.18),(lambda:AnimationGroup(Write(a[2]),Write(c[2])),.13),(lambda:Write(q),.18)]
         if d=="local":
             left=Rectangle(width=3,height=.48,fill_color=W,fill_opacity=.85,stroke_width=0)
@@ -82,7 +61,7 @@ class RoundRobinFilm(Scene):
             body=VGroup(big,marker,target).arrange(RIGHT,buff=.65)
             caption=self.label("Exemple : 3² − 2² = 5 × 1","Example: 3² − 2² = 5 × 1",25)
             obj=VGroup(body,caption,q).arrange(DOWN,buff=.45)
-            return obj,[(lambda:FadeIn(big),.10),(lambda:small.animate.set_fill(L,opacity=.9),.12),(lambda:FadeOut(small),.13),(lambda:AnimationGroup(Create(marker),TransformFromCopy(strips,target)),.23),(lambda:FadeIn(caption),.11),(lambda:Write(q),.16)]
+            return obj,[(lambda:LaggedStart(*[FadeIn(tile) for tile in big],lag_ratio=.05),.10),(lambda:small.animate.set_fill(L,opacity=.9),.12),(lambda:FadeOut(small),.13),(lambda:AnimationGroup(Create(marker),TransformFromCopy(strips,target)),.23),(lambda:FadeIn(caption),.11),(lambda:Write(q),.16)]
         if d=="balance":
             ar=Arrow(LEFT*1.4,RIGHT*1.4,color=GOLD)
             x=MathTex("+1",color=W).next_to(ar,LEFT);y=MathTex("+1",color=L).next_to(ar,RIGHT)
@@ -94,7 +73,7 @@ class RoundRobinFilm(Scene):
             g2,a2,n2=self.graph("ABC",[(0,1),(0,2),(1,2)])
             p1=VGroup(self.label("Cycle","Cycle",25),g1,MathTex("0\\quad|\\quad0",color=MUTED)).arrange(DOWN,buff=.15)
             p2=VGroup(self.label("Hiérarchie","Hierarchy",25),g2,MathTex("1\\quad|\\quad1",color=MINT)).arrange(DOWN,buff=.15)
-            obj=VGroup(VGroup(p1,p2).arrange(RIGHT,buff=.8),q).arrange(DOWN,buff=.32)
+            obj=VGroup(VGroup(p1,p2).arrange(DOWN if self.vertical else RIGHT,buff=.55),q).arrange(DOWN,buff=.32)
             return obj,[(lambda:FadeIn(p1[0]),.06),(lambda:AnimationGroup(FadeIn(n1),LaggedStart(*[Create(x) for x in a1],lag_ratio=.3)),.18),(lambda:FadeIn(p2[0]),.06),(lambda:AnimationGroup(FadeIn(n2),LaggedStart(*[Create(x) for x in a2],lag_ratio=.3)),.23),(lambda:AnimationGroup(Write(p1[2]),Write(p2[2])),.14),(lambda:Write(q),.16)]
         if d=="pairs":
             grid=self.tiles(3,W);diag=VGroup(*[grid[k] for k in [0,4,8]]);off=VGroup(*[grid[k] for k in [1,2,3,5,6,7]])

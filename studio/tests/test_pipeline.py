@@ -46,4 +46,11 @@ class StudioTests(unittest.TestCase):
         ep=load_episode("004-beauty-of-randomness")
         self.assertEqual(ep["renderer"],"randomness")
         self.assertTrue(all(b["design"] for b in ep["instagram_beats"]))
+    def test_euclid_composite(self):
+        self.assertEqual(2*3*5*7*11*13+1,59*509)
+        for p in (2,3,5,7,11,13):self.assertEqual(30031%p,1)
+    def test_monty_strategy(self):
+        for n in (3,100):
+            wins=[car!=0 for car in range(n)]
+            self.assertEqual(sum(wins),n-1)
 if __name__=="__main__":unittest.main()
