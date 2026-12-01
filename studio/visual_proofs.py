@@ -142,8 +142,9 @@ class MontyFilm(Cinema):
             if d=="doors":
                 a=self.label("Une voiture · deux chèvres","One car · two goats",30)
                 q=self.label("Choix initial : porte 1","Initial choice: door 1",28,BLUE)
-                g=VGroup(doors,a,q).arrange(DOWN,buff=.45)
-                return g,[(lambda:LaggedStart(*[FadeIn(v,shift=UP*.12) for v in doors],lag_ratio=.25),.35),(lambda:FadeIn(a),.15),(lambda:FadeIn(q),.18)]
+                rules=VGroup(self.label("Le présentateur connaît le prix","Host knows the prize location",29),self.label("Ouvre une autre porte perdante","Always opens another losing door",29),self.label("Propose toujours de changer","Always offers a switch",29)).arrange(DOWN,buff=.16)
+                g=VGroup(doors,a,q,rules).arrange(DOWN,buff=.30)
+                return g,[(lambda:LaggedStart(*[FadeIn(v,shift=UP*.12) for v in doors],lag_ratio=.25),.26),(lambda:FadeIn(a),.10),(lambda:FadeIn(q),.12),(lambda:LaggedStart(*[FadeIn(v) for v in rules],lag_ratio=.32),.35)]
             l=Brace(doors[0],DOWN);r=Brace(VGroup(doors[1],doors[2]),DOWN)
             probs=VGroup(self.eq(r"\frac13",44,BLUE).next_to(l,DOWN,buff=.14),self.eq(r"\frac23",44,GOLD).next_to(r,DOWN,buff=.14))
             g=VGroup(doors,l,r,probs)
@@ -160,10 +161,31 @@ class MontyFilm(Cinema):
             title=self.label("Si on change de porte","If we switch doors",27)
             g=VGroup(title,stack).arrange(DOWN,buff=.32)
             return g,[(lambda:FadeIn(title),.08),(lambda:LaggedStart(*[FadeIn(x,shift=RIGHT*.1) for x in rows],lag_ratio=.45),.65)]
+        if d=="tree":
+            # A probability tree with three equiprobable car locations and both outcomes.
+            root=self.label("Premier choix : 1","First choice: 1",35,BLUE)
+            nodes=[]
+            for i in (1,2,3):
+                number=self.eq(str(i),38,GOLD)
+                ring=Circle(radius=.40,color=GOLD,stroke_width=1.8).move_to(number)
+                nodes.append(VGroup(ring,number))
+            branches=VGroup(*nodes).arrange(RIGHT,buff=.95).next_to(root,DOWN,buff=1.0)
+            lines=VGroup(*[Line(root.get_bottom(),node.get_top(),color=MUTED,stroke_width=1.6) for node in nodes])
+            probs=VGroup(*[self.eq(r"\frac13",25,MUTED).move_to(line.point_from_proportion(.56)+RIGHT*.18) for line in lines])
+            labels=VGroup()
+            for i,node in enumerate(nodes):
+                label=self.label("Rester" if i==0 else "Changer","Stay" if i==0 else "Switch",31,MINT)
+                label.next_to(node,DOWN,buff=.24)
+                labels.add(label)
+            key=self.label("Position du prix → stratégie gagnante","Prize location → winning strategy",28)
+            total=self.eq(r"P(\mathrm{switch})=\frac13+\frac13=\frac23",43,MINT)
+            chart=VGroup(root,branches,lines,probs,labels)
+            g=VGroup(chart,key,total).arrange(DOWN,buff=.38)
+            return g,[(lambda:FadeIn(root),.09),(lambda:LaggedStart(*[Create(l) for l in lines],lag_ratio=.25),.15),(lambda:FadeIn(VGroup(branches,probs)),.15),(lambda:LaggedStart(*[FadeIn(x) for x in labels],lag_ratio=.25),.20),(lambda:FadeIn(key),.09),(lambda:Write(total),.22)]
         if d=="hundred":
             tiles=VGroup(*[RoundedRectangle(width=.28,height=.36,corner_radius=.04,stroke_width=1.2,stroke_color=BLUE if i==0 else GRID,fill_color=BLUE if i==0 else GRID,fill_opacity=.30) for i in range(100)]).arrange_in_grid(rows=10,cols=10,buff=.065)
             q=self.eq(r"\frac1{100}\quad\text{vs}\quad\frac{99}{100}",42)
-            lbl=self.label("98 portes ouvertes","98 doors revealed",27)
+            lbl=VGroup(self.label("98 portes perdantes ouvertes","98 losing doors opened",28),self.label("Le prix est uniforme au départ","Prize location is initially uniform",26)).arrange(DOWN,buff=.13)
             g=VGroup(tiles,lbl,q).arrange(DOWN,buff=.35)
             return g,[(lambda:FadeIn(tiles),.15),(lambda:LaggedStart(*[tiles[i].animate.set_opacity(.10) for i in range(1,99)],lag_ratio=.015),.42),(lambda:tiles[99].animate.set_stroke(MINT).set_fill(MINT,opacity=.5),.12),(lambda:FadeIn(lbl),.08),(lambda:Write(q),.13)]
         stay=VGroup(self.label("Rester","Stay",29,BLUE),Rectangle(width=2,height=.5,fill_color=BLUE,fill_opacity=.85,stroke_width=0),self.eq(r"\frac13",50,BLUE)).arrange(DOWN,buff=.26)

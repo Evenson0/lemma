@@ -55,7 +55,8 @@
       "narration": {
         "fr": "Trois portes. Une voiture et deux chèvres, avec la voiture placée uniformément au hasard. Choisissons la première porte. Le présentateur connaît la réponse, ouvre toujours une autre porte perdante et propose toujours de changer.",
         "en": "Three doors. One car and two goats, with the car placed uniformly at random. Choose the first door. The host knows the answer, always opens a different losing door, and always offers a switch."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "02",
@@ -73,7 +74,8 @@
       "narration": {
         "fr": "Notre porte a une chance sur trois de cacher la voiture. Les deux autres, considérées ensemble, en ont deux sur trois. Le présentateur ne tire pas une porte au hasard sans information. Il doit respecter la règle.",
         "en": "Our door has a one-in-three chance of hiding the car. The two others, taken together, have two chances in three. The host does not reveal an uninformed random door. He must obey the rule."
-      }
+      },
+      "silent_seconds": 7
     },
     {
       "id": "03",
@@ -91,7 +93,27 @@
       "narration": {
         "fr": "Fixons notre choix à la porte un. Si la voiture est derrière cette porte, changer perd. Si elle est derrière la deuxième porte, le présentateur doit ouvrir la troisième. Si elle est derrière la troisième porte, il doit ouvrir la deuxième. Changer gagne dans deux des trois mondes équiprobables.",
         "en": "Fix our choice at door one. If the car is there, switching loses. If it is behind door two, the host must reveal door three. If it is behind door three, he must reveal door two. Switching wins in two of the three equally likely worlds."
-      }
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "tree",
+      "design": "tree",
+      "heading": {
+        "fr": "Deux stratégies, trois situations",
+        "en": "Two strategies, three outcomes"
+      },
+      "formula": {
+        "fr": "Deux stratégies, trois situations",
+        "en": "Two strategies, three outcomes"
+      },
+      "latex": "P(\\mathrm{switch})=\\frac23",
+      "visual": "equation",
+      "narration": {
+        "fr": "La stratégie de rester gagne seulement lorsque le premier choix était bon. La stratégie de changer gagne exactement lorsque le premier choix était faux. Les trois positions initiales du prix sont équiprobables. Les branches de cet arbre représentent ces trois situations, et non trois décisions indépendantes du présentateur.",
+        "en": "Staying wins only when the first choice was correct. Switching wins exactly when the first choice was wrong. The three initial prize locations are equally likely. This tree represents those three situations, not three independent decisions by the host."
+      },
+      "silent_seconds": 10
     },
     {
       "id": "04",
@@ -109,7 +131,8 @@
       "narration": {
         "fr": "Imagine cent portes. Tu en choisis une, et le présentateur ouvre quatre-vingt-dix-huit autres portes perdantes. Il ne reste que ton choix initial et une autre porte. Ton premier choix avait une chance sur cent. Changer gagne dans les quatre-vingt-dix-neuf autres cas. La même logique fonctionne avec trois portes.",
         "en": "Imagine one hundred doors. You choose one, and the host opens ninety-eight other losing doors. Only your original choice and one other door remain. Your first choice had one chance in a hundred. Switching wins in the other ninety-nine cases. The same logic works with three doors."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
@@ -127,7 +150,8 @@
       "narration": {
         "fr": "Il n'y a pas deux chances égales simplement parce qu'il reste deux portes. Changer gagne exactement quand le choix initial était faux. Cette conclusion concerne la stratégie de changer systématiquement, sous les règles annoncées. La façon dont le présentateur choisit entre deux chèvres peut modifier des probabilités conditionnelles plus fines.",
         "en": "Two remaining doors do not automatically mean two equal probabilities. Switching wins exactly when the first choice was wrong. This conclusion concerns the always-switch strategy under the stated rules. How the host chooses between two goats can change more specific conditional probabilities."
-      }
+      },
+      "silent_seconds": 7
     }
   ],
   "renderer": "monty",
@@ -148,7 +172,27 @@
       "narration": {
         "fr": "Trois portes. Une voiture et deux chèvres, avec la voiture placée uniformément au hasard. Choisissons la première porte. Le présentateur connaît la réponse, ouvre toujours une autre porte perdante et propose toujours de changer.",
         "en": "Three doors. One car and two goats, with the car placed uniformly at random. Choose the first door. The host knows the answer, always opens a different losing door, and always offers a switch."
-      }
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "02",
+      "design": "mass",
+      "heading": {
+        "fr": "La probabilité avant le choix",
+        "en": "Probability before the reveal"
+      },
+      "formula": {
+        "fr": "La probabilité avant le choix",
+        "en": "Probability before the reveal"
+      },
+      "latex": "\\frac13+\\frac23=1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Notre porte a une chance sur trois de cacher la voiture. Les deux autres, considérées ensemble, en ont deux sur trois. Le présentateur ne tire pas une porte au hasard sans information. Il doit respecter la règle.",
+        "en": "Our door has a one-in-three chance of hiding the car. The two others, taken together, have two chances in three. The host does not reveal an uninformed random door. He must obey the rule."
+      },
+      "silent_seconds": 7
     },
     {
       "id": "03",
@@ -166,7 +210,27 @@
       "narration": {
         "fr": "Fixons notre choix à la porte un. Si la voiture est derrière cette porte, changer perd. Si elle est derrière la deuxième porte, le présentateur doit ouvrir la troisième. Si elle est derrière la troisième porte, il doit ouvrir la deuxième. Changer gagne dans deux des trois mondes équiprobables.",
         "en": "Fix our choice at door one. If the car is there, switching loses. If it is behind door two, the host must reveal door three. If it is behind door three, he must reveal door two. Switching wins in two of the three equally likely worlds."
-      }
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "tree",
+      "design": "tree",
+      "heading": {
+        "fr": "Deux stratégies, trois situations",
+        "en": "Two strategies, three outcomes"
+      },
+      "formula": {
+        "fr": "Deux stratégies, trois situations",
+        "en": "Two strategies, three outcomes"
+      },
+      "latex": "P(\\mathrm{switch})=\\frac23",
+      "visual": "equation",
+      "narration": {
+        "fr": "La stratégie de rester gagne seulement lorsque le premier choix était bon. La stratégie de changer gagne exactement lorsque le premier choix était faux. Les trois positions initiales du prix sont équiprobables. Les branches de cet arbre représentent ces trois situations, et non trois décisions indépendantes du présentateur.",
+        "en": "Staying wins only when the first choice was correct. Switching wins exactly when the first choice was wrong. The three initial prize locations are equally likely. This tree represents those three situations, not three independent decisions by the host."
+      },
+      "silent_seconds": 10
     },
     {
       "id": "04",
@@ -184,7 +248,8 @@
       "narration": {
         "fr": "Imagine cent portes. Tu en choisis une, et le présentateur ouvre quatre-vingt-dix-huit autres portes perdantes. Il ne reste que ton choix initial et une autre porte. Ton premier choix avait une chance sur cent. Changer gagne dans les quatre-vingt-dix-neuf autres cas. La même logique fonctionne avec trois portes.",
         "en": "Imagine one hundred doors. You choose one, and the host opens ninety-eight other losing doors. Only your original choice and one other door remain. Your first choice had one chance in a hundred. Switching wins in the other ninety-nine cases. The same logic works with three doors."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
@@ -202,13 +267,22 @@
       "narration": {
         "fr": "Il n'y a pas deux chances égales simplement parce qu'il reste deux portes. Changer gagne exactement quand le choix initial était faux. Cette conclusion concerne la stratégie de changer systématiquement, sous les règles annoncées. La façon dont le présentateur choisit entre deux chèvres peut modifier des probabilités conditionnelles plus fines.",
         "en": "Two remaining doors do not automatically mean two equal probabilities. Switching wins exactly when the first choice was wrong. This conclusion concerns the always-switch strategy under the stated rules. How the host chooses between two goats can change more specific conditional probabilities."
-      }
+      },
+      "silent_seconds": 7
     }
   ],
   "references": [
     {
       "title": "Philip B. Stark, UC Berkeley — The Monty Hall problem",
       "url": "https://www.stat.berkeley.edu/pub/users/stark/SticiGui/Text/montyHall.htm"
+    },
+    {
+      "title": "Kyle Siegrist — The Monty Hall Problem",
+      "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/13%3A_Games_of_Chance/13.06%3A_The_Monty_Hall_Problem"
+    },
+    {
+      "title": "Jonathan Weisberg — Odds & Ends: The Monty Hall Problem",
+      "url": "https://jonathanweisberg.org/vip/the-monty-hall-problem.html"
     }
   ]
 }

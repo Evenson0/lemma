@@ -22,8 +22,9 @@ class RandomnessFilm(Cinema):
         m.set_points_as_corners([a.c2p(float(i),float(j)) for i,j in zip(x,y)])
         return m
     def paths(self,a,count=40,relative=False):
-        n=np.arange(1,401)
-        return VGroup(*[self.path(a,n,self.walks[k,1:]/n if relative else self.walks[k,1:],BLUE if k else GOLD,.22 if k else 1,1.3 if k else 3) for k in range(count)])
+        n=np.arange(0,401)
+        if relative:n=n[1:]
+        return VGroup(*[self.path(a,n,self.walks[k,1:]/n if relative else self.walks[k,:],BLUE if k else GOLD,.30 if k else 1,1.5 if k else 3) for k in range(count)])
     def panel_walk(self,relative=False,wide=8,high=3.5):
         a,axes=self.axes([0,400,100],[-1,1,.5] if relative else [-100,100,50],"n",r"S_n/n" if relative else r"S_n",wide,high)
         traces=self.paths(a,relative=relative)
@@ -66,7 +67,7 @@ class RandomnessFilm(Cinema):
             x=VGroup(self.label("Écart absolu","Absolute difference",27),p1).arrange(DOWN,buff=.2)
             y=VGroup(self.label("Écart relatif","Relative difference",27),p2).arrange(DOWN,buff=.2)
             panels=VGroup(x,y).arrange(DOWN if self.vertical else RIGHT,buff=.6)
-            q=self.eq(r"S_n\quad\longrightarrow\quad S_n/n",40)
+            q=VGroup(self.eq(r"S_n\quad\longrightarrow\quad S_n/n",40),self.label("Même hasard, autre échelle","Same randomness, different scale",28,MINT)).arrange(DOWN,buff=.20)
             g=VGroup(panels,q).arrange(DOWN,buff=.4)
             return g,[(lambda:FadeIn(VGroup(x[0],a1)),.1),(lambda:LaggedStart(*[Create(t) for t in t1],lag_ratio=.04),.23),(lambda:FadeIn(VGroup(y[0],a2)),.1),(lambda:LaggedStart(*[Create(t) for t in t2],lag_ratio=.04),.30),(lambda:Write(q),.15)]
         if d=="lln":
@@ -76,8 +77,9 @@ class RandomnessFilm(Cinema):
             upper=self.path(a,n,np.minimum(1,2/np.sqrt(n)),MINT,1,2)
             lower=self.path(a,n,-np.minimum(1,2/np.sqrt(n)),MINT,1,2)
             eqs=VGroup(self.eq(r"\operatorname{Var}(S_n/n)=\frac{n}{n^2}=\frac1n",36),self.eq(r"\mathbb P(|S_n/n|\geq\varepsilon)\leq\frac{1}{n\varepsilon^2}\to0",35)).arrange(DOWN,buff=.3)
-            g=VGroup(VGroup(axes,traces,upper,lower),eqs).arrange(DOWN,buff=.35)
-            return g,[(lambda:FadeIn(VGroup(axes,traces)),.13),(lambda:Create(VGroup(upper,lower)),.16),(lambda:Write(eqs[0]),.25),(lambda:Write(eqs[1]),.30)]
+            caption=self.label("Convergence en probabilité","Convergence in probability",29,MINT)
+            g=VGroup(VGroup(axes,traces,upper,lower),eqs,caption).arrange(DOWN,buff=.30)
+            return g,[(lambda:FadeIn(VGroup(axes,traces)),.13),(lambda:Create(VGroup(upper,lower)),.16),(lambda:Write(eqs[0]),.25),(lambda:Write(eqs[1]),.30),(lambda:FadeIn(caption),.09)]
         if d=="binomial":
             a,axes=self.axes([0,6,2],[-6,6,2],"n","S_n",7,3.8)
             paths=VGroup()
@@ -89,18 +91,27 @@ class RandomnessFilm(Cinema):
             g=VGroup(VGroup(axes,paths,counts),q).arrange(DOWN,buff=.45)
             return g,[(lambda:FadeIn(axes),.08),(lambda:LaggedStart(*[Create(t) for t in paths],lag_ratio=.025),.48),(lambda:FadeIn(counts),.15),(lambda:Write(q),.13)]
         if d=="normal":
-            panels=[];events=[]
-            for n in (6,24,96):
-                h,a,b,c=self.hist(n,wide=5.5 if self.vertical else 5.1,high=1.6 if self.vertical else 2.7)
-                panel=VGroup(self.eq(f"n={n}",28,MINT),h).arrange(DOWN,buff=.14)
-                panels.append((panel,a,b,c))
-            body=VGroup(*[x[0] for x in panels]).arrange(DOWN,buff=.26) if self.vertical else VGroup(*[x[0] for x in panels]).arrange(RIGHT,buff=.48)
-            q=self.eq(r"S_n/\sqrt n\xrightarrow{\ d\ }\mathcal N(0,1)",39)
-            g=VGroup(body,q).arrange(DOWN,buff=.4)
-            for panel,a,b,c in panels:
-                events.extend([(lambda panel=panel,a=a:FadeIn(VGroup(panel[0],a)),.06),(lambda b=b:LaggedStart(*[FadeIn(v) for v in b],lag_ratio=.025),.10),(lambda c=c:Create(c),.06)])
-            events.append((lambda:Write(q),.22))
-            return g,events
+            # All histograms use the same physical axes and exact probability/width densities.
+            a,axes=self.axes([-4,4,2],[0,.5,.25],"z",r"f",5.6 if self.vertical else 8.3,3.15)
+            def density(n):
+                delta=2/math.sqrt(n);bars=VGroup()
+                for k in range(n+1):
+                    x=(2*k-n)/math.sqrt(n);lo=max(-4,x-delta/2);hi=min(4,x+delta/2)
+                    if hi<=lo:continue
+                    y=math.comb(n,k)*2.0**(-n)/delta
+                    bars.add(Polygon(a.c2p(lo,0),a.c2p(hi,0),a.c2p(hi,y),a.c2p(lo,y),stroke_color=BG,stroke_width=.8,fill_color=BLUE,fill_opacity=.78))
+                return bars
+            bars=[density(n) for n in (6,24,96)]
+            z=np.linspace(-4,4,161);curve=self.path(a,z,np.exp(-z*z/2)/math.sqrt(2*math.pi),GOLD,1,3)
+            labels=[self.eq(f"n={n}",39,MINT) for n in (6,24,96)]
+            slot=VGroup(*labels)
+            for label in labels:label.move_to(slot.get_center())
+            chart=VGroup(axes,*bars,curve)
+            q=self.eq(r"S_n/\sqrt n\xrightarrow{\ d\ }\mathcal N(0,1)",43)
+            key=self.label("Binomiale exacte · normale standard","Exact binomial · standard normal",27)
+            g=VGroup(slot,chart,key,q).arrange(DOWN,buff=.32)
+            # Crossfade exact histograms rather than interpolate fictitious intermediate probabilities.
+            return g,[(lambda:AnimationGroup(FadeIn(axes),Write(labels[0])),.10),(lambda:FadeIn(bars[0]),.16),(lambda:Create(curve),.14),(lambda:AnimationGroup(FadeOut(bars[0]),FadeIn(bars[1]),TransformMatchingTex(labels[0],labels[1])),.15),(lambda:AnimationGroup(FadeOut(bars[1]),FadeIn(bars[2]),TransformMatchingTex(labels[1],labels[2])),.15),(lambda:FadeIn(key),.09),(lambda:Write(q),.14)]
         if d=="dimension":
             rng=np.random.default_rng(427)
             def trace(d):
@@ -122,7 +133,7 @@ class RandomnessFilm(Cinema):
             return g,[(lambda:FadeIn(VGroup(p[0],q[0],a[1],b[1])),.1),(lambda:AnimationGroup(Create(a[0]),Create(b[0])),.47),(lambda:FadeIn(VGroup(p[2],q[2],note)),.25)]
         # Closing contrast: one family of walks, two scaling laws.
         p,a,t=self.panel_walk(True,wide=7,high=3)
-        q=self.eq(r"S_n/n\to0",46);r=self.eq(r"S_n/\sqrt n\Rightarrow\mathcal N(0,1)",42)
+        q=self.eq(r"S_n/n\xrightarrow{\ P\ }0",46);r=self.eq(r"S_n/\sqrt n\Rightarrow\mathcal N(0,1)",42)
         text=self.label("Deux échelles, deux lois","Two scales, two laws",28,MINT)
         g=VGroup(p,q,r,text).arrange(DOWN,buff=.32)
         return g,[(lambda:FadeIn(a),.08),(lambda:LaggedStart(*[Create(v) for v in t],lag_ratio=.035),.33),(lambda:Write(q),.15),(lambda:Write(r),.17),(lambda:FadeIn(text),.15)]

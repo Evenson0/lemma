@@ -69,4 +69,17 @@ class StudioTests(unittest.TestCase):
         for f in EPISODES.glob("*.json"):
             ep=load_episode(f.stem)
             self.assertIn(ep.get("instagram_audio","silent"),("silent","music","voice_and_music"))
+    def test_visual_proof_short_sequences(self):
+        for slug,required in [
+            ("001-round-robin",{"graph","local","factor","matrix","end"}),
+            ("002-infinitely-many-primes",{"regroup","rulers","general","extend","infinity"}),
+            ("003-monty-hall",{"doors","cases","tree","result"}),
+            ("004-beauty-of-randomness",{"walk","relative","lln","normal","end"})]:
+            ep=load_episode(slug)
+            self.assertTrue(required <= {b["design"] for b in ep["instagram_beats"]})
+    def test_matrix_degree_counts(self):
+        edges={(0,1),(0,2),(0,3),(1,2),(2,3),(3,1)}
+        matrix=[[int((i,j) in edges) for j in range(4)] for i in range(4)]
+        self.assertEqual([sum(row) for row in matrix],[3,1,1,1])
+        self.assertEqual([sum(col) for col in zip(*matrix)],[0,2,2,2])
 if __name__=="__main__":unittest.main()

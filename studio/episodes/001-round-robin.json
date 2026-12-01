@@ -23,7 +23,8 @@
       "narration": {
         "fr": "Imagine quatre joueurs. Le premier remporte tous ses matchs. Les trois autres ne gagnent qu'une fois chacun. Et pourtant, les sommes des carrés de leurs victoires et de leurs défaites sont exactement égales. Pourquoi ?",
         "en": "Imagine four players. The first wins every game. The other three win just once each. Yet the sums of the squares of their wins and losses are exactly equal. Why?"
-      }
+      },
+      "silent_seconds": 5
     },
     {
       "id": "02",
@@ -41,7 +42,8 @@
       "narration": {
         "fr": "Dessinons les joueurs. Une flèche relie le gagnant au perdant. A bat les trois autres. B bat C, C bat D, et D bat B. Chaque paire joue exactement une fois. Aucun match nul.",
         "en": "Draw the players. An arrow points from the winner to the loser. A beats the other three. B beats C, C beats D, and D beats B. Every pair plays exactly once. No draws."
-      }
+      },
+      "silent_seconds": 7
     },
     {
       "id": "03",
@@ -59,7 +61,8 @@
       "narration": {
         "fr": "Les flèches qui sortent donnent les victoires. Celles qui entrent donnent les défaites. A gagne trois fois, sans jamais perdre. Les autres gagnent une fois et perdent deux fois. Les distributions sont très différentes.",
         "en": "Outgoing arrows count wins. Incoming arrows count losses. A wins three times and never loses. The others win once and lose twice. The distributions are very different."
-      }
+      },
+      "silent_seconds": 7
     },
     {
       "id": "04",
@@ -77,7 +80,8 @@
       "narration": {
         "fr": "Représentons chaque score par un carré. Les victoires donnent neuf cases et trois petites cases. Les défaites donnent trois carrés de quatre cases. Douze dans les deux cas. Ce n'est pas une coïncidence.",
         "en": "Represent each score as a square. The wins give nine tiles and three little tiles. The losses give three squares of four tiles. Twelve in both cases. This is no coincidence."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
@@ -95,7 +99,8 @@
       "narration": {
         "fr": "Dans un tournoi quelconque de n joueurs, chacun dispute exactement n moins un matchs. Les victoires et les défaites se partagent donc une longueur constante. Si l'une augmente, l'autre diminue d'autant.",
         "en": "In any tournament with n players, each plays exactly n minus one games. Wins and losses therefore share a constant total length. If one increases, the other decreases by the same amount."
-      }
+      },
+      "silent_seconds": 6
     },
     {
       "id": "06",
@@ -113,7 +118,8 @@
       "narration": {
         "fr": "Prenons deux carrés, de côtés trois et deux. Retirons le petit du grand. Les cinq cases restantes se réarrangent en rectangle. En général, ses côtés sont la différence et la somme des deux longueurs. Si les défaites dominent, cette aire est comptée négativement.",
         "en": "Take two squares of side lengths three and two. Remove the small one from the large one. The five remaining tiles rearrange into a rectangle. In general, its sides are the difference and the sum of the two lengths. If losses dominate, count the area negatively."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "07",
@@ -131,7 +137,8 @@
       "narration": {
         "fr": "Cette somme des longueurs est toujours n moins un. Additionnons les différences d'aires signées de tous les joueurs. Le facteur commun sort de la somme. Notre problème de carrés est devenu un problème de comptage.",
         "en": "The sum of the lengths is always n minus one. Add the signed area differences for all players. The common factor comes outside the sum. Our problem about squares becomes a counting problem."
-      }
+      },
+      "silent_seconds": 10
     },
     {
       "id": "08",
@@ -149,7 +156,27 @@
       "narration": {
         "fr": "Chaque flèche crée exactement une victoire à son origine et une défaite à son extrémité. Les totaux sont donc égaux. Leur différence vaut zéro. C'est déjà une preuve complète, même s'il n'y a qu'un joueur.",
         "en": "Every arrow creates exactly one win at its tail and one loss at its head. The totals are equal. Their difference is zero. That already proves the identity, even for a single player."
-      }
+      },
+      "silent_seconds": 6
+    },
+    {
+      "id": "matrix",
+      "design": "matrix",
+      "heading": {
+        "fr": "Chaque match a deux lectures",
+        "en": "Each game counts twice"
+      },
+      "formula": {
+        "fr": "Chaque match a deux lectures",
+        "en": "Each game counts twice"
+      },
+      "latex": "\\sum W_k=\\sum L_k=\\binom n2",
+      "visual": "equation",
+      "narration": {
+        "fr": "Une matrice de tournoi permet de voir les victoires et les défaites simultanément. Une case bleue à la ligne du gagnant et à la colonne du perdant représente un seul match. Les lignes comptent les victoires et les colonnes les défaites. On compte exactement les mêmes cases deux fois, donc les totaux sont égaux.",
+        "en": "A tournament matrix lets us see wins and losses at once. Each blue cell in the winner's row and the loser's column represents one game. Rows count wins and columns count losses. We count exactly the same cells in two ways, so the totals agree."
+      },
+      "silent_seconds": 9
     },
     {
       "id": "09",
@@ -167,7 +194,8 @@
       "narration": {
         "fr": "Choisissons trois joueurs. Il n'existe que deux configurations, à permutation près. Un cycle, où chacun gagne une fois. Ou une hiérarchie, où un joueur bat les deux autres et un autre perd contre les deux autres. Le cycle contribue zéro aux deux comptages de paires. La hiérarchie contribue une fois à chacun.",
         "en": "Choose three players. Up to relabeling, there are only two configurations. A cycle, where everyone wins once. Or a hierarchy, where one player beats both others and another loses to both. The cycle contributes zero to both pair counts. The hierarchy contributes once to each."
-      }
+      },
+      "silent_seconds": 9
     },
     {
       "id": "10",
@@ -185,7 +213,8 @@
       "narration": {
         "fr": "Un carré compte les paires ordonnées de matchs. Sur la diagonale, on choisit deux fois le même match. Hors diagonale, chaque paire de matchs distincts apparaît deux fois. Les paires distinctes correspondent aux triples précédents. Comme les totaux simples et les totaux de paires sont égaux, les sommes de carrés le sont aussi.",
         "en": "A square counts ordered pairs of games. On the diagonal, we choose the same game twice. Off the diagonal, each pair of distinct games appears twice. Distinct pairs correspond to the triples we just saw. Since both single counts and pair counts agree, the sums of squares agree too."
-      }
+      },
+      "silent_seconds": 8
     },
     {
       "id": "11",
@@ -203,7 +232,8 @@
       "narration": {
         "fr": "Attention. Les cubes ne vérifient pas cette identité. Dans notre exemple, les victoires donnent trente, les défaites vingt-quatre. Le carré possède précisément la structure dont nous avions besoin.",
         "en": "Careful. Cubes do not satisfy this identity. In our example, wins give thirty and losses give twenty-four. The square has precisely the structure we needed."
-      }
+      },
+      "silent_seconds": 6
     },
     {
       "id": "12",
@@ -221,7 +251,8 @@
       "narration": {
         "fr": "Une contrainte locale. Un comptage global. Et une identité surprenante devient inévitable. La prochaine fois que tu rencontres une somme de carrés, demande-toi ce que ces carrés comptent. Voilà la beauté de ce problème du Putnam de mille neuf cent soixante-cinq.",
         "en": "A local constraint. A global count. And a surprising identity becomes inevitable. Next time you encounter a sum of squares, ask what those squares are counting. That is the beauty of this problem from the nineteen sixty-five Putnam competition."
-      }
+      },
+      "silent_seconds": 6
     }
   ],
   "topic": "combinatorics",
@@ -286,116 +317,145 @@
     {
       "title": "University of Texas — Putnam problems about games",
       "url": "https://web.ma.utexas.edu/users/rusin/Putnam/2014/week8.pdf"
+    },
+    {
+      "title": "1965 Putnam B2 — combinatorial double-counting argument",
+      "url": "https://math.stackexchange.com/questions/499127/1965-putnam-b2"
     }
   ],
   "instagram_beats": [
     {
-      "id": "01",
-      "design": "hook",
-      "visual": "equation",
-      "heading": {
-        "fr": "Une identité surprenante",
-        "en": "A surprising identity"
-      },
-      "formula": {
-        "fr": "Une identité surprenante",
-        "en": "A surprising identity"
-      },
-      "latex": "\\sum W_k^2=\\sum L_k^2",
-      "narration": {
-        "fr": "Quatre joueurs. L’un gagne tous ses matchs. Les sommes des carrés restent égales.",
-        "en": "Four players. One wins every game. The squares of wins and losses still add up to the same number."
-      }
-    },
-    {
       "id": "02",
-      "design": "squares",
       "visual": "equation",
+      "design": "graph",
       "heading": {
-        "fr": "Deux scores, un total",
-        "en": "Two scores, one total"
+        "fr": "Six matchs, six flèches",
+        "en": "Six games, six arrows"
       },
       "formula": {
-        "fr": "Deux scores, un total",
-        "en": "Two scores, one total"
+        "fr": "Six matchs, six flèches",
+        "en": "Six games, six arrows"
       },
-      "latex": "9+1+1+1=4+4+4",
+      "latex": "\\binom42=6",
       "narration": {
-        "fr": "Neuf plus trois unités. Ou trois fois quatre. Douze dans les deux cas. Pourquoi ?",
-        "en": "Nine plus three ones. Or three fours. Both are twelve. Why?"
-      }
-    },
-    {
-      "id": "03",
-      "design": "local",
-      "visual": "equation",
-      "heading": {
-        "fr": "Chacun joue n − 1 matchs",
-        "en": "Everyone plays n − 1 games"
+        "fr": "Dessinons les joueurs. Une flèche relie le gagnant au perdant. A bat les trois autres. B bat C, C bat D, et D bat B. Chaque paire joue exactement une fois. Aucun match nul.",
+        "en": "Draw the players. An arrow points from the winner to the loser. A beats the other three. B beats C, C beats D, and D beats B. Every pair plays exactly once. No draws."
       },
-      "formula": {
-        "fr": "Chacun joue n − 1 matchs",
-        "en": "Everyone plays n − 1 games"
-      },
-      "latex": "W_k+L_k=n-1",
-      "narration": {
-        "fr": "Chacun joue exactement n moins un matchs. La somme des deux scores est constante.",
-        "en": "Everyone plays exactly n minus one games. So wins plus losses is the same for every player."
-      }
+      "silent_seconds": 7
     },
     {
       "id": "04",
-      "design": "factor",
       "visual": "equation",
+      "design": "squares",
       "heading": {
-        "fr": "Factoriser la différence",
-        "en": "Factor the difference"
+        "fr": "La surprise des carrés",
+        "en": "The surprise of squares"
       },
       "formula": {
-        "fr": "Factoriser la différence",
-        "en": "Factor the difference"
+        "fr": "La surprise des carrés",
+        "en": "The surprise of squares"
       },
-      "latex": "\\begin{gathered}W_k^2-L_k^2\\\\=(n-1)(W_k-L_k)\\end{gathered}",
+      "latex": "3^2+1^2+1^2+1^2=0^2+2^2+2^2+2^2=12",
       "narration": {
-        "fr": "Factorisons la différence des carrés. La somme devient n moins un fois la différence des totaux.",
-        "en": "Factor the difference of squares. The sum becomes n minus one times the difference of the total wins and losses."
-      }
+        "fr": "Représentons chaque score par un carré. Les victoires donnent neuf cases et trois petites cases. Les défaites donnent trois carrés de quatre cases. Douze dans les deux cas. Ce n'est pas une coïncidence.",
+        "en": "Represent each score as a square. The wins give nine tiles and three little tiles. The losses give three squares of four tiles. Twelve in both cases. This is no coincidence."
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
-      "design": "balance",
       "visual": "equation",
+      "design": "local",
       "heading": {
-        "fr": "Toute victoire est une défaite",
-        "en": "Every win is a loss"
+        "fr": "Une longueur constante",
+        "en": "A constant length"
       },
       "formula": {
-        "fr": "Toute victoire est une défaite",
-        "en": "Every win is a loss"
+        "fr": "Une longueur constante",
+        "en": "A constant length"
       },
-      "latex": "\\sum W_k=\\sum L_k",
+      "latex": "W_k+L_k=n-1",
       "narration": {
-        "fr": "Chaque match donne une victoire et une défaite. Les totaux s’annulent. Les carrés sont donc égaux.",
-        "en": "Every match gives one win and one loss. The totals cancel. And so the squares must balance too."
-      }
+        "fr": "Dans un tournoi quelconque de n joueurs, chacun dispute exactement n moins un matchs. Les victoires et les défaites se partagent donc une longueur constante. Si l'une augmente, l'autre diminue d'autant.",
+        "en": "In any tournament with n players, each plays exactly n minus one games. Wins and losses therefore share a constant total length. If one increases, the other decreases by the same amount."
+      },
+      "silent_seconds": 6
     },
     {
       "id": "06",
-      "design": "end",
       "visual": "equation",
+      "design": "area",
       "heading": {
-        "fr": "Le secret : la conservation",
-        "en": "The secret is conservation"
+        "fr": "Voir la différence des carrés",
+        "en": "See the difference of squares"
       },
       "formula": {
-        "fr": "Le secret : la conservation",
-        "en": "The secret is conservation"
+        "fr": "Voir la différence des carrés",
+        "en": "See the difference of squares"
       },
-      "latex": "\\sum W_k^2=\\sum L_k^2",
+      "latex": "W_k^2-L_k^2=(W_k-L_k)(W_k+L_k)",
       "narration": {
-        "fr": "Une contrainte locale. Une conservation globale. Voilà le secret.",
-        "en": "A local constraint. A global conservation law. That's the secret."
-      }
+        "fr": "Prenons deux carrés, de côtés trois et deux. Retirons le petit du grand. Les cinq cases restantes se réarrangent en rectangle. En général, ses côtés sont la différence et la somme des deux longueurs. Si les défaites dominent, cette aire est comptée négativement.",
+        "en": "Take two squares of side lengths three and two. Remove the small one from the large one. The five remaining tiles rearrange into a rectangle. In general, its sides are the difference and the sum of the two lengths. If losses dominate, count the area negatively."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "07",
+      "visual": "equation",
+      "design": "factor",
+      "heading": {
+        "fr": "Le facteur commun",
+        "en": "The common factor"
+      },
+      "formula": {
+        "fr": "Le facteur commun",
+        "en": "The common factor"
+      },
+      "latex": "\\sum_{k=1}^n(W_k^2-L_k^2)=(n-1)\\sum_{k=1}^n(W_k-L_k)",
+      "narration": {
+        "fr": "Cette somme des longueurs est toujours n moins un. Additionnons les différences d'aires signées de tous les joueurs. Le facteur commun sort de la somme. Notre problème de carrés est devenu un problème de comptage.",
+        "en": "The sum of the lengths is always n minus one. Add the signed area differences for all players. The common factor comes outside the sum. Our problem about squares becomes a counting problem."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "matrix",
+      "design": "matrix",
+      "heading": {
+        "fr": "Chaque match a deux lectures",
+        "en": "Each game counts twice"
+      },
+      "formula": {
+        "fr": "Chaque match a deux lectures",
+        "en": "Each game counts twice"
+      },
+      "latex": "\\sum W_k=\\sum L_k=\\binom n2",
+      "visual": "equation",
+      "narration": {
+        "fr": "Une matrice de tournoi permet de voir les victoires et les défaites simultanément. Une case bleue à la ligne du gagnant et à la colonne du perdant représente un seul match. Les lignes comptent les victoires et les colonnes les défaites. On compte exactement les mêmes cases deux fois, donc les totaux sont égaux.",
+        "en": "A tournament matrix lets us see wins and losses at once. Each blue cell in the winner's row and the loser's column represents one game. Rows count wins and columns count losses. We count exactly the same cells in two ways, so the totals agree."
+      },
+      "silent_seconds": 9
+    },
+    {
+      "id": "12",
+      "visual": "equation",
+      "design": "end",
+      "heading": {
+        "fr": "Deux idées, une identité",
+        "en": "Two ideas, one identity"
+      },
+      "formula": {
+        "fr": "Deux idées, une identité",
+        "en": "Two ideas, one identity"
+      },
+      "latex": "\\boxed{\\sum_{k=1}^nW_k^2=\\sum_{k=1}^nL_k^2}",
+      "narration": {
+        "fr": "Une contrainte locale. Un comptage global. Et une identité surprenante devient inévitable. La prochaine fois que tu rencontres une somme de carrés, demande-toi ce que ces carrés comptent. Voilà la beauté de ce problème du Putnam de mille neuf cent soixante-cinq.",
+        "en": "A local constraint. A global count. And a surprising identity becomes inevitable. Next time you encounter a sum of squares, ask what those squares are counting. That is the beauty of this problem from the nineteen sixty-five Putnam competition."
+      },
+      "silent_seconds": 6
     }
   ]
 }
