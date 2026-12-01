@@ -12,5 +12,8 @@
   "quality": "final",
   "duration_seconds": 54.0,
   "width": 1080,
-  "height": 1920
+  "height": 1920,
+  "logical_frame_width": 8.0,
+  "logical_frame_height": 14.222222222222221,
+  "layout_profile": "portrait-native"
 }
