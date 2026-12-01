@@ -64,6 +64,23 @@
       "formula": "S_n/\\sqrt n\\Rightarrow\\mathcal N(0,1)",
       "release": "episode-004-beauty-of-randomness",
       "month": "2026-11"
+    },
+    {
+      "id": "005-polynomial-positivity",
+      "series": "Mathematical Workshop",
+      "topic": "analysis",
+      "title": {
+        "fr": "Pourquoi ce polynôme ne peut pas être négatif",
+        "en": "Why this polynomial can never be negative"
+      },
+      "description": {
+        "fr": "Une preuve graphique par les racines simples, une vallée négative et le théorème de Rolle, suivie d'une preuve par le minimum global.",
+        "en": "A visual proof using simple roots, a negative valley and Rolle's theorem, followed by a global-minimum argument."
+      },
+      "formula": "f+f'>0\\ \\Rightarrow\\ f>0",
+      "release": "episode-005-polynomial-positivity",
+      "month": "2026-12",
+      "cover": true
     }
   ]
 }

@@ -115,7 +115,7 @@ jobs:
       - name: Install system tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg curl espeak-ng libespeak-ng1 libcairo2-dev libpango1.0-dev pkg-config build-essential texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm fonts-dejavu-core fonts-cmu
+          sudo apt-get install -y --no-install-recommends ffmpeg curl espeak-ng libespeak-ng1 libcairo2-dev libpango1.0-dev pkg-config build-essential texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm fonts-dejavu-core fonts-cmu librsvg2-bin
           fc-match "CMU Serif" --format="%{family}\n" | grep -F "CMU Serif"
       - name: Install studio
         run: |
@@ -147,6 +147,7 @@ jobs:
           DIR="build/studio/$EPISODE/$LANG_CODE/$FORMAT/$QUALITY"
           cp "$DIR/episode.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT.mp4"
           if jq -e '.audio_variants | index("voice_and_music")' "$DIR/metadata.json" >/dev/null; then cp "$DIR/voice_and_music.mp4" "delivery/$EPISODE-$LANG_CODE-$FORMAT-voice.mp4"; fi
+          if [ -f "$DIR/cover.png" ]; then cp "$DIR/cover.png" "delivery/$EPISODE-$LANG_CODE-$FORMAT-cover.png"; fi
           cp "$DIR/transcript.md" "$DIR/metadata.json" delivery/
           cp studio/MUSIC_CREDITS.md delivery/
           if [ -f "$DIR/layout.json" ]; then cp "$DIR/layout.json" delivery/; fi
@@ -203,6 +204,7 @@ jobs:
               gh release edit "$tag" --title "$TITLE"
             fi
             gh release upload "$tag" "$folder/$prefix.mp4" "$folder/$prefix-transcript.md" "$folder/$prefix-metadata.json" "$folder/$prefix-credits.md" --clobber
+            if [ -f "$folder/$prefix-cover.png" ]; then gh release upload "$tag" "$folder/$prefix-cover.png" --clobber; fi
             if jq -e '.audio_variants | index("voice_and_music")' "$folder/metadata.json" >/dev/null; then
               gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber
             elif gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix-voice.mp4"; then

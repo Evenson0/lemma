@@ -78,7 +78,7 @@ def build(args):
         width, height = height, width
     fps=30
     frame_w,frame_h=(8.0,8.0*16/9) if args.format=="vertical" else (8.0*16/9,8.0)
-    scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm"),"primes":("visual_proofs.py","PrimeFilm"),"monty":("visual_proofs.py","MontyFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
+    scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm"),"primes":("visual_proofs.py","PrimeFilm"),"monty":("visual_proofs.py","MontyFilm"),"positivity":("positivity.py","PositivityFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
     plan=[]; offset=0.0
     horizontal=args.format=="horizontal"
     portrait_audio=ep.get("instagram_audio","silent")
@@ -115,7 +115,7 @@ def build(args):
         if len(matches)!=1:
             raise SystemExit("Expected exactly one Manim video")
         visuals=matches[0]
-        if ep.get("renderer") in {"round_robin","randomness","primes","monty"} and not (out/"layout.json").is_file():raise RuntimeError("Layout checks did not complete")
+        if ep.get("renderer") in {"round_robin","randomness","primes","monty","positivity"} and not (out/"layout.json").is_file():raise RuntimeError("Layout checks did not complete")
     else:
         from preview import render
         visuals=render(plan,args.lang,out,width,height,fps)
@@ -168,6 +168,12 @@ def build(args):
     for index,b in enumerate(plan,1):
         run(ff,"-y","-v","error","-ss",f'{pos+b["seconds"]*.82:.3f}',"-i",final,"-frames:v","1","-vf","scale=480:-2",review/f"{index:02}.jpg")
         pos+=b["seconds"]
+    cover=ROOT/"studio"/"covers"/ep["id"]/(args.lang+"-"+args.format+".svg")
+    if cover.is_file():
+        run(require("rsvg-convert"),"-w",str(width),"-h",str(height),"-o",out/"cover.png",cover)
+        from PIL import Image
+        with Image.open(out/"cover.png") as img:
+            if img.size!=(width,height):raise RuntimeError("Incorrect cover dimensions")
     print(final)
 
 def main():

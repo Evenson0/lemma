@@ -35,7 +35,7 @@ def main():
                 dest=dest/slug/lang.upper()
                 dest.mkdir(parents=True,exist_ok=True)
                 base="silent.mp4" if meta.get("audio_variants")==["silent"] else "with_music.mp4"
-                pairs=[(".mp4",base),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                pairs=[(".mp4",base),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md"),("-cover.png","cover.png")]
                 if "voice_and_music" in meta.get("audio_variants",[]):pairs.append(("-voice.mp4","voice_and_music.mp4"))
                 for suffix,local in pairs:
                     item=assets.get(prefix+suffix)

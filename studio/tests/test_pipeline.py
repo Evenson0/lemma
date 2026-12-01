@@ -90,4 +90,12 @@ class StudioTests(unittest.TestCase):
         matrix=[[int((i,j) in edges) for j in range(4)] for i in range(4)]
         self.assertEqual([sum(row) for row in matrix],[3,1,1,1])
         self.assertEqual([sum(col) for col in zip(*matrix)],[0,2,2,2])
+    def test_positivity_example(self):
+        from fractions import Fraction
+        for c in (-1,0,1,2,3):
+            for x in (Fraction(-2),Fraction(-1),Fraction(0),Fraction(3,2)):
+                self.assertEqual(x*x+c+2*x,(x+1)**2+c-1)
+        ep=load_episode("005-polynomial-positivity")
+        self.assertEqual(ep["instagram_audio"],"silent")
+        self.assertTrue({"ends","touch","valley","rolle","contradiction","minimum"} <= {b["design"] for b in ep["instagram_beats"]})
 if __name__=="__main__":unittest.main()

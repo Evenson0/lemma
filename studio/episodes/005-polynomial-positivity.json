@@ -1,0 +1,390 @@
+{
+  "id": "005-polynomial-positivity",
+  "series": "Mathematical Workshop",
+  "topic": "analysis",
+  "title": {
+    "fr": "Pourquoi ce polynôme ne peut pas être négatif",
+    "en": "Why this polynomial can never be negative"
+  },
+  "description": {
+    "fr": "Une preuve graphique par les racines simples, une vallée négative et le théorème de Rolle, suivie d'une preuve par le minimum global.",
+    "en": "A visual proof using simple roots, a negative valley and Rolle's theorem, followed by a global-minimum argument."
+  },
+  "renderer": "positivity",
+  "instagram_audio": "silent",
+  "proof": {
+    "statement": {
+      "fr": "Soit f un polynôme à coefficients réels tel que f(x)+f'(x)>0 pour tout réel x. Démontrer que f(x)>0 pour tout réel x.",
+      "en": "Let f be a polynomial with real coefficients such that f(x)+f'(x)>0 for every real x. Prove that f(x)>0 for every real x."
+    },
+    "steps": [
+      {
+        "fr": "Si f est constant, f'=0 et l'hypothèse donne le résultat. Sinon, f et f+f' ont même degré et même coefficient dominant. La positivité stricte de f+f' impose un degré pair et un coefficient dominant positif. Ainsi f tend vers +∞ aux deux extrémités.",
+        "en": "If f is constant, f'=0 and the result follows. Otherwise f and f+f' share degree and leading coefficient. Strict positivity of f+f' forces an even degree and a positive leading coefficient. Therefore f tends to +∞ at both ends.",
+        "math": "\\lim_{x\\to\\pm\\infty} f(x)=+\\infty"
+      },
+      {
+        "fr": "Une racine multiple r vérifierait f(r)=f'(r)=0, ce qui contredit l'hypothèse. Toutes les racines réelles éventuelles sont simples.",
+        "en": "A multiple root r would satisfy f(r)=f'(r)=0, contradicting the assumption. All real roots, if any, are simple.",
+        "math": "f(r)+f'(r)=0"
+      },
+      {
+        "fr": "Supposons qu'il existe des racines. Comme f est positive aux deux extrémités et change de signe à chaque racine simple, il y en a un nombre pair. Entre les deux premières x₁ et x₂, f est strictement négative.",
+        "en": "Suppose roots exist. Since f is positive at both ends and changes sign at each simple root, there are an even number of them. Between the first two x₁ and x₂, f is strictly negative.",
+        "math": "f(x_1)=f(x_2)=0,\\quad f(x)<0\\ (x_1<x<x_2)"
+      },
+      {
+        "fr": "Par Rolle, il existe a dans cet intervalle avec f'(a)=0. Donc f(a)+f'(a)=f(a)<0, contradiction.",
+        "en": "By Rolle's theorem, there is a point a in that interval with f'(a)=0. Thus f(a)+f'(a)=f(a)<0, a contradiction.",
+        "math": "\\exists a\\in(x_1,x_2):\\ f'(a)=0"
+      },
+      {
+        "fr": "Il n'y a aucune racine réelle. La continuité et la positivité aux extrémités donnent le résultat.",
+        "en": "There are no real roots. Continuity and positivity at the ends give the conclusion.",
+        "math": "\\boxed{f(x)>0\\quad\\forall x\\in\\mathbb R}"
+      },
+      {
+        "fr": "Preuve alternative ajoutée : f atteint un minimum global m puisqu'elle est continue et tend vers +∞ aux deux extrémités. En m, f'(m)=0. L'hypothèse donne f(m)>0 et donc f(x)≥f(m)>0 partout.",
+        "en": "Added alternative proof: f attains a global minimum at m because it is continuous and tends to +∞ at both ends. At m, f'(m)=0. The assumption gives f(m)>0, hence f(x)≥f(m)>0 everywhere.",
+        "math": "f(x)\\geq f(m)=f(m)+f'(m)>0"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "01",
+      "design": "question",
+      "heading": {
+        "fr": "Une contrainte mystérieuse",
+        "en": "A mysterious constraint"
+      },
+      "formula": {
+        "fr": "Une contrainte mystérieuse",
+        "en": "A mysterious constraint"
+      },
+      "latex": "f(x)+f'(x)>0\\ \\Rightarrow\\ f(x)>0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Voici un défi de mon atelier mathématique. Un polynôme réel, ajouté à sa dérivée, est strictement positif en tout point. Est-ce que le polynôme lui-même pourrait descendre sous zéro ? La réponse est non. Voyons pourquoi, en dessinant les courbes.",
+        "en": "Here is a challenge from my mathematical workshop. A real polynomial plus its derivative is strictly positive everywhere. Could the polynomial itself dip below zero? The answer is no. Let's see why by drawing the curves."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "02",
+      "design": "ends",
+      "heading": {
+        "fr": "Les deux extrémités remontent",
+        "en": "Both ends rise"
+      },
+      "formula": {
+        "fr": "Les deux extrémités remontent",
+        "en": "Both ends rise"
+      },
+      "latex": "\\deg f' < \\deg f",
+      "visual": "equation",
+      "narration": {
+        "fr": "Si f est constant, sa dérivée est nulle et l'hypothèse donne immédiatement le résultat. Sinon, la dérivée a un degré plus petit. Ainsi f et f plus f prime ont le même terme dominant. Puisque le second est positif partout, son degré est pair et son coefficient dominant positif. Les deux extrémités de f tendent donc vers plus l'infini.",
+        "en": "If f is constant, its derivative is zero and the result is immediate. Otherwise, its derivative has lower degree. So f and f plus f prime share the leading term. Since the latter is positive everywhere, its degree is even and its leading coefficient positive. Both ends of f therefore tend to positive infinity."
+      },
+      "silent_seconds": 12
+    },
+    {
+      "id": "03",
+      "design": "touch",
+      "heading": {
+        "fr": "Une racine multiple est impossible",
+        "en": "A multiple root is impossible"
+      },
+      "formula": {
+        "fr": "Une racine multiple est impossible",
+        "en": "A multiple root is impossible"
+      },
+      "latex": "f(r)=f'(r)=0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Imaginons d'abord que la courbe touche l'axe horizontal en une racine multiple. La hauteur et la pente sont toutes les deux nulles. Leur somme vaut zéro, en contradiction avec l'hypothèse strictement positive. Toute racine réelle éventuelle est donc simple.",
+        "en": "First imagine that the curve touches the horizontal axis at a multiple root. Both height and slope are zero. Their sum is zero, contradicting strict positivity. Any real root must therefore be simple."
+      },
+      "silent_seconds": 9
+    },
+    {
+      "id": "04",
+      "design": "valley",
+      "heading": {
+        "fr": "Une vallée sous zéro",
+        "en": "A valley below zero"
+      },
+      "formula": {
+        "fr": "Une vallée sous zéro",
+        "en": "A valley below zero"
+      },
+      "latex": "f(x_1)=f(x_2)=0,\\quad f(x)<0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Supposons maintenant qu'il existe des racines réelles. Comme les deux extrémités sont positives et que toutes les racines sont simples, leur nombre est pair. Entre les deux premières racines, la courbe change de signe et devient négative. Nous allons utiliser cette vallée contre notre hypothèse.",
+        "en": "Now suppose there are real roots. Both ends are positive and every root is simple, so there are an even number of roots. Between the first two roots, the curve changes sign and becomes negative. We will use this valley against our assumption."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "05",
+      "design": "rolle",
+      "heading": {
+        "fr": "La tangente qui révèle tout",
+        "en": "The tangent that reveals everything"
+      },
+      "formula": {
+        "fr": "La tangente qui révèle tout",
+        "en": "The tangent that reveals everything"
+      },
+      "latex": "\\exists a\\in(x_1,x_2): f'(a)=0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Aux deux racines, la hauteur est la même : zéro. Le théorème de Rolle garantit un point entre elles où la pente est nulle. Une tangente horizontale apparaît dans la vallée. Mais la hauteur de ce point est strictement négative.",
+        "en": "At both roots the height is the same: zero. Rolle's theorem guarantees a point between them where the slope is zero. A horizontal tangent appears in the valley. But the height of this point is strictly negative."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "06",
+      "design": "contradiction",
+      "heading": {
+        "fr": "La hauteur gagne",
+        "en": "The contradiction"
+      },
+      "formula": {
+        "fr": "La hauteur gagne",
+        "en": "The contradiction"
+      },
+      "latex": "f(a)+f'(a)=f(a)<0",
+      "visual": "equation",
+      "narration": {
+        "fr": "À ce point, la somme de la hauteur et de la pente est simplement la hauteur, négative. Impossible, car la somme devait être positive partout. Il n'existe donc aucune racine réelle. Comme le polynôme est positif aux extrémités, la continuité l'empêche de devenir négatif ou nul.",
+        "en": "At this point, height plus slope is simply the negative height. Impossible, because the sum was required to be positive everywhere. There are no real roots. Since the polynomial is positive at the ends, continuity prevents it from becoming negative or zero."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "07",
+      "design": "minimum",
+      "heading": {
+        "fr": "Un raccourci : le minimum global",
+        "en": "A shortcut: the global minimum"
+      },
+      "formula": {
+        "fr": "Un raccourci : le minimum global",
+        "en": "A shortcut: the global minimum"
+      },
+      "latex": "f'(m)=0\\ \\Rightarrow\\ f(m)>0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Il existe même un raccourci. Puisque f tend vers plus l'infini aux deux extrémités, il atteint un minimum global en un point m. En ce point, sa dérivée est nulle. L'hypothèse donne f de m strictement positif. Et chaque valeur de f est au moins aussi grande que ce minimum. Voilà une deuxième preuve, sans compter les racines.",
+        "en": "There is even a shortcut. Since f tends to positive infinity at both ends, it attains a global minimum at some m. At that point its derivative is zero. The assumption gives f of m strictly positive. Every value of f is at least this minimum. Here is a second proof, without counting roots."
+      },
+      "silent_seconds": 9
+    },
+    {
+      "id": "08",
+      "design": "example",
+      "heading": {
+        "fr": "Teste l'idée sur une parabole",
+        "en": "Test it on a parabola"
+      },
+      "formula": {
+        "fr": "Teste l'idée sur une parabole",
+        "en": "Test it on a parabola"
+      },
+      "latex": "f(x)=x^2+c,\\quad f(x)+f'(x)=(x+1)^2+c-1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Prenons la famille x carré plus c. Sa somme avec sa dérivée vaut x plus un au carré, plus c moins un. La condition est donc exactement c strictement supérieur à un. En déplaçant les deux paraboles vers le haut, on voit que lorsque la seconde est strictement positive partout, la première l'est aussi. Ce n'est qu'un exemple : la preuve précédente vaut pour tout polynôme réel.",
+        "en": "Take the family x squared plus c. Adding its derivative gives x plus one squared, plus c minus one. The condition is precisely c greater than one. As we move the two parabolas upward, we see that when the second is strictly positive everywhere, so is the first. This is an example; our proof works for every real polynomial."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "09",
+      "design": "end",
+      "heading": {
+        "fr": "La courbe ne peut pas descendre",
+        "en": "The curve cannot dip below zero"
+      },
+      "formula": {
+        "fr": "La courbe ne peut pas descendre",
+        "en": "The curve cannot dip below zero"
+      },
+      "latex": "\\boxed{f(x)>0\\quad \\forall x\\in\\mathbb R}",
+      "visual": "equation",
+      "narration": {
+        "fr": "Une simple condition sur la hauteur et la pente impose une propriété globale à toute la courbe. C'est la beauté du théorème de Rolle et du minimum. Un problème, deux preuves, une seule idée géométrique.",
+        "en": "A simple condition on height and slope imposes a global property on the entire curve. That is the beauty of Rolle's theorem and the minimum. One problem, two proofs, one geometric idea."
+      },
+      "silent_seconds": 5
+    }
+  ],
+  "instagram_beats": [
+    {
+      "id": "01",
+      "design": "question",
+      "heading": {
+        "fr": "Une contrainte mystérieuse",
+        "en": "A mysterious constraint"
+      },
+      "formula": {
+        "fr": "Une contrainte mystérieuse",
+        "en": "A mysterious constraint"
+      },
+      "latex": "f(x)+f'(x)>0\\ \\Rightarrow\\ f(x)>0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Voici un défi de mon atelier mathématique. Un polynôme réel, ajouté à sa dérivée, est strictement positif en tout point. Est-ce que le polynôme lui-même pourrait descendre sous zéro ? La réponse est non. Voyons pourquoi, en dessinant les courbes.",
+        "en": "Here is a challenge from my mathematical workshop. A real polynomial plus its derivative is strictly positive everywhere. Could the polynomial itself dip below zero? The answer is no. Let's see why by drawing the curves."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "02",
+      "design": "ends",
+      "heading": {
+        "fr": "Les deux extrémités remontent",
+        "en": "Both ends rise"
+      },
+      "formula": {
+        "fr": "Les deux extrémités remontent",
+        "en": "Both ends rise"
+      },
+      "latex": "\\deg f' < \\deg f",
+      "visual": "equation",
+      "narration": {
+        "fr": "Si f est constant, sa dérivée est nulle et l'hypothèse donne immédiatement le résultat. Sinon, la dérivée a un degré plus petit. Ainsi f et f plus f prime ont le même terme dominant. Puisque le second est positif partout, son degré est pair et son coefficient dominant positif. Les deux extrémités de f tendent donc vers plus l'infini.",
+        "en": "If f is constant, its derivative is zero and the result is immediate. Otherwise, its derivative has lower degree. So f and f plus f prime share the leading term. Since the latter is positive everywhere, its degree is even and its leading coefficient positive. Both ends of f therefore tend to positive infinity."
+      },
+      "silent_seconds": 12
+    },
+    {
+      "id": "03",
+      "design": "touch",
+      "heading": {
+        "fr": "Une racine multiple est impossible",
+        "en": "A multiple root is impossible"
+      },
+      "formula": {
+        "fr": "Une racine multiple est impossible",
+        "en": "A multiple root is impossible"
+      },
+      "latex": "f(r)=f'(r)=0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Imaginons d'abord que la courbe touche l'axe horizontal en une racine multiple. La hauteur et la pente sont toutes les deux nulles. Leur somme vaut zéro, en contradiction avec l'hypothèse strictement positive. Toute racine réelle éventuelle est donc simple.",
+        "en": "First imagine that the curve touches the horizontal axis at a multiple root. Both height and slope are zero. Their sum is zero, contradicting strict positivity. Any real root must therefore be simple."
+      },
+      "silent_seconds": 9
+    },
+    {
+      "id": "04",
+      "design": "valley",
+      "heading": {
+        "fr": "Une vallée sous zéro",
+        "en": "A valley below zero"
+      },
+      "formula": {
+        "fr": "Une vallée sous zéro",
+        "en": "A valley below zero"
+      },
+      "latex": "f(x_1)=f(x_2)=0,\\quad f(x)<0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Supposons maintenant qu'il existe des racines réelles. Comme les deux extrémités sont positives et que toutes les racines sont simples, leur nombre est pair. Entre les deux premières racines, la courbe change de signe et devient négative. Nous allons utiliser cette vallée contre notre hypothèse.",
+        "en": "Now suppose there are real roots. Both ends are positive and every root is simple, so there are an even number of roots. Between the first two roots, the curve changes sign and becomes negative. We will use this valley against our assumption."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "05",
+      "design": "rolle",
+      "heading": {
+        "fr": "La tangente qui révèle tout",
+        "en": "The tangent that reveals everything"
+      },
+      "formula": {
+        "fr": "La tangente qui révèle tout",
+        "en": "The tangent that reveals everything"
+      },
+      "latex": "\\exists a\\in(x_1,x_2): f'(a)=0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Aux deux racines, la hauteur est la même : zéro. Le théorème de Rolle garantit un point entre elles où la pente est nulle. Une tangente horizontale apparaît dans la vallée. Mais la hauteur de ce point est strictement négative.",
+        "en": "At both roots the height is the same: zero. Rolle's theorem guarantees a point between them where the slope is zero. A horizontal tangent appears in the valley. But the height of this point is strictly negative."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "06",
+      "design": "contradiction",
+      "heading": {
+        "fr": "La hauteur gagne",
+        "en": "The contradiction"
+      },
+      "formula": {
+        "fr": "La hauteur gagne",
+        "en": "The contradiction"
+      },
+      "latex": "f(a)+f'(a)=f(a)<0",
+      "visual": "equation",
+      "narration": {
+        "fr": "À ce point, la somme de la hauteur et de la pente est simplement la hauteur, négative. Impossible, car la somme devait être positive partout. Il n'existe donc aucune racine réelle. Comme le polynôme est positif aux extrémités, la continuité l'empêche de devenir négatif ou nul.",
+        "en": "At this point, height plus slope is simply the negative height. Impossible, because the sum was required to be positive everywhere. There are no real roots. Since the polynomial is positive at the ends, continuity prevents it from becoming negative or zero."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "07",
+      "design": "minimum",
+      "heading": {
+        "fr": "Un raccourci : le minimum global",
+        "en": "A shortcut: the global minimum"
+      },
+      "formula": {
+        "fr": "Un raccourci : le minimum global",
+        "en": "A shortcut: the global minimum"
+      },
+      "latex": "f'(m)=0\\ \\Rightarrow\\ f(m)>0",
+      "visual": "equation",
+      "narration": {
+        "fr": "Il existe même un raccourci. Puisque f tend vers plus l'infini aux deux extrémités, il atteint un minimum global en un point m. En ce point, sa dérivée est nulle. L'hypothèse donne f de m strictement positif. Et chaque valeur de f est au moins aussi grande que ce minimum. Voilà une deuxième preuve, sans compter les racines.",
+        "en": "There is even a shortcut. Since f tends to positive infinity at both ends, it attains a global minimum at some m. At that point its derivative is zero. The assumption gives f of m strictly positive. Every value of f is at least this minimum. Here is a second proof, without counting roots."
+      },
+      "silent_seconds": 9
+    },
+    {
+      "id": "09",
+      "design": "end",
+      "heading": {
+        "fr": "La courbe ne peut pas descendre",
+        "en": "The curve cannot dip below zero"
+      },
+      "formula": {
+        "fr": "La courbe ne peut pas descendre",
+        "en": "The curve cannot dip below zero"
+      },
+      "latex": "\\boxed{f(x)>0\\quad \\forall x\\in\\mathbb R}",
+      "visual": "equation",
+      "narration": {
+        "fr": "Une simple condition sur la hauteur et la pente impose une propriété globale à toute la courbe. C'est la beauté du théorème de Rolle et du minimum. Un problème, deux preuves, une seule idée géométrique.",
+        "en": "A simple condition on height and slope imposes a global property on the entire curve. That is the beauty of Rolle's theorem and the minimum. One problem, two proofs, one geometric idea."
+      },
+      "silent_seconds": 5
+    }
+  ],
+  "references": [
+    {
+      "title": "Mathematical Workshop #5 — original proof, April 24, 2026",
+      "url": "https://evenson0.github.io/workshop/5/"
+    },
+    {
+      "title": "OpenStax Calculus 1 — The Mean Value Theorem (Rolle's theorem)",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    }
+  ]
+}

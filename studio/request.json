@@ -1,14 +1,11 @@
 {
   "episodes": [
-    "001-round-robin",
-    "002-infinitely-many-primes",
-    "003-monty-hall",
-    "004-beauty-of-randomness"
+    "005-polynomial-positivity"
   ],
   "language": "both",
   "format": "horizontal",
   "quality": "final",
   "renderer": "manim",
-  "request_id": "minimal-lemma-wordmark-no-public-episode-numbers",
+  "request_id": "workshop5-polynomial-rolle-visual-proof-with-covers",
   "instagram": true
 }

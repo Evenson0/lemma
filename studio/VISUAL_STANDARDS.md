@@ -19,3 +19,6 @@ All four catalogue episodes use CMU Serif and silent-by-default native portrait.
 
 ## Public identity
 Only `LEMMA` appears as a small, discreet upper-left wordmark in all active films and cover art. Public episode headings and release titles use the actual mathematical title. Technical IDs and stable paths/tags remain unchanged.
+
+## Polynomial positivity
+Workshop #5, fifth problem (https://evenson0.github.io/workshop/5/): original simple-root / Rolle argument, constant case made explicit, alternative global-minimum proof identified separately. Example curves are schematic candidates and never asserted to satisfy the hypothesis. Custom native horizontal FR/EN and portrait EN covers, SVG source and PNG export, unnumbered wordmark.
