@@ -20,3 +20,5 @@ exclude:
   - studio/soundtrack.py
 
   - studio/archive_releases.py
+
+  - studio/randomness.py

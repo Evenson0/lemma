@@ -72,7 +72,7 @@ def build(args):
     if args.format == "vertical":
         width, height = height, width
     fps=30
-    cinematic = ep.get("renderer") == "round_robin"
+    scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
     plan=[]; offset=0.0
     horizontal=args.format=="horizontal"
     if horizontal:
@@ -98,7 +98,7 @@ def build(args):
     if args.renderer=="manim":
         run(sys.executable,"-m","manim","--renderer","cairo","--format","mp4",
             "-r",f"{width},{height}","--fps",str(fps),"--disable_caching",
-            "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/("round_robin.py" if cinematic else "scene.py")),"RoundRobinFilm" if cinematic else "LemmaEpisode",env=env,cwd=ROOT)
+            "--media_dir",str(out/"media"),"-o","lemma-visuals",str(ROOT/"studio"/scene_file),scene_class,env=env,cwd=ROOT)
         matches=list((out/"media").rglob("lemma-visuals.mp4"))
         if len(matches)!=1:
             raise SystemExit("Expected exactly one Manim video")

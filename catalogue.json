@@ -48,6 +48,22 @@
       "formula": "1\\qquad 2\\qquad 3",
       "release": "episode-003-monty-hall",
       "month": "2026-11"
+    },
+    {
+      "id": "004-beauty-of-randomness",
+      "series": "Visual Mathematics",
+      "topic": "probability",
+      "title": {
+        "fr": "La beauté du hasard",
+        "en": "The Beauty of Randomness"
+      },
+      "description": {
+        "fr": "D'une pièce de monnaie à la loi normale : les mêmes trajectoires révèlent des lois différentes selon l'échelle d'observation.",
+        "en": "From a fair coin to the normal curve: the same paths reveal different laws at different scales."
+      },
+      "formula": "S_n/\\sqrt n\\Rightarrow\\mathcal N(0,1)",
+      "release": "episode-004-beauty-of-randomness",
+      "month": "2026-11"
     }
   ]
 }

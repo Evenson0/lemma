@@ -35,4 +35,15 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(sum(x*x for x in losses),12)
         self.assertEqual(sum(x**3 for x in wins),30)
         self.assertEqual(sum(x**3 for x in losses),24)
+    def test_fair_walk_moments(self):
+        from itertools import product
+        from fractions import Fraction
+        for n in range(1,9):
+            sums=[sum(x) for x in product((-1,1),repeat=n)]
+            self.assertEqual(Fraction(sum(s*s for s in sums),len(sums)),n)
+            self.assertEqual(Fraction(sum(s**4 for s in sums),len(sums)),3*n*n-2*n)
+    def test_randomness_manifest(self):
+        ep=load_episode("004-beauty-of-randomness")
+        self.assertEqual(ep["renderer"],"randomness")
+        self.assertTrue(all(b["design"] for b in ep["instagram_beats"]))
 if __name__=="__main__":unittest.main()

@@ -1,13 +1,11 @@
 {
   "episodes": [
-    "001-round-robin",
-    "002-infinitely-many-primes",
-    "003-monty-hall"
+    "004-beauty-of-randomness"
   ],
   "language": "both",
   "format": "horizontal",
   "quality": "final",
   "renderer": "manim",
-  "request_id": "clean-dual-audio-all",
+  "request_id": "beauty-of-randomness-004",
   "instagram": true
 }

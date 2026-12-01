@@ -1,0 +1,353 @@
+{
+  "id": "004-beauty-of-randomness",
+  "series": "Visual Mathematics",
+  "topic": "probability",
+  "renderer": "randomness",
+  "title": {
+    "fr": "La beauté du hasard",
+    "en": "The Beauty of Randomness"
+  },
+  "description": {
+    "fr": "D'une pièce de monnaie à la loi normale : les mêmes trajectoires révèlent des lois différentes selon l'échelle d'observation.",
+    "en": "From a fair coin to the normal curve: the same paths reveal different laws at different scales."
+  },
+  "beats": [
+    {
+      "id": "01",
+      "design": "walk",
+      "visual": "equation",
+      "heading": {
+        "fr": "Un pas, puis un autre",
+        "en": "One step, then another"
+      },
+      "formula": {
+        "fr": "Un pas, puis un autre",
+        "en": "One step, then another"
+      },
+      "latex": "X_i\\in\\{-1,+1\\}",
+      "narration": {
+        "fr": "Imagine une pièce parfaitement équilibrée. À chaque lancer, nous avançons d'un pas à droite pour pile, ou à gauche pour face. Aucun pas ne connaît le précédent. Et pourtant, à partir de cette règle minuscule, des lois étonnantes vont émerger.",
+        "en": "Imagine a perfectly fair coin. With each toss, we take a step right for heads, or left for tails. No step knows the previous one. Yet from this tiny rule, astonishing mathematical laws will emerge."
+      }
+    },
+    {
+      "id": "02",
+      "design": "ensemble",
+      "visual": "equation",
+      "heading": {
+        "fr": "Une foule de trajectoires",
+        "en": "A crowd of paths"
+      },
+      "formula": {
+        "fr": "Une foule de trajectoires",
+        "en": "A crowd of paths"
+      },
+      "latex": "S_n=\\sum_{i=1}^nX_i",
+      "narration": {
+        "fr": "Une seule trajectoire est difficile à prévoir. Faisons maintenant partir plusieurs marcheurs du même point. Chacun reçoit sa propre suite de lancers indépendants. Leurs chemins se séparent, se croisent, parfois se retrouvent. Mais la foule possède une forme : elle s'élargit autour de zéro.",
+        "en": "One trajectory is hard to predict. Now start many walkers at the same point. Each receives its own independent coin tosses. Their paths separate, cross, and sometimes meet again. But the crowd has a shape: it spreads around zero."
+      }
+    },
+    {
+      "id": "03",
+      "design": "diffusion",
+      "visual": "equation",
+      "heading": {
+        "fr": "La distance typique grandit",
+        "en": "The typical distance grows"
+      },
+      "formula": {
+        "fr": "La distance typique grandit",
+        "en": "The typical distance grows"
+      },
+      "latex": "\\sqrt{\\mathbb E[S_n^2]}=\\sqrt n",
+      "narration": {
+        "fr": "Quelle est la taille de cette dispersion ? Chaque pas a une moyenne nulle et une variance égale à un. Grâce à l'indépendance, les variances s'additionnent. Après cent pas, l'écart type est dix. Après quatre cents pas, il est vingt. Multiplier le temps par quatre ne fait que doubler la dispersion typique.",
+        "en": "What is the size of this spread? Each step has mean zero and variance one. Independence makes the variances add. After one hundred steps the standard deviation is ten. After four hundred steps it is twenty. Multiplying time by four only doubles the typical spread."
+      }
+    },
+    {
+      "id": "04",
+      "design": "relative",
+      "visual": "equation",
+      "heading": {
+        "fr": "Le paradoxe des deux échelles",
+        "en": "The paradox of two scales"
+      },
+      "formula": {
+        "fr": "Le paradoxe des deux échelles",
+        "en": "The paradox of two scales"
+      },
+      "latex": "\\frac{S_n}{n}=2\\frac{H_n}{n}-1",
+      "narration": {
+        "fr": "Regardons les mêmes lancers autrement. Le nombre de piles moins le nombre de faces peut devenir grand. Mais divisons cette différence par le nombre total de lancers. Les fluctuations relatives deviennent petites. Ce n'est pas que la pièce corrige le passé. Elle n'a pas de mémoire. C'est notre changement d'échelle qui révèle la régularité.",
+        "en": "Look at the same tosses differently. The number of heads minus the number of tails can become large. But divide that difference by the total number of tosses. Relative fluctuations become small. The coin is not correcting the past. It has no memory. Our change of scale reveals the regularity."
+      }
+    },
+    {
+      "id": "05",
+      "design": "lln",
+      "visual": "equation",
+      "heading": {
+        "fr": "Pourquoi la moyenne se stabilise",
+        "en": "Why the average stabilizes"
+      },
+      "formula": {
+        "fr": "Pourquoi la moyenne se stabilise",
+        "en": "Why the average stabilizes"
+      },
+      "latex": "\\operatorname{Var}(S_n/n)=1/n",
+      "narration": {
+        "fr": "Voici une preuve, et pas seulement une expérience. La variance de la somme vaut n. Diviser la somme par n divise la variance par n au carré. La variance de la moyenne vaut donc un sur n. L'inégalité de Bienaymé Tchebychev borne la probabilité d'un écart supérieur à epsilon par un sur n epsilon au carré. Cette borne tend vers zéro. C'est la loi faible des grands nombres.",
+        "en": "Here is a proof, not just an experiment. The variance of the sum is n. Dividing the sum by n divides its variance by n squared. So the variance of the average is one over n. Chebyshev's inequality bounds the probability of a deviation larger than epsilon by one over n epsilon squared. That bound tends to zero. This is the weak law of large numbers."
+      }
+    },
+    {
+      "id": "06",
+      "design": "binomial",
+      "visual": "equation",
+      "heading": {
+        "fr": "Compter les chemins",
+        "en": "Counting the paths"
+      },
+      "formula": {
+        "fr": "Compter les chemins",
+        "en": "Counting the paths"
+      },
+      "latex": "\\mathbb P(S_n=2k-n)=2^{-n}\\binom nk",
+      "narration": {
+        "fr": "Maintenant, oublions la trajectoire et regardons seulement son point d'arrivée. Pour arriver à une position donnée, il faut un certain nombre de pas positifs. L'ordre de ces pas peut varier. Tous les chemins ont la même probabilité, et le coefficient binomial compte ceux qui aboutissent au même endroit. Les positions du milieu possèdent beaucoup plus de chemins que les extrêmes.",
+        "en": "Now forget the path and look only at its endpoint. To finish at a given position, we need a certain number of positive steps. Their order may vary. Every path is equally likely, and the binomial coefficient counts those ending in the same place. The middle positions have far more paths than the extremes."
+      }
+    },
+    {
+      "id": "07",
+      "design": "normal",
+      "visual": "equation",
+      "heading": {
+        "fr": "La naissance d'une cloche",
+        "en": "The birth of a bell"
+      },
+      "formula": {
+        "fr": "La naissance d'une cloche",
+        "en": "The birth of a bell"
+      },
+      "latex": "\\frac{S_n}{\\sqrt n}\\xrightarrow{\\ d\\ }\\mathcal N(0,1)",
+      "narration": {
+        "fr": "Pour observer la forme des fluctuations sans qu'elles s'étalent à l'infini, divisons cette fois la somme par la racine carrée de n. Les barres exactes de la loi binomiale se rapprochent d'une courbe normale. C'est le théorème central limite. Il décrit une convergence en distribution, non une convergence de chaque trajectoire. La loi des grands nombres et le théorème central limite regardent le même hasard à deux échelles différentes.",
+        "en": "To see the shape of fluctuations without letting them spread forever, divide the sum by the square root of n this time. The exact binomial bars approach a normal curve. This is the central limit theorem. It describes convergence in distribution, not convergence of each individual trajectory. The law of large numbers and central limit theorem view the same randomness at two different scales."
+      }
+    },
+    {
+      "id": "08",
+      "design": "dimension",
+      "visual": "equation",
+      "heading": {
+        "fr": "Et si l'espace changeait ?",
+        "en": "What if space changed?"
+      },
+      "formula": {
+        "fr": "Et si l'espace changeait ?",
+        "en": "What if space changed?"
+      },
+      "latex": "d=1,2:\\ \\mathrm{recurrent};\\quad d\\geq3:\\ \\mathrm{transient}",
+      "narration": {
+        "fr": "Une dernière surprise. Sur une grille à deux dimensions, un marcheur qui choisit uniformément ses quatre directions revient presque sûrement à son point de départ. Sur un réseau à trois dimensions, avec six directions, il existe une probabilité positive de ne jamais revenir. C'est le théorème de Pólya. Ces traces finies ne constituent pas une preuve. Elles nous font découvrir la question : comment la géométrie transforme-t-elle le hasard ?",
+        "en": "One final surprise. On a two-dimensional grid, a walker choosing uniformly among four directions almost surely returns to its starting point. On a three-dimensional lattice with six directions, there is a positive probability of never returning. This is Pólya's theorem. These finite traces are not a proof. They reveal the question: how does geometry transform randomness?"
+      }
+    },
+    {
+      "id": "09",
+      "design": "end",
+      "visual": "equation",
+      "heading": {
+        "fr": "L'ordre qui émerge du hasard",
+        "en": "Order emerging from randomness"
+      },
+      "formula": {
+        "fr": "L'ordre qui émerge du hasard",
+        "en": "Order emerging from randomness"
+      },
+      "latex": "\\frac{S_n}{n}\\to0,\\qquad\\frac{S_n}{\\sqrt n}\\Rightarrow\\mathcal N(0,1)",
+      "narration": {
+        "fr": "Rien n'a changé dans la pièce. Ce qui a changé, c'est notre regard. À l'échelle individuelle, une trajectoire imprévisible. À l'échelle collective, une loi de dispersion, une moyenne stable, et une distribution universelle. Le hasard n'est pas l'absence de mathématiques. C'est l'un des lieux où elles révèlent leur puissance.",
+        "en": "Nothing changed in the coin. What changed was our perspective. At the individual scale, an unpredictable path. At the collective scale, a law of spread, a stable average, and a universal distribution under the right conditions. Randomness is not the absence of mathematics. It is one of the places where mathematics reveals its power."
+      }
+    }
+  ],
+  "instagram_beats": [
+    {
+      "id": "01",
+      "design": "walk",
+      "visual": "equation",
+      "heading": {
+        "fr": "Un pas, puis un autre",
+        "en": "One step, then another"
+      },
+      "formula": {
+        "fr": "Un pas, puis un autre",
+        "en": "One step, then another"
+      },
+      "latex": "X_i\\in\\{-1,+1\\}",
+      "narration": {
+        "fr": "Imagine une pièce parfaitement équilibrée. À chaque lancer, nous avançons d'un pas à droite pour pile, ou à gauche pour face. Aucun pas ne connaît le précédent. Et pourtant, à partir de cette règle minuscule, des lois étonnantes vont émerger.",
+        "en": "Imagine a perfectly fair coin. With each toss, we take a step right for heads, or left for tails. No step knows the previous one. Yet from this tiny rule, astonishing mathematical laws will emerge."
+      }
+    },
+    {
+      "id": "02",
+      "design": "ensemble",
+      "visual": "equation",
+      "heading": {
+        "fr": "Une foule de trajectoires",
+        "en": "A crowd of paths"
+      },
+      "formula": {
+        "fr": "Une foule de trajectoires",
+        "en": "A crowd of paths"
+      },
+      "latex": "S_n=\\sum_{i=1}^nX_i",
+      "narration": {
+        "fr": "Une seule trajectoire est difficile à prévoir. Faisons maintenant partir plusieurs marcheurs du même point. Chacun reçoit sa propre suite de lancers indépendants. Leurs chemins se séparent, se croisent, parfois se retrouvent. Mais la foule possède une forme : elle s'élargit autour de zéro.",
+        "en": "One trajectory is hard to predict. Now start many walkers at the same point. Each receives its own independent coin tosses. Their paths separate, cross, and sometimes meet again. But the crowd has a shape: it spreads around zero."
+      }
+    },
+    {
+      "id": "03",
+      "design": "diffusion",
+      "visual": "equation",
+      "heading": {
+        "fr": "La distance typique grandit",
+        "en": "The typical distance grows"
+      },
+      "formula": {
+        "fr": "La distance typique grandit",
+        "en": "The typical distance grows"
+      },
+      "latex": "\\sqrt{\\mathbb E[S_n^2]}=\\sqrt n",
+      "narration": {
+        "fr": "Quelle est la taille de cette dispersion ? Chaque pas a une moyenne nulle et une variance égale à un. Grâce à l'indépendance, les variances s'additionnent. Après cent pas, l'écart type est dix. Après quatre cents pas, il est vingt. Multiplier le temps par quatre ne fait que doubler la dispersion typique.",
+        "en": "What is the size of this spread? Each step has mean zero and variance one. Independence makes the variances add. After one hundred steps the standard deviation is ten. After four hundred steps it is twenty. Multiplying time by four only doubles the typical spread."
+      }
+    },
+    {
+      "id": "04",
+      "design": "relative",
+      "visual": "equation",
+      "heading": {
+        "fr": "Le paradoxe des deux échelles",
+        "en": "The paradox of two scales"
+      },
+      "formula": {
+        "fr": "Le paradoxe des deux échelles",
+        "en": "The paradox of two scales"
+      },
+      "latex": "\\frac{S_n}{n}=2\\frac{H_n}{n}-1",
+      "narration": {
+        "fr": "Regardons les mêmes lancers autrement. Le nombre de piles moins le nombre de faces peut devenir grand. Mais divisons cette différence par le nombre total de lancers. Les fluctuations relatives deviennent petites. Ce n'est pas que la pièce corrige le passé. Elle n'a pas de mémoire. C'est notre changement d'échelle qui révèle la régularité.",
+        "en": "Look at the same tosses differently. The number of heads minus the number of tails can become large. But divide that difference by the total number of tosses. Relative fluctuations become small. The coin is not correcting the past. It has no memory. Our change of scale reveals the regularity."
+      }
+    },
+    {
+      "id": "07",
+      "design": "normal",
+      "visual": "equation",
+      "heading": {
+        "fr": "La naissance d'une cloche",
+        "en": "The birth of a bell"
+      },
+      "formula": {
+        "fr": "La naissance d'une cloche",
+        "en": "The birth of a bell"
+      },
+      "latex": "\\frac{S_n}{\\sqrt n}\\xrightarrow{\\ d\\ }\\mathcal N(0,1)",
+      "narration": {
+        "fr": "Pour observer la forme des fluctuations sans qu'elles s'étalent à l'infini, divisons cette fois la somme par la racine carrée de n. Les barres exactes de la loi binomiale se rapprochent d'une courbe normale. C'est le théorème central limite. Il décrit une convergence en distribution, non une convergence de chaque trajectoire. La loi des grands nombres et le théorème central limite regardent le même hasard à deux échelles différentes.",
+        "en": "To see the shape of fluctuations without letting them spread forever, divide the sum by the square root of n this time. The exact binomial bars approach a normal curve. This is the central limit theorem. It describes convergence in distribution, not convergence of each individual trajectory. The law of large numbers and central limit theorem view the same randomness at two different scales."
+      }
+    },
+    {
+      "id": "09",
+      "design": "end",
+      "visual": "equation",
+      "heading": {
+        "fr": "L'ordre qui émerge du hasard",
+        "en": "Order emerging from randomness"
+      },
+      "formula": {
+        "fr": "L'ordre qui émerge du hasard",
+        "en": "Order emerging from randomness"
+      },
+      "latex": "\\frac{S_n}{n}\\to0,\\qquad\\frac{S_n}{\\sqrt n}\\Rightarrow\\mathcal N(0,1)",
+      "narration": {
+        "fr": "Rien n'a changé dans la pièce. Ce qui a changé, c'est notre regard. À l'échelle individuelle, une trajectoire imprévisible. À l'échelle collective, une loi de dispersion, une moyenne stable, et une distribution universelle. Le hasard n'est pas l'absence de mathématiques. C'est l'un des lieux où elles révèlent leur puissance.",
+        "en": "Nothing changed in the coin. What changed was our perspective. At the individual scale, an unpredictable path. At the collective scale, a law of spread, a stable average, and a universal distribution under the right conditions. Randomness is not the absence of mathematics. It is one of the places where mathematics reveals its power."
+      }
+    }
+  ],
+  "proof": {
+    "statement": {
+      "fr": "Soient X₁, X₂, … indépendantes, valant +1 ou −1 avec probabilité 1/2. Posons Sₙ = X₁ + … + Xₙ. Expliquer pourquoi Sₙ/n converge vers zéro, tandis que Sₙ/√n converge en loi vers une normale standard.",
+      "en": "Let X₁, X₂, … be independent fair ±1 variables, and Sₙ = X₁ + … + Xₙ. Explain why Sₙ/n converges to zero, while Sₙ/√n converges in distribution to a standard normal."
+    },
+    "steps": [
+      {
+        "fr": "Chaque pas est centré, de variance un. Les termes croisés sont nuls par indépendance.",
+        "en": "Each step is centered with variance one. Cross terms vanish by independence.",
+        "math": "\\mathbb E[S_n]=0,\\quad\\mathbb E[S_n^2]=n"
+      },
+      {
+        "fr": "La variance de la moyenne diminue comme l'inverse du nombre de pas. Tchebychev donne la loi faible.",
+        "en": "The variance of the mean decreases inversely with the number of steps. Chebyshev gives the weak law.",
+        "math": "\\mathbb P(|S_n/n|\\geq\\varepsilon)\\leq\\frac{1}{n\\varepsilon^2}\\to0"
+      },
+      {
+        "fr": "Dans ce modèle particulier, on peut même prouver la loi forte. Dans le développement de Sₙ⁴, seules les puissances paires survivent.",
+        "en": "In this particular model we can even prove the strong law. Only even powers survive in the expansion of Sₙ⁴.",
+        "math": "\\mathbb E[S_n^4]=n+6\\binom n2=3n^2-2n"
+      },
+      {
+        "fr": "Par Markov, la somme des probabilités de dépasser un seuil fixé est finie. Borel-Cantelli, appliqué aux seuils 1/m pour tout entier m ≥ 1, donne la convergence presque sûre.",
+        "en": "By Markov, the sum of probabilities of exceeding any fixed threshold is finite. Borel–Cantelli applied to thresholds 1/m for all positive integers m gives almost-sure convergence.",
+        "math": "\\sum_{n\\ge1}\\mathbb P(|S_n/n|\\ge\\varepsilon)\\le\\frac{3}{\\varepsilon^4}\\sum_{n\\ge1}\\frac1{n^2}<\\infty"
+      },
+      {
+        "fr": "La distribution exacte s'obtient en comptant les k pas positifs parmi n. Les barres du film sont les probabilités exactes, divisées par leur largeur après normalisation.",
+        "en": "The exact distribution counts the k positive steps among n. Film bars are exact probabilities divided by their width after rescaling.",
+        "math": "\\mathbb P(S_n=2k-n)=2^{-n}\\binom nk,\\quad 0\\le k\\le n"
+      },
+      {
+        "fr": "Pour démontrer le TCL dans ce cas, calculons la fonction caractéristique. Le développement de cosinus puis le théorème de continuité de Lévy donnent la convergence en loi.",
+        "en": "To prove the CLT in this case, compute the characteristic function. The expansion of cosine and Lévy's continuity theorem imply convergence in distribution.",
+        "math": "\\mathbb E[e^{itS_n/\\sqrt n}]=\\cos(t/\\sqrt n)^n\\longrightarrow e^{-t^2/2}"
+      },
+      {
+        "fr": "La récurrence dépend de la dimension. Pour la marche simple symétrique sur Z^d, la probabilité de retour au temps 2n est d'ordre n^{-d/2}. La série des probabilités de retour diverge exactement pour d ≤ 2 ; le critère de récurrence des chaînes de Markov conclut. L'estimation asymptotique est un résultat cité, non démontré dans le film.",
+        "en": "Recurrence depends on dimension. For simple symmetric walk on Z^d, the probability of return at time 2n is of order n^{-d/2}. The return probability series diverges precisely for d ≤ 2; the Markov-chain recurrence criterion concludes. The asymptotic estimate is cited, not proved in the film.",
+        "math": "\\mathbb P(S_{2n}^{(d)}=0)\\asymp n^{-d/2}"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Seeing Theory — Brown University, probability distributions",
+      "url": "https://seeing-theory.brown.edu/probability-distributions/index.html"
+    },
+    {
+      "title": "YTLab — Explore the Law of Large Numbers",
+      "url": "https://ytlab.kmu.edu.tw/learn/law-of-large-numbers/"
+    },
+    {
+      "title": "Henk Tijms — Understanding Probability: law of large numbers and simulation",
+      "url": "https://doi.org/10.1017/CBO9781139206990.004"
+    },
+    {
+      "title": "David Levin & Yuval Peres — Pólya's theorem on random walks via Pólya's urn",
+      "url": "https://pages.uoregon.edu/dlevin/polya.pdf"
+    },
+    {
+      "title": "Jonathan Novak — Pólya's random walk theorem",
+      "url": "https://math.mit.edu/classes/18.095/lect2/notes.pdf"
+    }
+  ]
+}
