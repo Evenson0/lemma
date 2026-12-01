@@ -54,5 +54,10 @@
     }
   ],
   "typography": "CMU Serif",
-  "source_commit": "94e3e431f69037c9d4237e7a823958005360322f"
+  "wordmark": "LEMMA",
+  "title": {
+    "fr": "L’identité du tournoi toutes rondes",
+    "en": "The round-robin identity"
+  },
+  "source_commit": "4c212b6709cc3eaf925f2cf45665b30403576b7a"
 }
