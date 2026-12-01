@@ -4,7 +4,7 @@ import textwrap, json, os
 from pathlib import Path
 
 BG="#0B1120"; INK="#F2F5FA"; MUTED="#A9BCD0"; MINT="#72DEC4"; GOLD="#F4C76A"; BLUE="#58C7EC"; PINK="#F18B9D"; GRID="#2B4058"
-FONT="DejaVu Sans"
+FONT="CMU Serif"
 
 class Cinema(Scene):
     def fit(self,m,w,h=None):
@@ -26,10 +26,10 @@ class Cinema(Scene):
     def begin_beat(self,b,i,tag):
         self.total=round(b["seconds"]*config.frame_rate);self.used=0
         self.frames=self.total
-        self.brand=Text("L E M M A  /  "+tag,font=FONT,font_size=31 if self.vertical else 21,color=MINT)
+        self.brand=Text("L E M M A  /  "+tag,font="CMU Sans Serif",font_size=31 if self.vertical else 21,color=MINT)
         title=b["heading"][self.lang]
         wrapped="\n".join(textwrap.wrap(title,width=21 if self.vertical else 52,break_long_words=False,break_on_hyphens=False))
-        self.title=Text(wrapped,font=FONT,font_size=56 if self.vertical else 39,weight="MEDIUM",line_spacing=.95,color=INK)
+        self.title=Text(wrapped,font=FONT,font_size=56 if self.vertical else 39,weight="NORMAL",line_spacing=.95,color=INK)
         if self.vertical:
             # Conservative social overlay margins; reserve space for app controls.
             x=-.035*self.fw

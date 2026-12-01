@@ -110,18 +110,25 @@ jobs:
       - name: Install system tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg curl espeak-ng libespeak-ng1 libcairo2-dev libpango1.0-dev pkg-config build-essential texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg curl espeak-ng libespeak-ng1 libcairo2-dev libpango1.0-dev pkg-config build-essential texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm fonts-dejavu-core fonts-cmu
+          fc-match "CMU Serif" --format="%{family}\n" | grep -F "CMU Serif"
       - name: Install studio
         run: |
           python -m pip install -r studio/requirements.txt
           python studio/pipeline.py check
           python -m unittest discover -s studio/tests -v
+      - name: Determine audio policy
+        run: |
+          if [ "$FORMAT" = horizontal ]; then mode=voice_and_music; else mode=$(jq -r '.instagram_audio // "silent"' "studio/episodes/$EPISODE.json"); fi
+          case "$mode" in silent|music|voice_and_music) ;; *) exit 1 ;; esac
+          echo "AUDIO_MODE=$mode" >> "$GITHUB_ENV"
       - name: Install neural voice where requested
-        if: env.FORMAT == 'horizontal' || env.EPISODE == '002-infinitely-many-primes'
+        if: env.AUDIO_MODE == 'voice_and_music'
         run: |
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install kokoro==0.9.4 soundfile
       - name: Download classical recording (CC0)
+        if: env.AUDIO_MODE != 'silent'
         run: |
           mkdir -p build/music
           curl --fail --location --retry 3 --user-agent 'LemmaStudio/1.0 (github.com/Evenson0/lemma)' 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier%2C_Book_1_-_01_Prelude_No._1_in_C_major%2C_BWV_846.ogg' -o build/music/bach-bwv846.ogg
@@ -188,7 +195,12 @@ jobs:
               gh release create "$tag" --target "$GITHUB_SHA" --title "LEMMA / $EPISODE" --notes "Bilingual mathematical films. Source and credits are included in the repository or release assets." --latest=false
             fi
             gh release upload "$tag" "$folder/$prefix.mp4" "$folder/$prefix-transcript.md" "$folder/$prefix-metadata.json" "$folder/$prefix-credits.md" --clobber
-            if jq -e '.audio_variants | index("voice_and_music")' "$folder/metadata.json" >/dev/null; then gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber; fi
+            if jq -e '.audio_variants | index("voice_and_music")' "$folder/metadata.json" >/dev/null; then
+              gh release upload "$tag" "$folder/$prefix-voice.mp4" --clobber
+            elif gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix-voice.mp4"; then
+              gh release delete-asset "$tag" "$prefix-voice.mp4" --yes
+            fi
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix-silent.mp4"; then gh release delete-asset "$tag" "$prefix-silent.mp4" --yes; fi
             if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$prefix.srt"; then gh release delete-asset "$tag" "$prefix.srt" --yes; fi
             echo "- [$prefix](https://github.com/$GH_REPO/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
           done

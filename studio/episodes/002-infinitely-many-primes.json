@@ -17,34 +17,34 @@
     },
     "steps": [
       {
-        "fr": "Supposons par contradiction qu'il n'existe que r nombres premiers.",
-        "en": "Assume for contradiction that there are only r primes.",
-        "math": "p_1,p_2,\\ldots,p_r"
+        "fr": "Soit A une liste finie non vide de nombres premiers.",
+        "en": "Let A be any nonempty finite set of primes.",
+        "math": "A=\\{p_1,\\ldots,p_r\\}"
       },
       {
-        "fr": "Construisons un entier strictement supérieur à 1.",
-        "en": "Construct an integer strictly greater than 1.",
-        "math": "N=p_1p_2\\cdots p_r+1"
+        "fr": "Le produit de ces nombres, augmenté de un, est strictement supérieur à 1.",
+        "en": "The product of the listed primes plus one is greater than one.",
+        "math": "M=\\prod_{i=1}^{r}p_i,\\qquad N=M+1"
       },
       {
-        "fr": "La division de N par chacun des premiers de la liste laisse un reste de 1.",
-        "en": "Dividing N by any prime in the list leaves remainder 1.",
-        "math": "N\\equiv1\\pmod{p_i}\\quad(1\\le i\\le r)"
+        "fr": "Chaque pᵢ divise M. S'il divisait N, il diviserait N−M=1, ce qui est impossible.",
+        "en": "Each pᵢ divides M. If it divided N, it would divide N−M=1, which is impossible.",
+        "math": "\\gcd(M,N)=1,\\qquad p_i\\nmid N"
       },
       {
-        "fr": "N peut être composé : le diviseur premier est nouveau, pas nécessairement N lui-même. Exemple : 2·3·5·7·11·13+1=30031.",
-        "en": "N may be composite: the prime divisor is new, not necessarily N itself. Example: 2·3·5·7·11·13+1=30031.",
-        "math": "30031=59\\cdot509"
+        "fr": "Le plus petit diviseur q de N supérieur à 1 est premier : s'il était composé, un facteur propre serait un diviseur de N encore plus petit.",
+        "en": "The smallest divisor q of N greater than one is prime: otherwise a proper factor would be a smaller divisor of N.",
+        "math": "q\\mid N,\\quad q\\notin A"
       },
       {
-        "fr": "Le plus petit diviseur de N supérieur à 1 est premier : sinon un facteur propre diviserait N et serait plus petit. Ce premier n'est pas dans la liste.",
-        "en": "The smallest divisor of N greater than one is prime: otherwise a proper factor would divide N and be smaller. This prime is absent from the list.",
-        "math": "q\\mid N,\\quad q\\notin\\{p_1,\\ldots,p_r\\}"
+        "fr": "Ainsi A peut être strictement agrandi. L'ensemble des premiers ne peut donc être fini. La liste vide peut être prolongée par 2.",
+        "en": "Thus A can be strictly enlarged, so the set of all primes cannot be finite. The empty list can be extended by 2.",
+        "math": "A\\subsetneq A\\cup\\{q\\}"
       },
       {
-        "fr": "Toute liste finie de premiers est incomplète. La spirale est une illustration, non une preuve.",
-        "en": "Every finite list of primes is incomplete. The spiral is an illustration, not a proof.",
-        "math": "\\boxed{\\#\\mathcal P=\\infty}"
+        "fr": "N n'est pas nécessairement premier. Par exemple, les six premiers nombres premiers donnent le nombre composé suivant.",
+        "en": "N need not itself be prime. For example, the first six primes give the following composite.",
+        "math": "2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13+1=30031=59\\cdot509"
       }
     ]
   },
@@ -53,127 +53,153 @@
       "id": "01",
       "design": "spiral",
       "heading": {
-        "fr": "Les premiers ne s'arrêtent-ils jamais ?",
+        "fr": "Les nombres premiers ont-ils une fin ?",
         "en": "Do primes ever end?"
       },
       "formula": {
-        "fr": "Les premiers ne s'arrêtent-ils jamais ?",
+        "fr": "Les nombres premiers ont-ils une fin ?",
         "en": "Do primes ever end?"
       },
-      "latex": "2,3,5,7,11,\\ldots",
+      "latex": "2,3,5,7,\\ldots",
       "visual": "equation",
       "narration": {
-        "fr": "Voici les entiers disposés en spirale. Les points dorés sont les nombres premiers, calculés exactement. Des diagonales apparaissent. Mais aucune image finie ne peut démontrer l'infini. Pour cela, il faut une idée.",
-        "en": "Here are the integers arranged in a spiral. Gold dots mark exactly the prime numbers. Diagonal patterns appear. But no finite picture can prove infinity. For that, we need an idea."
-      }
+        "fr": "Les nombres premiers illuminent cette spirale d'entiers. On peut prolonger le dessin, mais aucun calcul fini ne prouvera que les premiers sont infinis. Il nous faut une idée qui fonctionne quelle que soit la liste.",
+        "en": "Prime numbers illuminate this spiral of integers. We can extend the picture, but no finite computation proves that primes are infinite. We need an idea that works for any list."
+      },
+      "silent_seconds": 5
     },
     {
       "id": "02",
-      "design": "list",
+      "design": "challenge",
       "heading": {
-        "fr": "Imagine une liste complète",
-        "en": "Imagine a complete list"
+        "fr": "Donne-moi une liste de premiers",
+        "en": "Give me any finite prime list"
       },
       "formula": {
-        "fr": "Imagine une liste complète",
-        "en": "Imagine a complete list"
+        "fr": "Donne-moi une liste de premiers",
+        "en": "Give me any finite prime list"
       },
-      "latex": "p_1,p_2,\\ldots,p_r",
+      "latex": "A=\\{p_1,\\ldots,p_r\\}",
       "visual": "equation",
       "narration": {
-        "fr": "Supposons qu'il n'existe qu'un nombre fini de premiers. Appelons-les p un, p deux, jusqu'à p r. Nous allons construire un entier qui échappe à chacun de ces nombres.",
-        "en": "Suppose there are only finitely many primes. Call them p one, p two, all the way to p r. We will construct an integer that escapes every prime on the list."
-      }
+        "fr": "Euclide part d'une liste finie quelconque de nombres premiers. Il veut construire un premier absent de cette liste. Commençons avec deux, trois et cinq, pour voir le mécanisme.",
+        "en": "Euclid starts with any finite list of primes. He wants to construct a prime that is not on the list. Start with two, three and five to see how it works."
+      },
+      "silent_seconds": 5
     },
     {
       "id": "03",
-      "design": "blocks",
+      "design": "regroup",
       "heading": {
-        "fr": "Le pouvoir d'une unité",
-        "en": "The power of one"
+        "fr": "Les mêmes trente cases",
+        "en": "The same thirty tiles"
       },
       "formula": {
-        "fr": "Le pouvoir d'une unité",
-        "en": "The power of one"
+        "fr": "Les mêmes trente cases",
+        "en": "The same thirty tiles"
       },
-      "latex": "2\\cdot3\\cdot5+1=31",
+      "latex": "30=2\\cdot3\\cdot5",
       "visual": "equation",
       "narration": {
-        "fr": "Deux fois trois fois cinq vaut trente. Trente cases se rangent en groupes de deux, de trois ou de cinq. Ajoutons une case dorée. Quel que soit le regroupement, il reste une case. Trente et un n'est divisible par aucun de ces trois premiers.",
-        "en": "Two times three times five equals thirty. Thirty tiles fit into groups of two, three or five. Add one gold tile. Every arrangement leaves one extra tile. Thirty-one is divisible by none of these three primes."
-      }
+        "fr": "Multiplions les trois nombres. Trente cases se regroupent parfaitement par deux, par trois ou par cinq. Les cases bleues restent les mêmes ; seul leur arrangement change. Maintenant ajoutons une unité dorée. Dans chaque regroupement, cette unité reste seule.",
+        "en": "Multiply the three numbers. Thirty tiles fit perfectly into groups of two, three or five. The blue tiles stay the same; only their arrangement changes. Now add one golden unit. In every arrangement, the extra unit remains."
+      },
+      "silent_seconds": 11
     },
     {
       "id": "04",
-      "design": "general",
+      "design": "rulers",
       "heading": {
-        "fr": "La construction générale",
-        "en": "The general construction"
+        "fr": "Un pas hors des multiples",
+        "en": "One step past the multiples"
       },
       "formula": {
-        "fr": "La construction générale",
-        "en": "The general construction"
+        "fr": "Un pas hors des multiples",
+        "en": "One step past the multiples"
       },
-      "latex": "N=p_1\\cdots p_r+1",
+      "latex": "31\\equiv1\\pmod{2},\\ \\pmod{3},\\ \\pmod{5}",
       "visual": "equation",
       "narration": {
-        "fr": "Appelons M le produit de tous les premiers de la liste, et N ce produit augmenté de un. Chaque premier divise M. S'il divisait aussi N, il diviserait leur différence, un. Or aucun premier ne divise un. Voilà pourquoi cette construction fonctionne toujours.",
-        "en": "Let M be the product of every prime on the list, and N be M plus one. Every listed prime divides M. If one also divided N, it would divide their difference, one. But no prime divides one. This construction always works."
-      }
+        "fr": "Regardons les multiples sur trois droites graduées. Trente est un point commun aux trois. Trente et un est juste après ce point, et n'appartient à aucune des trois suites de multiples. Il reste toujours un, et non zéro.",
+        "en": "Look at the multiples on three number lines. Thirty is common to all three. Thirty-one is just past that point and is on none of the three sequences of multiples. The remainder is always one, not zero."
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
-      "design": "composite",
+      "design": "general",
       "heading": {
-        "fr": "Un nombre composé, de nouveaux premiers",
-        "en": "A composite with new primes"
+        "fr": "La même idée pour toute liste",
+        "en": "The same idea for every list"
       },
       "formula": {
-        "fr": "Un nombre composé, de nouveaux premiers",
-        "en": "A composite with new primes"
+        "fr": "La même idée pour toute liste",
+        "en": "The same idea for every list"
+      },
+      "latex": "M=\\prod_{i=1}^r p_i,\\ N=M+1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Pour une liste quelconque, posons M égal au produit de tous les premiers donnés, et N égal à M plus un. Si un premier de la liste divisait aussi N, il diviserait la différence N moins M. Cette différence vaut un. C'est impossible. Aucun des premiers donnés ne divise N.",
+        "en": "For any list, let M be the product of all the given primes, and N be M plus one. If a listed prime also divided N, it would divide the difference N minus M. That difference equals one. Impossible. No listed prime divides N."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "06",
+      "design": "composite",
+      "heading": {
+        "fr": "Le produit plus un peut être composé",
+        "en": "Product plus one may be composite"
+      },
+      "formula": {
+        "fr": "Le produit plus un peut être composé",
+        "en": "Product plus one may be composite"
       },
       "latex": "30031=59\\cdot509",
       "visual": "equation",
       "narration": {
-        "fr": "Attention : le produit plus un n'est pas toujours premier. Avec les six premiers nombres premiers, on obtient trente mille trente et un. Ce nombre est composé : cinquante-neuf fois cinq cent neuf. Ces deux facteurs sont premiers et absents de la liste.",
-        "en": "Beware: the product plus one is not always prime. With the first six primes we obtain thirty thousand thirty-one. This is composite: fifty-nine times five hundred nine. Both factors are prime and absent from the list."
-      }
-    },
-    {
-      "id": "06",
-      "design": "end",
-      "heading": {
-        "fr": "Un nouveau premier doit exister",
-        "en": "A new prime must exist"
+        "fr": "La construction ne garantit pas que N est premier. En multipliant les six premiers nombres premiers et en ajoutant un, on obtient trente mille trente et un. Ses facteurs premiers sont cinquante-neuf et cinq cent neuf, tous deux absents de la liste.",
+        "en": "The construction does not guarantee that N is prime. Multiply the first six primes and add one to obtain thirty thousand thirty-one. Its prime factors are fifty-nine and five hundred nine, both absent from the original list."
       },
-      "formula": {
-        "fr": "Un nouveau premier doit exister",
-        "en": "A new prime must exist"
-      },
-      "latex": "q\\mid N,\\quad q\\notin\\{p_1,\\ldots,p_r\\}",
-      "visual": "equation",
-      "narration": {
-        "fr": "Tout entier supérieur à un possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier. Prenons un tel diviseur de N. Il ne figure pas dans notre liste, puisque aucun premier de la liste ne divise N. Notre hypothèse était impossible.",
-        "en": "Every integer greater than one has a prime divisor: its smallest divisor greater than one must be prime. Take such a divisor of N. It cannot be on the list, because no listed prime divides N. Our assumption was impossible."
-      }
+      "silent_seconds": 7
     },
     {
       "id": "07",
-      "design": "infinity",
+      "design": "extend",
       "heading": {
-        "fr": "Toute liste finie est incomplète",
-        "en": "Every finite list is incomplete"
+        "fr": "Un premier de plus",
+        "en": "One more prime"
       },
       "formula": {
-        "fr": "Toute liste finie est incomplète",
-        "en": "Every finite list is incomplete"
+        "fr": "Un premier de plus",
+        "en": "One more prime"
+      },
+      "latex": "q\\mid N,\\ q\\notin A",
+      "visual": "equation",
+      "narration": {
+        "fr": "Puisque N est supérieur à un, il possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier, car sinon un facteur propre serait un diviseur encore plus petit. Ce premier ne figure pas dans A. Nous pouvons donc agrandir la liste.",
+        "en": "Since N is greater than one, it has a prime divisor. Its smallest divisor greater than one must be prime, since otherwise a proper factor would be a smaller divisor. That prime is not in A. We can therefore extend our list."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "08",
+      "design": "infinity",
+      "heading": {
+        "fr": "Aucune liste finie ne suffit",
+        "en": "No finite list is enough"
+      },
+      "formula": {
+        "fr": "Aucune liste finie ne suffit",
+        "en": "No finite list is enough"
       },
       "latex": "\\#\\mathcal P=\\infty",
       "visual": "equation",
       "narration": {
-        "fr": "Quelle que soit la longueur de la liste, cette construction force l'existence d'un premier absent de celle-ci. Une seule unité suffit à passer du fini à l'infini.",
-        "en": "However long the list, this construction forces a prime missing from it. One extra unit takes us from the finite to the infinite."
-      }
+        "fr": "On peut recommencer avec cette liste agrandie, aussi souvent qu'on le souhaite. Toute liste finie de premiers peut être prolongée. C'est cela, la preuve de l'infini. Une unité a suffi.",
+        "en": "Repeat with the enlarged list as often as desired. Every finite list of primes can be extended. That is the proof of infinity. One extra unit was enough."
+      },
+      "silent_seconds": 5
     }
   ],
   "renderer": "primes",
@@ -182,127 +208,153 @@
       "id": "01",
       "design": "spiral",
       "heading": {
-        "fr": "Les premiers ne s'arrêtent-ils jamais ?",
+        "fr": "Les nombres premiers ont-ils une fin ?",
         "en": "Do primes ever end?"
       },
       "formula": {
-        "fr": "Les premiers ne s'arrêtent-ils jamais ?",
+        "fr": "Les nombres premiers ont-ils une fin ?",
         "en": "Do primes ever end?"
       },
-      "latex": "2,3,5,7,11,\\ldots",
+      "latex": "2,3,5,7,\\ldots",
       "visual": "equation",
       "narration": {
-        "fr": "Voici les entiers disposés en spirale. Les points dorés sont les nombres premiers, calculés exactement. Des diagonales apparaissent. Mais aucune image finie ne peut démontrer l'infini. Pour cela, il faut une idée.",
-        "en": "No finite picture can prove infinity."
-      }
+        "fr": "Les nombres premiers illuminent cette spirale d'entiers. On peut prolonger le dessin, mais aucun calcul fini ne prouvera que les premiers sont infinis. Il nous faut une idée qui fonctionne quelle que soit la liste.",
+        "en": "Prime numbers illuminate this spiral of integers. We can extend the picture, but no finite computation proves that primes are infinite. We need an idea that works for any list."
+      },
+      "silent_seconds": 5
     },
     {
       "id": "02",
-      "design": "list",
+      "design": "challenge",
       "heading": {
-        "fr": "Imagine une liste complète",
-        "en": "Imagine a complete list"
+        "fr": "Donne-moi une liste de premiers",
+        "en": "Give me any finite prime list"
       },
       "formula": {
-        "fr": "Imagine une liste complète",
-        "en": "Imagine a complete list"
+        "fr": "Donne-moi une liste de premiers",
+        "en": "Give me any finite prime list"
       },
-      "latex": "p_1,p_2,\\ldots,p_r",
+      "latex": "A=\\{p_1,\\ldots,p_r\\}",
       "visual": "equation",
       "narration": {
-        "fr": "Supposons qu'il n'existe qu'un nombre fini de premiers. Appelons-les p un, p deux, jusqu'à p r. Nous allons construire un entier qui échappe à chacun de ces nombres.",
-        "en": "Imagine a complete list of primes."
-      }
+        "fr": "Euclide part d'une liste finie quelconque de nombres premiers. Il veut construire un premier absent de cette liste. Commençons avec deux, trois et cinq, pour voir le mécanisme.",
+        "en": "Euclid starts with any finite list of primes. He wants to construct a prime that is not on the list. Start with two, three and five to see how it works."
+      },
+      "silent_seconds": 5
     },
     {
       "id": "03",
-      "design": "blocks",
+      "design": "regroup",
       "heading": {
-        "fr": "Le pouvoir d'une unité",
-        "en": "The power of one"
+        "fr": "Les mêmes trente cases",
+        "en": "The same thirty tiles"
       },
       "formula": {
-        "fr": "Le pouvoir d'une unité",
-        "en": "The power of one"
+        "fr": "Les mêmes trente cases",
+        "en": "The same thirty tiles"
       },
-      "latex": "2\\cdot3\\cdot5+1=31",
+      "latex": "30=2\\cdot3\\cdot5",
       "visual": "equation",
       "narration": {
-        "fr": "Deux fois trois fois cinq vaut trente. Trente cases se rangent en groupes de deux, de trois ou de cinq. Ajoutons une case dorée. Quel que soit le regroupement, il reste une case. Trente et un n'est divisible par aucun de ces trois premiers.",
-        "en": "Thirty tiles fit in groups of two, three or five. Add one: every grouping leaves a remainder of one."
-      }
+        "fr": "Multiplions les trois nombres. Trente cases se regroupent parfaitement par deux, par trois ou par cinq. Les cases bleues restent les mêmes ; seul leur arrangement change. Maintenant ajoutons une unité dorée. Dans chaque regroupement, cette unité reste seule.",
+        "en": "Multiply the three numbers. Thirty tiles fit perfectly into groups of two, three or five. The blue tiles stay the same; only their arrangement changes. Now add one golden unit. In every arrangement, the extra unit remains."
+      },
+      "silent_seconds": 11
     },
     {
       "id": "04",
-      "design": "general",
+      "design": "rulers",
       "heading": {
-        "fr": "La construction générale",
-        "en": "The general construction"
+        "fr": "Un pas hors des multiples",
+        "en": "One step past the multiples"
       },
       "formula": {
-        "fr": "La construction générale",
-        "en": "The general construction"
+        "fr": "Un pas hors des multiples",
+        "en": "One step past the multiples"
       },
-      "latex": "N=p_1\\cdots p_r+1",
+      "latex": "31\\equiv1\\pmod{2},\\ \\pmod{3},\\ \\pmod{5}",
       "visual": "equation",
       "narration": {
-        "fr": "Appelons M le produit de tous les premiers de la liste, et N ce produit augmenté de un. Chaque premier divise M. S'il divisait aussi N, il diviserait leur différence, un. Or aucun premier ne divise un. Voilà pourquoi cette construction fonctionne toujours.",
-        "en": "Multiply all listed primes and add one. If a prime divides both numbers, it divides one. Impossible."
-      }
+        "fr": "Regardons les multiples sur trois droites graduées. Trente est un point commun aux trois. Trente et un est juste après ce point, et n'appartient à aucune des trois suites de multiples. Il reste toujours un, et non zéro.",
+        "en": "Look at the multiples on three number lines. Thirty is common to all three. Thirty-one is just past that point and is on none of the three sequences of multiples. The remainder is always one, not zero."
+      },
+      "silent_seconds": 8
     },
     {
       "id": "05",
-      "design": "composite",
+      "design": "general",
       "heading": {
-        "fr": "Un nombre composé, de nouveaux premiers",
-        "en": "A composite with new primes"
+        "fr": "La même idée pour toute liste",
+        "en": "The same idea for every list"
       },
       "formula": {
-        "fr": "Un nombre composé, de nouveaux premiers",
-        "en": "A composite with new primes"
+        "fr": "La même idée pour toute liste",
+        "en": "The same idea for every list"
+      },
+      "latex": "M=\\prod_{i=1}^r p_i,\\ N=M+1",
+      "visual": "equation",
+      "narration": {
+        "fr": "Pour une liste quelconque, posons M égal au produit de tous les premiers donnés, et N égal à M plus un. Si un premier de la liste divisait aussi N, il diviserait la différence N moins M. Cette différence vaut un. C'est impossible. Aucun des premiers donnés ne divise N.",
+        "en": "For any list, let M be the product of all the given primes, and N be M plus one. If a listed prime also divided N, it would divide the difference N minus M. That difference equals one. Impossible. No listed prime divides N."
+      },
+      "silent_seconds": 10
+    },
+    {
+      "id": "06",
+      "design": "composite",
+      "heading": {
+        "fr": "Le produit plus un peut être composé",
+        "en": "Product plus one may be composite"
+      },
+      "formula": {
+        "fr": "Le produit plus un peut être composé",
+        "en": "Product plus one may be composite"
       },
       "latex": "30031=59\\cdot509",
       "visual": "equation",
       "narration": {
-        "fr": "Attention : le produit plus un n'est pas toujours premier. Avec les six premiers nombres premiers, on obtient trente mille trente et un. Ce nombre est composé : cinquante-neuf fois cinq cent neuf. Ces deux facteurs sont premiers et absents de la liste.",
-        "en": "The result need not be prime. Thirty thousand thirty-one equals fifty-nine times five hundred nine."
-      }
-    },
-    {
-      "id": "06",
-      "design": "end",
-      "heading": {
-        "fr": "Un nouveau premier doit exister",
-        "en": "A new prime must exist"
+        "fr": "La construction ne garantit pas que N est premier. En multipliant les six premiers nombres premiers et en ajoutant un, on obtient trente mille trente et un. Ses facteurs premiers sont cinquante-neuf et cinq cent neuf, tous deux absents de la liste.",
+        "en": "The construction does not guarantee that N is prime. Multiply the first six primes and add one to obtain thirty thousand thirty-one. Its prime factors are fifty-nine and five hundred nine, both absent from the original list."
       },
-      "formula": {
-        "fr": "Un nouveau premier doit exister",
-        "en": "A new prime must exist"
-      },
-      "latex": "q\\mid N,\\quad q\\notin\\{p_1,\\ldots,p_r\\}",
-      "visual": "equation",
-      "narration": {
-        "fr": "Tout entier supérieur à un possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier. Prenons un tel diviseur de N. Il ne figure pas dans notre liste, puisque aucun premier de la liste ne divise N. Notre hypothèse était impossible.",
-        "en": "Every integer greater than one has a prime divisor. None of our listed primes divides the new number. A new prime must exist."
-      }
+      "silent_seconds": 7
     },
     {
       "id": "07",
-      "design": "infinity",
+      "design": "extend",
       "heading": {
-        "fr": "Toute liste finie est incomplète",
-        "en": "Every finite list is incomplete"
+        "fr": "Un premier de plus",
+        "en": "One more prime"
       },
       "formula": {
-        "fr": "Toute liste finie est incomplète",
-        "en": "Every finite list is incomplete"
+        "fr": "Un premier de plus",
+        "en": "One more prime"
+      },
+      "latex": "q\\mid N,\\ q\\notin A",
+      "visual": "equation",
+      "narration": {
+        "fr": "Puisque N est supérieur à un, il possède un diviseur premier. Son plus petit diviseur supérieur à un est nécessairement premier, car sinon un facteur propre serait un diviseur encore plus petit. Ce premier ne figure pas dans A. Nous pouvons donc agrandir la liste.",
+        "en": "Since N is greater than one, it has a prime divisor. Its smallest divisor greater than one must be prime, since otherwise a proper factor would be a smaller divisor. That prime is not in A. We can therefore extend our list."
+      },
+      "silent_seconds": 8
+    },
+    {
+      "id": "08",
+      "design": "infinity",
+      "heading": {
+        "fr": "Aucune liste finie ne suffit",
+        "en": "No finite list is enough"
+      },
+      "formula": {
+        "fr": "Aucune liste finie ne suffit",
+        "en": "No finite list is enough"
       },
       "latex": "\\#\\mathcal P=\\infty",
       "visual": "equation",
       "narration": {
-        "fr": "Quelle que soit la longueur de la liste, cette construction force l'existence d'un premier absent de celle-ci. Une seule unité suffit à passer du fini à l'infini.",
-        "en": "Every finite list is incomplete. Primes never end."
-      }
+        "fr": "On peut recommencer avec cette liste agrandie, aussi souvent qu'on le souhaite. Toute liste finie de premiers peut être prolongée. C'est cela, la preuve de l'infini. Une unité a suffi.",
+        "en": "Repeat with the enlarged list as often as desired. Every finite list of primes can be extended. That is the proof of infinity. One extra unit was enough."
+      },
+      "silent_seconds": 5
     }
   ],
   "references": [
@@ -317,7 +369,22 @@
     {
       "title": "Meštrović — Historical survey of proofs",
       "url": "https://arxiv.org/abs/1202.3670"
+    },
+    {
+      "title": "Euclid, Elements IX.20 — direct geometric argument",
+      "url": "https://www.math10.com/en/maths-history/numbers-counting/numbers.html"
+    },
+    {
+      "title": "OEIS Wiki — number-line interpretation of Euclid's proof",
+      "url": "https://oeis.org/wiki/Euclid%27s_proof_that_there_are_infinitely_many_primes"
+    },
+    {
+      "title": "Theorem of the Day — rectangles and Euclid",
+      "url": "https://www.theoremoftheday.org/NumberTheory/Euclid/TotDEuclid.pdf"
+    },
+    {
+      "title": "Matpic — There is no last prime",
+      "url": "https://www.matpic.com/essays/no-last-prime/"
     }
-  ],
-  "instagram_voice": true
+  ]
 }

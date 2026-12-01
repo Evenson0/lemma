@@ -22,26 +22,21 @@ def main():
                     meta=json.loads((Path(td)/(prefix+"-metadata.json")).read_text())
                 if meta.get("subtitles") is not False:continue
                 if fmt=="horizontal" and meta.get("voice")!="kokoro":continue
-                if fmt=="vertical" and meta.get("voice") not in ("none","kokoro"):continue
-                if fmt=="vertical" and meta.get("voice")=="kokoro" and prefix+"-voice.mp4" not in assets:continue
+                if fmt=="vertical":
+                    manifest=json.loads((ROOT/"studio"/"episodes"/(slug+".json")).read_text())
+                    mode=manifest.get("instagram_audio","silent")
+                    expected={"silent":["silent"],"music":["music"],"voice_and_music":["music","voice_and_music"]}[mode]
+                    # Wait for an actual successful render; never relabel a musical MP4 as silent.
+                    if meta.get("audio_variants")!=expected:continue
+                    if mode=="voice_and_music" and prefix+"-voice.mp4" not in assets:continue
+                if prefix+".mp4" not in assets:continue
                 dest=ROOT/"videos"/month
                 if fmt=="vertical":dest=dest/"Instagram"
                 dest=dest/slug/lang.upper()
                 dest.mkdir(parents=True,exist_ok=True)
-                if fmt=="vertical":
-                    silent_asset=prefix+"-silent.mp4"
-                    if silent_asset in assets:
-                        subprocess.run(["gh","release","delete-asset",release["tag_name"],silent_asset,"--yes"],check=True)
-                    expected=["music","voice_and_music"] if meta.get("voice")=="kokoro" else ["music"]
-                    if meta.get("audio_variants")!=expected:
-                        meta["audio_variants"]=expected
-                        with tempfile.TemporaryDirectory() as td:
-                            corrected=Path(td)/(prefix+"-metadata.json")
-                            corrected.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-                            subprocess.run(["gh","release","upload",release["tag_name"],str(corrected),"--clobber"],check=True)
-                    for stale in ("without_music.mp4","without_music.mp4.link.md"):
-                        (dest/stale).unlink(missing_ok=True)
-                pairs=[(".mp4","with_music.mp4"),("-voice.mp4","voice_and_music.mp4"),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                base="silent.mp4" if meta.get("audio_variants")==["silent"] else "with_music.mp4"
+                pairs=[(".mp4",base),("-metadata.json","metadata.json"),("-transcript.md","text.md"),("-credits.md","credits.md")]
+                if "voice_and_music" in meta.get("audio_variants",[]):pairs.append(("-voice.mp4","voice_and_music.mp4"))
                 for suffix,local in pairs:
                     item=assets.get(prefix+suffix)
                     if not item:continue
@@ -59,7 +54,10 @@ def main():
                         if downloaded.stat().st_size!=item["size"]:raise RuntimeError("Asset size mismatch")
                         shutil.copyfile(downloaded,path)
                     (dest/(local+".link.md")).unlink(missing_ok=True)
-                for stale in ("video.mp4","video.mp4.link.md","subtitles.srt","subtitles.srt.link.md"):
+                stale_names=["video.mp4","subtitles.srt","without_music.mp4"]
+                if fmt=="vertical":
+                    stale_names += [x for x in ("silent.mp4","with_music.mp4","voice_and_music.mp4") if x not in [local for _,local in pairs]]
+                for stale in [n for x in stale_names for n in (x,x+".link.md")]:
                     (dest/stale).unlink(missing_ok=True)
                 (dest/"README.md").write_text(f"# {slug} · {lang.upper()}\n\n[Current films]({release['html_url']})\n")
 if __name__=="__main__":main()

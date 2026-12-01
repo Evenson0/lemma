@@ -53,4 +53,20 @@ class StudioTests(unittest.TestCase):
         for n in (3,100):
             wins=[car!=0 for car in range(n)]
             self.assertEqual(sum(wins),n-1)
+    def test_euclid_extension(self):
+        from itertools import combinations
+        import math
+        primes=(2,3,5,7,11,13,17)
+        for k in range(1,len(primes)+1):
+            for ps in combinations(primes,k):
+                m=math.prod(ps);n=m+1
+                self.assertEqual(math.gcd(m,n),1)
+                self.assertTrue(all(n%p==1 for p in ps))
+                q=next((d for d in range(2,math.isqrt(n)+1) if n%d==0),n)
+                self.assertNotIn(q,ps)
+    def test_default_silent_reels(self):
+        from pipeline import EPISODES
+        for f in EPISODES.glob("*.json"):
+            ep=load_episode(f.stem)
+            self.assertIn(ep.get("instagram_audio","silent"),("silent","music","voice_and_music"))
 if __name__=="__main__":unittest.main()

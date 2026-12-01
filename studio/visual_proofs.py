@@ -30,50 +30,80 @@ class PrimeFilm(Cinema):
                 groups.append(VGroup(*[Dot([xx*.13,yy*.13,0],radius=.036,color=GOLD) for n,(xx,yy) in enumerate(coords,1) if prime[n] and lo<max(abs(xx),abs(yy))<=hi]))
             cloud=VGroup(*groups)
             outline=Square(side_length=side*.13,stroke_color=GRID,stroke_width=1.3)
-            q=self.eq(r"\#\mathcal P=\infty",57,MINT) if d=="infinity" else self.label("Spirale d'Ulam · 961 entiers","Ulam spiral · 961 integers",25)
+            q=VGroup(self.eq(r"A\subsetneq A\cup\{q\}",38,INK),self.eq(r"\#\mathcal P=\infty",57,MINT)).arrange(DOWN,buff=.25) if d=="infinity" else self.label("Spirale d'Ulam · 961 entiers","Ulam spiral · 961 integers",25)
             g=VGroup(VGroup(outline,cloud),q).arrange(DOWN,buff=.35)
             return g,[(lambda:Create(outline),.09),(lambda:LaggedStart(*[FadeIn(v,scale=.95) for v in groups],lag_ratio=.35),.54),(lambda:FadeIn(q),.17)]
-        if d=="sieve":
-            cells=VGroup(*[VGroup(RoundedRectangle(width=.78,height=.60,corner_radius=.08,stroke_color=GRID,fill_color=GRID,fill_opacity=.28),Text(str(n),font=FONT,font_size=27,color=INK)) for n in range(1,31)]).arrange_in_grid(rows=6 if self.vertical else 5,cols=5 if self.vertical else 6,buff=.12)
-            primes=[2,3,5,7,11,13,17,19,23,29]
-            q=self.label("Ératosthène · crible jusqu'à 30","Eratosthenes · sieve to 30",26)
-            g=VGroup(cells,q).arrange(DOWN,buff=.35)
-            remove=[1]+[n for n in range(2,31) if n not in primes]
-            return g,[(lambda:FadeIn(cells),.15),(lambda:LaggedStart(*[cells[n-1].animate.set_opacity(.13) for n in remove],lag_ratio=.08),.38),(lambda:AnimationGroup(*[cells[n-1][0].animate.set_stroke(MINT).set_fill(MINT,opacity=.16) for n in primes]),.18),(lambda:FadeIn(q),.12)]
-        if d=="list":
-            tokens=VGroup(*[self.eq(s,42) for s in ["p_1","p_2",r"\cdots","p_r"]]).arrange(RIGHT,buff=.42)
-            box=SurroundingRectangle(tokens,buff=.3,color=BLUE,corner_radius=.12)
-            q=self.label("Supposons la liste complète","Assume the list is complete",30)
-            g=VGroup(VGroup(box,tokens),q).arrange(DOWN,buff=.5)
-            return g,[(lambda:LaggedStart(*[FadeIn(t,shift=UP*.1) for t in tokens],lag_ratio=.25),.3),(lambda:Create(box),.17),(lambda:FadeIn(q),.18)]
-        if d=="blocks":
-            panels=[];events=[]
-            for cols in (2,3,5):
-                if self.vertical:
-                    group_count=30//cols
-                    tiles=VGroup(*[VGroup(*[Square(side_length=.20,stroke_width=.8,stroke_color=BG,fill_color=BLUE,fill_opacity=.85) for _ in range(cols)]).arrange(DOWN,buff=0) for _ in range(group_count)])
-                    tiles.arrange_in_grid(rows=math.ceil(group_count/5),cols=min(5,group_count),buff=.10)
-                else:
-                    tiles=VGroup(*[Square(side_length=.20,stroke_width=.8,stroke_color=BG,fill_color=BLUE,fill_opacity=.82) for _ in range(30)]).arrange_in_grid(rows=30//cols,cols=cols,buff=0)
-                extra=Square(side_length=.20,stroke_width=1,stroke_color=GOLD,fill_color=GOLD,fill_opacity=1).next_to(tiles,RIGHT,buff=.18)
-                head=self.eq(str(cols),32,MINT); rem=self.eq("+1",28,GOLD)
-                panel=VGroup(head,VGroup(tiles,extra),rem).arrange(RIGHT if self.vertical else DOWN,buff=.27)
-                panels.append((panel,head,tiles,extra,rem))
-            body=VGroup(*[x[0] for x in panels]).arrange(DOWN if self.vertical else RIGHT,buff=.35 if self.vertical else .55)
-            q=self.eq(r"2\cdot3\cdot5+1=31",42)
-            g=VGroup(body,q).arrange(DOWN,buff=.4)
-            for panel,h,t,e,r in panels:
-                events.extend([(lambda h=h,t=t:FadeIn(VGroup(h,t)),.12),(lambda e=e,r=r:AnimationGroup(FadeIn(e,shift=RIGHT*.12),Write(r)),.10)])
-            events.insert(0,(lambda:Write(q),.12))
+        if d=="challenge":
+            tokens=VGroup(*[self.eq(s,48,BLUE) for s in ["2","3","5"]]).arrange(RIGHT,buff=.65)
+            box=SurroundingRectangle(tokens,buff=.33,color=BLUE,corner_radius=.12)
+            target=self.eq(r"A=\{p_1,\ldots,p_r\}",45,INK)
+            q=self.label("Trouver un premier absent de A","Find a prime outside A",34,GOLD)
+            g=VGroup(VGroup(box,tokens),target,q).arrange(DOWN,buff=.55)
+            return g,[(lambda:LaggedStart(*[FadeIn(t) for t in tokens],lag_ratio=.3),.23),(lambda:Create(box),.12),(lambda:Write(target),.20),(lambda:FadeIn(q),.20)]
+        if d=="regroup":
+            # Same thirty tile identities move into successive groups. One gold tile stays fixed.
+            def arrangement(k):
+                count=30//k
+                groups=VGroup(*[VGroup(*[Square(side_length=.25,stroke_width=1.2,stroke_color=BG,fill_color=BLUE,fill_opacity=.92) for j in range(k)]).arrange(RIGHT if k==5 else DOWN,buff=.025) for i in range(count)])
+                cols=3 if k==5 else 5
+                groups.arrange_in_grid(rows=math.ceil(count/cols),cols=cols,buff=.18)
+                return VGroup(*[t for group in groups for t in group]).move_to(ORIGIN)
+            shapes=[arrangement(k) for k in (2,3,5)]
+            # Reserve union of all three layouts so the moving tiles stay within safe margins.
+            envelope=VGroup(*shapes)
+            extra=Square(side_length=.25,fill_color=GOLD,fill_opacity=1,stroke_color=GOLD,stroke_width=1.2).next_to(envelope,RIGHT,buff=.42)
+            plus=self.eq("+1",32,GOLD).next_to(extra,DOWN,buff=.16)
+            header=self.eq(r"30=2\cdot3\cdot5",46,INK)
+            labels=[self.eq(x,43,BLUE if i==0 else INK) for i,x in enumerate([r"30=15\cdot2",r"30=10\cdot3",r"30=6\cdot5"])]
+            labelzone=VGroup(*labels).move_to(DOWN*2.0)
+            # Overlay alternative labels at same anchor, never display simultaneously.
+            for v in labels:v.move_to(labelzone.get_center())
+            body=VGroup(envelope,extra,plus)
+            conclusion=self.eq(r"31=30+1",48,GOLD)
+            g=VGroup(header,body,labelzone,conclusion).arrange(DOWN,buff=.28)
+            live=shapes[0]
+            return g,[(lambda:Write(header),.10),(lambda:FadeIn(live),.13),(lambda:AnimationGroup(FadeIn(extra),Write(plus),Write(labels[0])),.13),(lambda:AnimationGroup(Transform(live,shapes[1]),TransformMatchingTex(labels[0],labels[1])),.17),(lambda:AnimationGroup(Transform(live,shapes[2]),TransformMatchingTex(labels[1],labels[2])),.17),(lambda:Write(conclusion),.14)]
+        if d=="rulers":
+            # Three equal linear scales, multiples aligned at 30, gold at 31.
+            rows=[]
+            for k in (2,3,5):
+                axis=Line(LEFT*2.5,RIGHT*2.5,color=MUTED,stroke_width=2)
+                def point(n):return axis.get_start()+(axis.get_end()-axis.get_start())*((n-20)/15)
+                dots=VGroup(*[Dot(point(n),radius=.07,color=BLUE) for n in range(20,36) if n%k==0])
+                m=Dot(point(30),radius=.11,color=MINT);n=Dot(point(31),radius=.11,color=GOLD)
+                vals=VGroup(self.eq("30",29,MINT).next_to(m,UP,buff=.10),self.eq("31",29,GOLD).next_to(n,DOWN,buff=.10))
+                label=self.eq(str(k),38,BLUE).next_to(axis,LEFT,buff=.25)
+                row=VGroup(axis,dots,m,n,vals,label)
+                rows.append((row,axis,dots,m,n,vals,label))
+            rulers=VGroup(*[z[0] for z in rows]).arrange(DOWN,buff=.42,aligned_edge=LEFT)
+            q=self.eq(r"31=kp+1\ \ (p=2,3,5)",37,GOLD)
+            note=self.label("Tous les restes valent 1","Every remainder equals 1",30)
+            g=VGroup(rulers,q,note).arrange(DOWN,buff=.32)
+            events=[]
+            for _,axis,dots,m,n,vals,label in rows:
+                events.extend([(lambda axis=axis,dots=dots,label=label:AnimationGroup(Create(axis),FadeIn(dots),Write(label)),.09),(lambda m=m,n=n,vals=vals:AnimationGroup(FadeIn(m),FadeIn(n),Write(vals)),.12)])
+            events.extend([(lambda:Write(q),.13),(lambda:FadeIn(note),.12)])
             return g,events
         if d=="general":
-            a=MathTex("M","=",r"p_1p_2\cdots p_r",font_size=44,color=BLUE)
-            c=MathTex("N","=","M","+","1",font_size=46,color=INK);c[-1].set_color(GOLD)
-            relation=self.eq(r"p_i\mid M",40,BLUE)
-            diff=MathTex("N","-","M","=","1",font_size=45,color=INK);diff[-1].set_color(GOLD)
-            q=self.eq(r"p_i\nmid N\quad(1\le i\le r)",41,MINT)
-            g=VGroup(a,c,relation,diff,q).arrange(DOWN,buff=.31)
-            return g,[(lambda:Write(a),.15),(lambda:Write(c),.14),(lambda:Write(relation),.14),(lambda:TransformMatchingTex(c.copy(),diff),.22),(lambda:Write(q),.18)]
+            a=self.eq(r"M=\prod_{i=1}^r p_i",46,BLUE)
+            c=MathTex("N","=","M","+","1",font_size=49,color=INK);c[-1].set_color(GOLD)
+            # Euclid's original length argument: a shared segment and one extra unit.
+            base=Rectangle(width=3.6,height=.42,stroke_width=0,fill_color=BLUE,fill_opacity=.85)
+            unit=Rectangle(width=.35,height=.42,stroke_width=0,fill_color=GOLD,fill_opacity=1).next_to(base,RIGHT,buff=.035)
+            mlabel=self.eq("M",30,BLUE).next_to(base,UP,buff=.12);ulabel=self.eq("1",30,GOLD).next_to(unit,UP,buff=.12)
+            bar=VGroup(base,unit,mlabel,ulabel)
+            implication=self.eq(r"p_i\mid M,\ p_i\mid N\ \Rightarrow\ p_i\mid 1",36,PINK)
+            q=self.eq(r"p_i\nmid N\quad (1\leq i\leq r)",45,MINT)
+            g=VGroup(a,c,bar,implication,q).arrange(DOWN,buff=.32)
+            return g,[(lambda:Write(a),.13),(lambda:Write(c),.13),(lambda:AnimationGroup(GrowFromCenter(base),Write(mlabel)),.13),(lambda:AnimationGroup(FadeIn(unit,shift=RIGHT*.12),Write(ulabel)),.13),(lambda:Write(implication),.20),(lambda:Write(q),.16)]
+        if d=="extend":
+            reason=self.eq(r"N>1\ \Rightarrow\ \exists q\ \text{prime},\ q\mid N",34,INK)
+            old=self.eq(r"A=\{p_1,\ldots,p_r\}",45,BLUE)
+            new=MathTex(r"A\cup\{q\}",font_size=49,color=MINT)
+            why=self.eq(r"q\notin A",46,GOLD)
+            arrow=Arrow(UP*.32,DOWN*.32,color=GOLD)
+            g=VGroup(reason,old,why,arrow,new).arrange(DOWN,buff=.35)
+            return g,[(lambda:Write(reason),.18),(lambda:Write(old),.12),(lambda:Write(why),.19),(lambda:Create(arrow),.10),(lambda:TransformFromCopy(old,new),.20)]
         if d=="composite":
             a=self.eq(r"2\cdot3\cdot5\cdot7\cdot11\cdot13+1",40)
             b1=self.eq("30031",60,INK)
@@ -81,8 +111,9 @@ class PrimeFilm(Cinema):
             arrows=VGroup(*[Arrow(b1.get_bottom(),x.get_top(),buff=.13,color=BLUE) for x in factors])
             factors.next_to(b1,DOWN,buff=.9);arrows=VGroup(*[Arrow(b1.get_bottom(),x.get_top(),buff=.13,color=BLUE) for x in factors])
             a.next_to(b1,UP,buff=.5)
-            g=VGroup(a,b1,arrows,factors)
-            return g,[(lambda:Write(a),.18),(lambda:Write(b1),.17),(lambda:LaggedStart(*[Create(x) for x in arrows],lag_ratio=.15),.15),(lambda:FadeIn(factors),.23)]
+            note=self.label("Deux nouveaux premiers","Two new primes",30,MINT).next_to(factors,DOWN,buff=.3)
+            g=VGroup(a,b1,arrows,factors,note)
+            return g,[(lambda:Write(a),.16),(lambda:Write(b1),.16),(lambda:LaggedStart(*[Create(x) for x in arrows],lag_ratio=.15),.13),(lambda:FadeIn(factors),.20),(lambda:FadeIn(note),.12)]
         a=self.eq(r"N>1\ \Longrightarrow\ \exists q\ \text{prime}:q\mid N",35,INK)
         b1=self.eq(r"q\notin\{p_1,\ldots,p_r\}",43,MINT)
         q=self.label("Une infinité de\nnombres premiers","Infinitely many\nprimes",42,GOLD) if self.vertical else self.label("Une infinité de nombres premiers","Infinitely many primes",35,GOLD)

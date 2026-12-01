@@ -76,7 +76,10 @@ def build(args):
     scene_file, scene_class = {"round_robin":("round_robin.py","RoundRobinFilm"),"randomness":("randomness.py","RandomnessFilm"),"primes":("visual_proofs.py","PrimeFilm"),"monty":("visual_proofs.py","MontyFilm")}.get(ep.get("renderer"),("scene.py","LemmaEpisode"))
     plan=[]; offset=0.0
     horizontal=args.format=="horizontal"
-    narrated=horizontal or bool(ep.get("instagram_voice",False))
+    portrait_audio=ep.get("instagram_audio","silent")
+    if portrait_audio not in {"silent","music","voice_and_music"}:raise ValueError("Invalid Instagram audio policy")
+    narrated=horizontal or portrait_audio=="voice_and_music"
+    has_music=horizontal or portrait_audio!="silent"
     if narrated:
         from kokoro import KPipeline
         pipeline=KPipeline(lang_code={"fr":"f","en":"a"}[args.lang],repo_id="hexgrad/Kokoro-82M",device="cpu")
@@ -91,7 +94,7 @@ def build(args):
             run(ff,"-y","-v","error","-i",speech,"-af","adelay=250:all=1,apad","-t",f"{seconds:.6f}","-ar","48000","-ac","1","-c:a","pcm_s16le",padded)
             wavs.append(padded)
         else:
-            seconds=math.ceil(max(4.0,min(9.0,len(b["narration"][args.lang].split())/3+0.5))*fps)/fps
+            seconds=math.ceil(max(4.0,float(b.get("silent_seconds",min(9.0,len(b["narration"][args.lang].split())/3+0.5))))*fps)/fps
         plan.append(dict(b,seconds=seconds))
         offset+=seconds
     planpath=out/"render-plan.json"
@@ -112,12 +115,16 @@ def build(args):
         from preview import render
         visuals=render(plan,args.lang,out,width,height,fps)
     final=out/"episode.mp4"
-    music=ROOT/"build"/"music"/"bach-bwv846.ogg"
-    if not music.is_file():raise SystemExit("Missing classical recording; use GitHub Actions.")
-    fade=max(0,offset-2)
-    filters=f"loudnorm=I=-20:TP=-2:LRA=9,afade=t=in:st=0:d=1,afade=t=out:st={fade:.3f}:d=2"
-    # Render the image stream once. No captions, subtitle filter or subtitle track.
-    run(ff,"-y","-v","error","-i",visuals,"-stream_loop","-1","-i",music,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-af",filters,"-c:a","aac","-b:a","160k","-movflags","+faststart","-t",f"{offset:.6f}",final)
+    if has_music:
+        music=ROOT/"build"/"music"/"bach-bwv846.ogg"
+        if not music.is_file():raise SystemExit("Missing classical recording; use GitHub Actions.")
+        fade=max(0,offset-2)
+        filters=f"loudnorm=I=-20:TP=-2:LRA=9,afade=t=in:st=0:d=1,afade=t=out:st={fade:.3f}:d=2"
+        # Render the image stream once. No captions, subtitle filter or subtitle track.
+        run(ff,"-y","-v","error","-i",visuals,"-stream_loop","-1","-i",music,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-af",filters,"-c:a","aac","-b:a","160k","-movflags","+faststart","-t",f"{offset:.6f}",final)
+    else:
+        # A genuinely silent upload: no audio stream, no silent AAC track.
+        run(ff,"-y","-v","error","-i",visuals,"-map","0:v:0","-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-an","-movflags","+faststart","-t",f"{offset:.6f}",final)
     if narrated:
         narration=out/"narration.wav"
         with wave.open(str(narration),"wb") as dst:
@@ -138,18 +145,18 @@ def build(args):
         if kinds!=expected or abs(float(probe["format"]["duration"])-offset)>.5:
             raise RuntimeError(f"Unexpected streams or duration: {path} {kinds}")
         return probe
-    check(final,True)
+    check(final,has_music)
     if narrated:check(mixed,True)
     (out/"transcript.md").write_text("# "+ep["title"][args.lang]+"\n\n"+"\n\n".join(b["narration"][args.lang] for b in plan),encoding="utf-8")
     probe = json.loads(subprocess.check_output([require("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)], text=True))
     kinds = {s["codec_type"] for s in probe["streams"]}
-    if not {"video", "audio"} <= kinds or abs(float(probe["format"]["duration"]) - offset) > 0.5:
+    if kinds!=({"video","audio"} if has_music else {"video"}) or abs(float(probe["format"]["duration"]) - offset) > 0.5:
         raise RuntimeError("Output missing audio/video or duration out of tolerance")
     chapters=[];cursor=0.0
     for b in plan:
         chapters.append({"id":b["id"],"title":b["heading"][args.lang],"start":round(cursor,3)})
         cursor+=b["seconds"]
-    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if narrated else "none","subtitles":False,"audio_variants":["music","voice_and_music"] if narrated else ["music"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)","renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height,"logical_frame_width":frame_w,"logical_frame_height":frame_h,"layout_profile":"portrait-native" if not horizontal else "landscape","chapters":chapters},indent=2),encoding="utf-8")
+    (out/"metadata.json").write_text(json.dumps({"episode":ep["id"],"language":args.lang,"voice":"kokoro" if narrated else "none","subtitles":False,"audio_variants":(["music","voice_and_music"] if narrated else ["music"]) if has_music else ["silent"],"music":"J. S. Bach — Prelude BWV 846, Kimiko Ishizaka (CC0)" if has_music else None,"renderer":args.renderer,"format":args.format,"quality":args.quality,"duration_seconds":float(probe["format"]["duration"]),"width":width,"height":height,"logical_frame_width":frame_w,"logical_frame_height":frame_h,"layout_profile":"portrait-native" if not horizontal else "landscape","chapters":chapters,"typography":"CMU Serif","source_commit":os.environ.get("GITHUB_SHA","local")},indent=2),encoding="utf-8")
     # Export one keyframe per beat for human review; not part of the public MP4 collection.
     review=out/"review";review.mkdir(exist_ok=True)
     pos=0.0
