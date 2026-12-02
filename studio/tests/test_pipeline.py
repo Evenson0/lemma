@@ -90,6 +90,17 @@ class StudioTests(unittest.TestCase):
         matrix=[[int((i,j) in edges) for j in range(4)] for i in range(4)]
         self.assertEqual([sum(row) for row in matrix],[3,1,1,1])
         self.assertEqual([sum(col) for col in zip(*matrix)],[0,2,2,2])
+    def test_positivity_full_statement_first(self):
+        ep=load_episode("005-polynomial-positivity")
+        for sequence in ("beats","instagram_beats"):
+            first=ep[sequence][0]
+            self.assertEqual(first["design"],"statement")
+            self.assertEqual(first["statement"],ep["proof"]["statement"])
+            self.assertGreaterEqual(first["silent_seconds"],12)
+            self.assertIn("polynomial with real coefficients",first["statement"]["en"])
+            self.assertEqual(first["statement"]["en"].count("for all real numbers x"),2)
+            self.assertIn("f(x)+f′(x)>0",first["statement"]["en"])
+            self.assertIn("Prove that f(x)>0",first["statement"]["en"])
     def test_positivity_example(self):
         from fractions import Fraction
         for c in (-1,0,1,2,3):

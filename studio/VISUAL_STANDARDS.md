@@ -22,3 +22,6 @@ Only `LEMMA` appears as a small, discreet upper-left wordmark in all active film
 
 ## Polynomial positivity
 Workshop #5, fifth problem (https://evenson0.github.io/workshop/5/): original simple-root / Rolle argument, constant case made explicit, alternative global-minimum proof identified separately. Example curves are schematic candidates and never asserted to satisfy the hypothesis. Custom native horizontal FR/EN and portrait EN covers, SVG source and PNG export, unnumbered wordmark.
+
+## State the problem before the proof
+Every new proof film must first display the complete source statement: mathematical objects and domain, all assumptions and quantifiers, and the exact requested conclusion. This applies equally to silent portrait exports. A cover, a teaser or a symbolic implication alone is not a complete statement. For Workshop #5 polynomial positivity, the first scene reproduces the full original English statement and faithful French translation, with a 12-second portrait reading window. The following scene introduces the visual intuition.

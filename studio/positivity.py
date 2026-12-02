@@ -21,6 +21,32 @@ class PositivityFilm(Cinema):
         return Line(a.c2p(x1,y1),a.c2p(x2,y2),color=col,stroke_width=3)
     def board(self,b):
         d=b["design"]
+        if d=="statement":
+            # Full original statement, not just an implication or an illustrative graph.
+            # Show every hypothesis and both universal quantifiers before starting the proof.
+            if self.lang=="fr":
+                intro="Soit f(x) un polynôme à coefficients réels,\net supposons que"
+                bridge="pour tout nombre réel x. Démontrer que"
+                end="pour tout nombre réel x."
+                if self.vertical:
+                    intro="Soit f(x) un polynôme\nà coefficients réels,\net supposons que"
+                    bridge="pour tout nombre réel x.\nDémontrer que"
+            else:
+                intro="Let f(x) be a polynomial with real coefficients,\nand suppose that"
+                bridge="for all real numbers x. Prove that"
+                end="for all real numbers x."
+                if self.vertical:
+                    intro="Let f(x) be a polynomial\nwith real coefficients,\nand suppose that"
+                    bridge="for all real numbers x.\nProve that"
+            size=37 if self.vertical else 38
+            opening=Text(intro,font=FONT,font_size=size,color=INK,line_spacing=1.05)
+            hyp=self.eq(r"f(x)+f'(x)>0",58,MINT)
+            transition=Text(bridge,font=FONT,font_size=size,color=INK,line_spacing=1.05)
+            goal=self.eq(r"f(x)>0",58,GOLD)
+            closing=Text(end,font=FONT,font_size=size,color=INK)
+            g=VGroup(opening,hyp,transition,goal,closing).arrange(DOWN,buff=.33 if self.vertical else .27)
+            # Reveal the complete statement promptly and hold it for reading.
+            return g,[(lambda:FadeIn(g),.12)]
         if d=="question":
             a,axes=self.axes();f=self.plot(a,lambda x:x*x-1,[-2.35,2.35],BLUE)
             valley=Polygon(*[a.c2p(x,x*x-1) for x in [i/40 for i in range(-40,41)]],a.c2p(1,0),a.c2p(-1,0),stroke_width=0,fill_color=PINK,fill_opacity=.25)

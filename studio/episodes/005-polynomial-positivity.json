@@ -14,8 +14,8 @@
   "instagram_audio": "silent",
   "proof": {
     "statement": {
-      "fr": "Soit f un polynôme à coefficients réels tel que f(x)+f'(x)>0 pour tout réel x. Démontrer que f(x)>0 pour tout réel x.",
-      "en": "Let f be a polynomial with real coefficients such that f(x)+f'(x)>0 for every real x. Prove that f(x)>0 for every real x."
+      "fr": "Soit f(x) un polynôme à coefficients réels, et supposons que f(x)+f′(x)>0 pour tout nombre réel x. Démontrer que f(x)>0 pour tout nombre réel x.",
+      "en": "Let f(x) be a polynomial with real coefficients, and suppose that f(x)+f′(x)>0 for all real numbers x. Prove that f(x)>0 for all real numbers x."
     },
     "steps": [
       {
@@ -53,6 +53,29 @@
   "beats": [
     {
       "id": "01",
+      "design": "statement",
+      "heading": {
+        "fr": "Énoncé du problème",
+        "en": "Problem statement"
+      },
+      "formula": {
+        "fr": "f(x)+f′(x)>0 ⇒ f(x)>0",
+        "en": "f(x)+f′(x)>0 ⇒ f(x)>0"
+      },
+      "latex": "f(x)+f'(x)>0\\quad\\forall x\\in\\mathbb R\\quad\\Longrightarrow\\quad f(x)>0\\quad\\forall x\\in\\mathbb R",
+      "visual": "equation",
+      "narration": {
+        "fr": "Soit f de x un polynôme à coefficients réels. Supposons que f de x plus sa dérivée soit strictement positif pour tout nombre réel x. Démontrer que f de x est strictement positif pour tout nombre réel x.",
+        "en": "Let f of x be a polynomial with real coefficients, and suppose that f of x plus f prime of x is strictly positive for all real numbers x. Prove that f of x is strictly positive for all real numbers x."
+      },
+      "silent_seconds": 12,
+      "statement": {
+        "fr": "Soit f(x) un polynôme à coefficients réels, et supposons que f(x)+f′(x)>0 pour tout nombre réel x. Démontrer que f(x)>0 pour tout nombre réel x.",
+        "en": "Let f(x) be a polynomial with real coefficients, and suppose that f(x)+f′(x)>0 for all real numbers x. Prove that f(x)>0 for all real numbers x."
+      }
+    },
+    {
+      "id": "02",
       "design": "question",
       "heading": {
         "fr": "Une contrainte mystérieuse",
@@ -65,13 +88,13 @@
       "latex": "f(x)+f'(x)>0\\ \\Rightarrow\\ f(x)>0",
       "visual": "equation",
       "narration": {
-        "fr": "Voici un défi de mon atelier mathématique. Un polynôme réel, ajouté à sa dérivée, est strictement positif en tout point. Est-ce que le polynôme lui-même pourrait descendre sous zéro ? La réponse est non. Voyons pourquoi, en dessinant les courbes.",
-        "en": "Here is a challenge from my mathematical workshop. A real polynomial plus its derivative is strictly positive everywhere. Could the polynomial itself dip below zero? The answer is no. Let's see why by drawing the curves."
+        "fr": "Représentons la hauteur et la pente d'une courbe. Pourrait-elle passer sous l'axe horizontal malgré notre hypothèse ? Nous allons examiner cette possibilité et découvrir une contradiction.",
+        "en": "Let's picture the height and slope of a curve. Could it cross below the horizontal axis despite our hypothesis? We will examine that possibility and uncover a contradiction."
       },
-      "silent_seconds": 8
+      "silent_seconds": 5
     },
     {
-      "id": "02",
+      "id": "03",
       "design": "ends",
       "heading": {
         "fr": "Les deux extrémités remontent",
@@ -90,7 +113,7 @@
       "silent_seconds": 12
     },
     {
-      "id": "03",
+      "id": "04",
       "design": "touch",
       "heading": {
         "fr": "Une racine multiple est impossible",
@@ -109,7 +132,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "04",
+      "id": "05",
       "design": "valley",
       "heading": {
         "fr": "Une vallée sous zéro",
@@ -128,7 +151,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "05",
+      "id": "06",
       "design": "rolle",
       "heading": {
         "fr": "La tangente qui révèle tout",
@@ -147,7 +170,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "06",
+      "id": "07",
       "design": "contradiction",
       "heading": {
         "fr": "La hauteur gagne",
@@ -166,7 +189,7 @@
       "silent_seconds": 8
     },
     {
-      "id": "07",
+      "id": "08",
       "design": "minimum",
       "heading": {
         "fr": "Un raccourci : le minimum global",
@@ -185,7 +208,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "08",
+      "id": "09",
       "design": "example",
       "heading": {
         "fr": "Teste l'idée sur une parabole",
@@ -204,7 +227,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "09",
+      "id": "10",
       "design": "end",
       "heading": {
         "fr": "La courbe ne peut pas descendre",
@@ -226,6 +249,29 @@
   "instagram_beats": [
     {
       "id": "01",
+      "design": "statement",
+      "heading": {
+        "fr": "Énoncé du problème",
+        "en": "Problem statement"
+      },
+      "formula": {
+        "fr": "f(x)+f′(x)>0 ⇒ f(x)>0",
+        "en": "f(x)+f′(x)>0 ⇒ f(x)>0"
+      },
+      "latex": "f(x)+f'(x)>0\\quad\\forall x\\in\\mathbb R\\quad\\Longrightarrow\\quad f(x)>0\\quad\\forall x\\in\\mathbb R",
+      "visual": "equation",
+      "narration": {
+        "fr": "Soit f de x un polynôme à coefficients réels. Supposons que f de x plus sa dérivée soit strictement positif pour tout nombre réel x. Démontrer que f de x est strictement positif pour tout nombre réel x.",
+        "en": "Let f of x be a polynomial with real coefficients, and suppose that f of x plus f prime of x is strictly positive for all real numbers x. Prove that f of x is strictly positive for all real numbers x."
+      },
+      "silent_seconds": 12,
+      "statement": {
+        "fr": "Soit f(x) un polynôme à coefficients réels, et supposons que f(x)+f′(x)>0 pour tout nombre réel x. Démontrer que f(x)>0 pour tout nombre réel x.",
+        "en": "Let f(x) be a polynomial with real coefficients, and suppose that f(x)+f′(x)>0 for all real numbers x. Prove that f(x)>0 for all real numbers x."
+      }
+    },
+    {
+      "id": "02",
       "design": "question",
       "heading": {
         "fr": "Une contrainte mystérieuse",
@@ -238,13 +284,13 @@
       "latex": "f(x)+f'(x)>0\\ \\Rightarrow\\ f(x)>0",
       "visual": "equation",
       "narration": {
-        "fr": "Voici un défi de mon atelier mathématique. Un polynôme réel, ajouté à sa dérivée, est strictement positif en tout point. Est-ce que le polynôme lui-même pourrait descendre sous zéro ? La réponse est non. Voyons pourquoi, en dessinant les courbes.",
-        "en": "Here is a challenge from my mathematical workshop. A real polynomial plus its derivative is strictly positive everywhere. Could the polynomial itself dip below zero? The answer is no. Let's see why by drawing the curves."
+        "fr": "Représentons la hauteur et la pente d'une courbe. Pourrait-elle passer sous l'axe horizontal malgré notre hypothèse ? Nous allons examiner cette possibilité et découvrir une contradiction.",
+        "en": "Let's picture the height and slope of a curve. Could it cross below the horizontal axis despite our hypothesis? We will examine that possibility and uncover a contradiction."
       },
-      "silent_seconds": 8
+      "silent_seconds": 5
     },
     {
-      "id": "02",
+      "id": "03",
       "design": "ends",
       "heading": {
         "fr": "Les deux extrémités remontent",
@@ -263,7 +309,7 @@
       "silent_seconds": 12
     },
     {
-      "id": "03",
+      "id": "04",
       "design": "touch",
       "heading": {
         "fr": "Une racine multiple est impossible",
@@ -282,7 +328,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "04",
+      "id": "05",
       "design": "valley",
       "heading": {
         "fr": "Une vallée sous zéro",
@@ -301,7 +347,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "05",
+      "id": "06",
       "design": "rolle",
       "heading": {
         "fr": "La tangente qui révèle tout",
@@ -320,7 +366,7 @@
       "silent_seconds": 10
     },
     {
-      "id": "06",
+      "id": "07",
       "design": "contradiction",
       "heading": {
         "fr": "La hauteur gagne",
@@ -339,7 +385,7 @@
       "silent_seconds": 8
     },
     {
-      "id": "07",
+      "id": "08",
       "design": "minimum",
       "heading": {
         "fr": "Un raccourci : le minimum global",
@@ -358,7 +404,7 @@
       "silent_seconds": 9
     },
     {
-      "id": "09",
+      "id": "10",
       "design": "end",
       "heading": {
         "fr": "La courbe ne peut pas descendre",
