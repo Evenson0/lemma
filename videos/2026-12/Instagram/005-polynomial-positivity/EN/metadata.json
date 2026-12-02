@@ -10,7 +10,7 @@
   "renderer": "manim",
   "format": "vertical",
   "quality": "final",
-  "duration_seconds": 71.0,
+  "duration_seconds": 80.0,
   "width": 1080,
   "height": 1920,
   "logical_frame_width": 8.0,
@@ -19,43 +19,48 @@
   "chapters": [
     {
       "id": "01",
-      "title": "A mysterious constraint",
+      "title": "Problem statement",
       "start": 0.0
     },
     {
       "id": "02",
-      "title": "Both ends rise",
-      "start": 8.0
+      "title": "A mysterious constraint",
+      "start": 12.0
     },
     {
       "id": "03",
-      "title": "A multiple root is impossible",
-      "start": 20.0
+      "title": "Both ends rise",
+      "start": 17.0
     },
     {
       "id": "04",
-      "title": "A valley below zero",
+      "title": "A multiple root is impossible",
       "start": 29.0
     },
     {
       "id": "05",
-      "title": "The tangent that reveals everything",
-      "start": 39.0
+      "title": "A valley below zero",
+      "start": 38.0
     },
     {
       "id": "06",
-      "title": "The contradiction",
-      "start": 49.0
+      "title": "The tangent that reveals everything",
+      "start": 48.0
     },
     {
       "id": "07",
-      "title": "A shortcut: the global minimum",
-      "start": 57.0
+      "title": "The contradiction",
+      "start": 58.0
     },
     {
-      "id": "09",
-      "title": "The curve cannot dip below zero",
+      "id": "08",
+      "title": "A shortcut: the global minimum",
       "start": 66.0
+    },
+    {
+      "id": "10",
+      "title": "The curve cannot dip below zero",
+      "start": 75.0
     }
   ],
   "typography": "CMU Serif",
@@ -64,5 +69,5 @@
     "fr": "Pourquoi ce polynôme ne peut pas être négatif",
     "en": "Why this polynomial can never be negative"
   },
-  "source_commit": "686d0bde4b303da33db606bd505f3d60fd0bc6c0"
+  "source_commit": "1538d55f0a01c59d65b626e74630a7d1652452ec"
 }

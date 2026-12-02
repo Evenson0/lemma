@@ -1,6 +1,8 @@
 # Why this polynomial can never be negative
 
-Here is a challenge from my mathematical workshop. A real polynomial plus its derivative is strictly positive everywhere. Could the polynomial itself dip below zero? The answer is no. Let's see why by drawing the curves.
+Let f of x be a polynomial with real coefficients, and suppose that f of x plus f prime of x is strictly positive for all real numbers x. Prove that f of x is strictly positive for all real numbers x.
+
+Let's picture the height and slope of a curve. Could it cross below the horizontal axis despite our hypothesis? We will examine that possibility and uncover a contradiction.
 
 If f is constant, its derivative is zero and the result is immediate. Otherwise, its derivative has lower degree. So f and f plus f prime share the leading term. Since the latter is positive everywhere, its degree is even and its leading coefficient positive. Both ends of f therefore tend to positive infinity.
 

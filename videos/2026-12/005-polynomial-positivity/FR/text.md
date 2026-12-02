@@ -1,6 +1,8 @@
 # Pourquoi ce polynôme ne peut pas être négatif
 
-Voici un défi de mon atelier mathématique. Un polynôme réel, ajouté à sa dérivée, est strictement positif en tout point. Est-ce que le polynôme lui-même pourrait descendre sous zéro ? La réponse est non. Voyons pourquoi, en dessinant les courbes.
+Soit f de x un polynôme à coefficients réels. Supposons que f de x plus sa dérivée soit strictement positif pour tout nombre réel x. Démontrer que f de x est strictement positif pour tout nombre réel x.
+
+Représentons la hauteur et la pente d'une courbe. Pourrait-elle passer sous l'axe horizontal malgré notre hypothèse ? Nous allons examiner cette possibilité et découvrir une contradiction.
 
 Si f est constant, sa dérivée est nulle et l'hypothèse donne immédiatement le résultat. Sinon, la dérivée a un degré plus petit. Ainsi f et f plus f prime ont le même terme dominant. Puisque le second est positif partout, son degré est pair et son coefficient dominant positif. Les deux extrémités de f tendent donc vers plus l'infini.
 
